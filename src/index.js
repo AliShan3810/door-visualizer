@@ -3,12 +3,13 @@ import ReactDOM from 'react-dom';
 import './index.css';
 import App from './App';
 import LandingPage from '../src/pages/LandingPage'
+import SelectImage from '../src/pages/SelectImage'
 import reportWebVitals from './reportWebVitals';
 
 ReactDOM.render(
   <React.StrictMode>
-    {/* <App /> */}
-    <LandingPage/>
+    <App />
+    {/* <SelectImage/> */}
   </React.StrictMode>,
   document.getElementById('root')
 );
