@@ -10,9 +10,10 @@ import reportWebVitals from './reportWebVitals';
 
 ReactDOM.render(
   <React.StrictMode>
-    {/* <App /> */}
-    {/* <SelectImage/> */}
-    <ImageVisualization/>
+{/* Uncomment pages below App to check design */}
+
+    <App />
+    {/* <LandingPage/> */}
   </React.StrictMode>,
   document.getElementById('root')
 );
