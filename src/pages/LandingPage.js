@@ -61,7 +61,7 @@ const LandingPage = () => {
               borderRadius: 5,
               height: 38,
               marginTop: 20,
-              maxWidth: 250,
+              maxWidth: 260,
               alignItems: 'center'
 
             }}>

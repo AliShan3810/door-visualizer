@@ -1,24 +1,22 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
-import App from './App';
-import LandingPage from '../src/pages/LandingPage'
-import SelectImage from '../src/pages/SelectImage'
-import FrameSelection from '../src/pages/FrameSelection'
-import ImageVisualization from '../src/pages/ImageVisualization'
-import reportWebVitals from './reportWebVitals';
+import React from 'react'
+import ReactDOM from 'react-dom'
+import './index.css'
+import { Route, BrowserRouter } from 'react-router-dom'
+import App from './App'
+import LandingPage from './pages/LandingPage';
+import SelectImage from './pages/SelectImage';
+import FrameSelection from './pages/FrameSelection';
+import ImageVisualization from './pages/ImageVisualization';
 
-ReactDOM.render(
-  <React.StrictMode>
-{/* Uncomment pages below App to check design */}
 
-    <App />
-    {/* <LandingPage/> */}
-  </React.StrictMode>,
-  document.getElementById('root')
+const routs = (
+  < BrowserRouter >
+    {/* <Route exact path="/" component={App} /> */}
+    <Route path="/" exact component={LandingPage} />
+    <Route path="/SelectImage" component={SelectImage} />
+    <Route path="/FrameSelection" component={FrameSelection} />
+    <Route path="/ImageVisualization" component={ImageVisualization} />
+  </ BrowserRouter >
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+ReactDOM.render(routs, document.getElementById('root'))
