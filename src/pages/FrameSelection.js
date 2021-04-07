@@ -10,7 +10,7 @@ const FrameSelection = () => {
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
-        <div style={{backgroundColor: '#219EBC', width: 50, borderRadius: 50, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+        <div style={{ backgroundColor: '#219EBC', width: 50, borderRadius: 50, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <img src={arrow} style={{ width: 30, objectFit: 'fill' }} alt="Door" />
         </div>
       </div>
@@ -18,9 +18,9 @@ const FrameSelection = () => {
         <img src={door5} style={{ height: '100vh', objectFit: 'cover' }} alt="Door" />
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
-      <div style={{ flex: 0.4, marginLeft: 0, }}>
-        <div style={{ marginLeft: 30, marginTop: 200 }}>
-          <div style={{marginBottom: 30,}}>
+      <div style={{ flex: 0.4, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{ marginLeft: 30, }}>
+          <div style={{ marginBottom: 30, }}>
             <img src={circle} style={{ width: 150, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
           </div>
           <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
@@ -31,8 +31,8 @@ const FrameSelection = () => {
               Now please help us place your door properly. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
           </label>
           </div>
-          <div style={{backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20}}>
-            <label style={{ fontFamily: 'Roboto',color: '#fff', fontSize: 20, fontWeight: 700 }}>
+          <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
+            <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
               Done
           </label>
           </div>

@@ -44,10 +44,10 @@ const LandingPage = () => {
           </div>
           <div style={{ display: 'flex', marginTop: 20, alignItems: 'center', height: 100 }}>
             <img src={qrcode} style={{ width: 94, height: 94 }} />
-            <div style={{ textAlign: 'justify', width: 280, marginLeft: 12, marginTop: 50 }}>
+            <div style={{ width: 300, marginLeft: 12, marginBottom: 20, display: 'flex', height: '100%', alignItems: 'flex-end' }}>
               <label style={{ fontFamily: 'Roboto', fontSize: 20, fontWeight: 400 }}>
-                Don’t have pictures on your pc?Scan to proceed on your mobile.
-            </label>
+                Don’t have pictures on your pc? {'\n'} Scan to proceed on your mobile.
+              </label>
             </div>
           </div>
           <div
