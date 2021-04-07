@@ -4,12 +4,15 @@ import './index.css';
 import App from './App';
 import LandingPage from '../src/pages/LandingPage'
 import SelectImage from '../src/pages/SelectImage'
+import FrameSelection from '../src/pages/FrameSelection'
+import ImageVisualization from '../src/pages/ImageVisualization'
 import reportWebVitals from './reportWebVitals';
 
 ReactDOM.render(
   <React.StrictMode>
-    <App />
+    {/* <App /> */}
     {/* <SelectImage/> */}
+    <ImageVisualization/>
   </React.StrictMode>,
   document.getElementById('root')
 );

@@ -1,0 +1,90 @@
+import React from "react";
+import "../css/ImageVisualization.css";
+import door from "../assets/images/door.png"
+import logo from "../assets/images/logo.png"
+import arrow from "../assets/images/backArrow.png"
+import camera from "../assets/images/camera.png"
+import share from "../assets/images/share.png"
+import rightArrow from "../assets/images/rightArrow.png"
+import downArrow from "../assets/images/downArrow.png"
+import door5 from "../assets/images/door5.png"
+import door8 from "../assets/images/door8.png"
+import door9 from "../assets/images/door9.png"
+import door10 from "../assets/images/door10.png"
+import door11 from "../assets/images/door11.png"
+
+
+const FrameSelection = () => {
+
+  const images = [
+    { id: 1, image: door8 },
+    { id: 2, image: door9 },
+    { id: 3, image: door10 },
+    { id: 4, image: door11 },
+    { id: 5, image: door8 },
+    { id: 6, image: door9 },
+    { id: 7, image: door10 },
+    { id: 8, image: door11 },
+    { id: 9, image: door8 },
+    { id: 10, image: door9 },
+    { id: 11, image: door10 },
+    { id: 12, image: door11 },
+  ]
+
+  return (
+    <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
+      <div style={{ flex: 0.1, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+        <div style={{ backgroundColor: '#219EBC', width: 50, borderRadius: 50, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <img src={arrow} style={{ width: 30, objectFit: 'fill' }} alt="Door" />
+        </div>
+        <div style={{ backgroundColor: '#219EBC', width: 50, borderRadius: 50, marginTop: 10, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <img src={camera} style={{ width: 30, objectFit: 'fill' }} alt="Door" />
+        </div>
+      </div>
+      <div style={{ flex: 0.3 }}>
+        <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" />
+      </div>
+      <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+      <div style={{ flex: 0.6, }}>
+        <div style={{ marginLeft: 30, marginTop: 20 }}>
+          <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
+            VISUALIZE
+          </label>
+          <div style={{ textAlign: 'justify', width: 300, marginTop: 5 }}>
+            <label style={{ fontFamily: 'Roboto', fontSize: 20, fontWeight: 400 }}>
+              Scroll through our range of doors and pick one you like.
+          </label>
+          </div>
+
+          <div style={{ display: 'flex', }}>
+            <div style={{ marginTop: 150, marginRight: 100, position: 'absolute', display: 'flex', flexDirection: 'column', }}>
+              <div class="icon" style={{}}>
+                <img src={rightArrow} style={{ width: 30, objectFit: 'fill' }} alt="Door" />
+              </div>
+              <div class="icon" style={{}}>
+                <img src={downArrow} style={{ width: 20, objectFit: 'fill', }} alt="Door" />
+              </div>
+              <div class="icon" style={{}}>
+                <img src={share} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', marginRight: 100, marginLeft: 100 }}>
+              {images.map((item, index) => {
+                return (
+                  <div key={index} style={{}}>
+                    <img src={item.image} style={{ width: 100, height: 180, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                  </div>
+                )
+              })}
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default FrameSelection;

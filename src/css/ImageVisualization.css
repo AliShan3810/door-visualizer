@@ -1,0 +1,20 @@
+
+.icon{
+  background-color: #219EBC;
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+.icon:hover {
+  cursor: pointer;
+  width: 200px;
+  background-color: #219EBC;
+}
+/* .camera {
+
+  backgroundColor: '#219EBC', width: 50, borderRadius: 50, marginTop: 10, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center'
+} */

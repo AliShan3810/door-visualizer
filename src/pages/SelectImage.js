@@ -35,7 +35,7 @@ const SelectImage = () => {
               Horizontals
             </label>
             <div style={{ display: 'flex', padding: 15 }}>
-              <div style={{ marginBottom: 0, }}>
+              <div style={{ }}>
                 <img src={door1} style={{ width: 150, marginRight: 15, objectFit: 'fill' }} alt="Door" />
               </div>
               <div style={{}}>
