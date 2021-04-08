@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from 'react-router-dom'
+
 import "../css/ImageVisualization.css";
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
@@ -33,9 +35,11 @@ const FrameSelection = () => {
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.15, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-        <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
-        </div>
+        <Link to="FrameSelection">
+          <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
+          </div>
+        </Link>
         <div class='camera' style={{ position: 'absolute', marginTop: 60 }}>
           <img src={camera} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
         </div>

@@ -1,11 +1,12 @@
 import React from "react";
+import { Link } from 'react-router-dom'
+
 import "../css/LandingPage.css";
 import door from "../assets/images/door.png"
 import logo from "../assets/images/logo.png"
 import thumbnail1 from "../assets/images/thumbnail1.png"
 import thumbnail from "../assets/images/thumbnail.png"
 import qrcode from "../assets/images/qrcode.png"
-
 
 const LandingPage = () => {
   return (
@@ -29,19 +30,21 @@ const LandingPage = () => {
               wall opening or an existing door and we’ll do the rest.
             </label>
           </div>
-          <div className='step2-rbbox'>
-            <div style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
-              <form action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
-                <input name="source" type="file" id="step2-uploadfile" hidden />
-              </form>
-              <div className='step2-rbbutton' style={{ flexDirection: 'row', display: 'flex', justifyContent: 'space-between', width: 150, height: 38, paddingRight: 25, paddingLeft: 20 }} >
-                <img src={thumbnail1} style={{ width: 20, height: 20, }} />
-                <div style={{}}>
-                  <label class="step2-rbblabel" for="step2-uploadfile">upload a picture</label>
+          <Link to="FrameSelection" style={{textDecoration: 'none'}}>
+            <div className='step2-rbbox'>
+              <div style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
+                <form action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
+                  <input name="source" type="file" id="step2-uploadfile" hidden />
+                </form>
+                <div className='step2-rbbutton' style={{ flexDirection: 'row', display: 'flex', justifyContent: 'space-between', width: 150, height: 38, paddingRight: 25, paddingLeft: 20 }} >
+                  <img src={thumbnail1} style={{ width: 20, height: 20, }} />
+                  <div style={{}}>
+                    <label class="step2-rbblabel" for="step2-uploadfile">upload a picture</label>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
           <div style={{ display: 'flex', marginTop: 20, alignItems: 'center', height: 100 }}>
             <img src={qrcode} style={{ width: 94, height: 94 }} />
             <div style={{ width: 300, marginLeft: 12, marginBottom: 20, display: 'flex', height: '100%', alignItems: 'flex-end' }}>
@@ -65,20 +68,22 @@ const LandingPage = () => {
               alignItems: 'center'
 
             }}>
-            <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
-              <div style={{ marginLeft: 25, marginTop: 10 }}>
-                <img style={{ width: 18, height: 18 }} src={thumbnail} />
+            <Link to="SelectImage" style={{textDecoration: 'none'}}>
+              <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
+                <div style={{ marginLeft: 25, marginTop: 10 }}>
+                  <img style={{ width: 18, height: 18 }} src={thumbnail} />
+                </div>
+                <div
+                  id="step1-doorbutton"
+                  style={{ marginTop: 5, marginLeft: 10 }}>
+                  <label
+                    class="step2-rbblabel"
+                    style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
+                    or use one of our images
+                  </label>
+                </div>
               </div>
-              <div
-                id="step1-doorbutton"
-                style={{ marginTop: 5, marginLeft: 10 }}>
-                <label
-                  class="step2-rbblabel"
-                  style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
-                  or use one of our images
-                </label>
-              </div>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

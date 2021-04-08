@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from 'react-router-dom'
 
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
@@ -10,9 +11,11 @@ const FrameSelection = () => {
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
-        <div style={{ backgroundColor: '#219EBC', width: 50, borderRadius: 50, height: 50, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <img src={arrow} style={{ width: 30, objectFit: 'fill' }} alt="Door" />
-        </div>
+        <Link to="/">
+          <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
+          </div>
+        </Link>
       </div>
       <div style={{ flex: 0.3 }}>
         <img src={door5} style={{ height: '100vh', objectFit: 'cover' }} alt="Door" />
@@ -31,11 +34,13 @@ const FrameSelection = () => {
               Now please help us place your door properly. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
           </label>
           </div>
-          <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
-            <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
-              Done
-          </label>
-          </div>
+          <Link to="ImageVisualization" style={{textDecoration: 'none'}}>
+            <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
+              <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+                Done
+              </label>
+            </div>
+          </Link>
         </div>
       </div>
 
