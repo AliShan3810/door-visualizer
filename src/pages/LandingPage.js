@@ -30,7 +30,7 @@ const LandingPage = () => {
               wall opening or an existing door and we’ll do the rest.
             </label>
           </div>
-          <Link to="FrameSelection" style={{textDecoration: 'none'}}>
+          <Link to="/<key>/<UUID>/FrameSelection" style={{textDecoration: 'none'}}>
             <div className='step2-rbbox'>
               <div style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
                 <form action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
@@ -65,11 +65,12 @@ const LandingPage = () => {
               height: 38,
               marginTop: 20,
               maxWidth: 260,
-              alignItems: 'center'
+              alignItems: 'center',
+              // flex:1
 
             }}>
-            <Link to="SelectImage" style={{textDecoration: 'none'}}>
-              <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
+            <Link to="/<key>/Examples" style={{textDecoration: 'none'}}>
+              <div class="row" style={{ display: 'flex', alignItems: 'center', width:280}}>
                 <div style={{ marginLeft: 25, marginTop: 10 }}>
                   <img style={{ width: 18, height: 18 }} src={thumbnail} />
                 </div>

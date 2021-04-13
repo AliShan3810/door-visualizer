@@ -12,10 +12,10 @@ import ImageVisualization from './pages/ImageVisualization';
 const routs = (
   < BrowserRouter >
     {/* <Route exact path="/" component={App} /> */}
-    <Route path="/" exact component={LandingPage} />
-    <Route path="/SelectImage" component={SelectImage} />
-    <Route path="/FrameSelection" component={FrameSelection} />
-    <Route path="/ImageVisualization" component={ImageVisualization} />
+    <Route path="/<key>" exact component={LandingPage} />
+    <Route path="/<key>/Examples" component={SelectImage} />
+    <Route path="/<key>/<UUID>/FrameSelection" component={FrameSelection} />
+    <Route path="/<key>/<UUID>/ImageVisualization" component={ImageVisualization} />
   </ BrowserRouter >
 );
 
