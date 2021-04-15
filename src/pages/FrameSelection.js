@@ -9,6 +9,8 @@ import circle from "../assets/images/circle.png"
 import door5 from "../assets/images/door1.jpg"
 import boderIcon from "../assets/images/border_icon.png"
 import doubleArrow from "../assets/images/double_arrow.png"
+import BorderSelection from "../components/BorderSelection";
+import AreaSelection from "../components/AreaSelection";
 
 
 const FrameSelection = () => {
@@ -19,6 +21,8 @@ const FrameSelection = () => {
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
 
+  const [centerRectangleX, setCenterRectangleX] = useState(0);
+  const [centerRectangleY, setCenterRectangleY] = useState(0);
   const [x, setx] = useState(0);
   const [y, sety] = useState(0);
   const [x2, setx2] = useState(0);
@@ -74,6 +78,8 @@ const FrameSelection = () => {
     setx4(226.798429006512 / imgW * imageWidth);
     sety4(1297.9777641776552 / imgH * window.innerHeight);
 
+    setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
+
   }, [imgW, imgH])
 
 
@@ -91,199 +97,13 @@ const FrameSelection = () => {
     }
   }
 
-  const AreaSelection = () => {
 
-    return (
-      <Group
-        draggable
-        dragBoundFunc={function (pos) {
-          return {
-            x: pos.x,
-            y: this.absolutePosition().y,
-          };
-        }}
-      >
-
-        <Rect
-          x={300}
-          y={0}
-          width={-10000}
-          height={window.innerHeight}
-          fill="#E7E7E5"
-
-          opacity={0.4}
-        />
-        <Group>
-          <Rect
-            x={0}
-            y={0}
-            width={800}
-            height={window.innerHeight}
-          />
-          <Image
-            image={doubleArrowPath}
-            ref={doubleArrowImageRef}
-            x={450}
-            y={650}
-            width={100}
-            height={40}
-            
-          />
-
-        </Group>
-
-        <Rect
-          x={700}
-          y={0}
-          width={10000}
-          height={window.innerHeight}
-          fill="#E7E7E5"
-          opacity={0.4}
-        />
-      </Group>
-    )
-  }
-
-  const BorderSelection = () => {
-
-    return (
-      <Group
-      // draggable
-      // dragBoundFunc={function (pos) {
-      //   return {
-      //     x: pos.x,
-      //     y: this.absolutePosition().y,
-      //   };
-      // }}
-      >
-
-        <Line
-          points={[x, y, x2, y2]}
-          stroke={'red'}
-          strokeWidth={5}
-          lineCap={'round'}
-          lineJoin={'round'}
-
-        />
-        <Line
-          points={[x2, y2, x3, y3]}
-          stroke={'red'}
-          strokeWidth={5}
-          lineCap={'round'}
-          lineJoin={'round'}
-          dragDistance={3}
+  const selectionWidth = 400;
 
 
-        />
-        <Line
-          points={[x4, y4, x3, y3]}
-          stroke={'red'}
-          strokeWidth={5}
-          lineCap={'round'}
-          lineJoin={'round'}
-          dragDistance={3}
 
 
-        />
-        <Line
-          points={[x, y, x4, y4]}
-          stroke={'red'}
-          strokeWidth={5}
-          lineCap={'round'}
-          lineJoin={'round'}
-          dragDistance={3}
-
-        />
-
-        <Image
-          image={borderImage}
-          ref={borderImageRef}
-          x={x}
-          y={y}
-          draggable
-          // onDragStart={e => {
-          //   setx(e.target.x());
-          //   sety(e.target.y())
-          // }}
-          // onDragEnd={e => {
-          //   setx(e.target.x());
-          //   sety(e.target.y())
-          // }}
-          onDragMove={e => {
-            setx(e.target.x());
-            sety(e.target.y())
-          }}
-          width={50}
-          height={50}
-        />
-        <Image
-          image={borderImage}
-          ref={borderImageRef}
-          x={x2}
-          y={y2}
-          draggable
-          // onDragStart={e => {
-          //   setx2(e.target.x());
-          //   sety2(e.target.y())
-          // }}
-          onDragMove={e => {
-            setx2(e.target.x());
-            sety2(e.target.y())
-          }}
-          // onDragEnd={e => {
-          //   setx2(e.target.x());
-          //   sety2(e.target.y())
-          // }}
-          width={50}
-          height={50}
-        />
-        <Image
-          image={borderImage}
-          ref={borderImageRef}
-          x={x3}
-          y={y3}
-          draggable
-          // onDragStart={e => {
-          //   setx3(e.target.x());
-          //   sety3(e.target.y())
-          // }}
-          onDragMove={e => {
-            setx3(e.target.x());
-            sety3(e.target.y())
-          }}
-          // onDragEnd={e => {
-          //   setx3(e.target.x());
-          //   sety3(e.target.y())
-          // }}
-          width={50}
-          height={50}
-        />
-        <Image
-          image={borderImage}
-          ref={borderImageRef}
-          x={x4}
-          y={y4}
-          draggable
-          // onDragStart={e => {
-          //   setx4(e.target.x());
-          //   sety4(e.target.y())
-          // }}
-          onDragMove={e => {
-            setx4(e.target.x());
-            sety4(e.target.y())
-          }}
-          // onDragEnd={e => {
-          //   setx4(e.target.x());
-          //   sety4(e.target.y())
-          // }}
-          width={50}
-          height={50}
-        />
-      </Group>
-    )
-  }
-
-
+  console.log('data', centerRectangleX, centerRectangleY);
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
@@ -306,8 +126,32 @@ const FrameSelection = () => {
               fillEnabled={false}
               opacity={1}
             />
-            <AreaSelection />
-            {/* <BorderSelection /> */}
+            {/* <AreaSelection />
+           
+            
+            // <Image
+            //   x={centerRectangleX}
+            //   y={0}
+            //   image={borderImage}
+            //   // ref={imageRef}
+            //   width={50}
+            //   height={100}
+            //   fillEnabled={false}
+            //   opacity={1}
+            // />
+            // <Image
+            //   x={centerRectangleX + selectionWidth}
+            //   y={0}
+            //   image={borderImage}
+            //   // ref={imageRef}
+            //   width={50}
+            //   height={100}
+            //   fillEnabled={false}
+            //   opacity={1}
+            // /> */}
+
+            <AreaSelection centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+            {/* <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImage={borderImage} borderImageRef={borderImageRef}  /> */}
 
           </Layer>
         </Stage>
