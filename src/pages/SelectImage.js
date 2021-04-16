@@ -16,7 +16,8 @@ import door7 from "../assets/images/door7.png"
 import { collectFields } from "graphql/execution/execute";
 
 
-const SelectImage = () => {
+const SelectImage = (props) => {
+  const imagePath = props.location.state
   // const horizontalImages = [
   //   { id: 1, image: door1 },
   //   { id: 2, image: door2 },
@@ -78,7 +79,7 @@ const SelectImage = () => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link key={index} to="/<key>/<UUID>/FrameSelection">
+                  <Link key={index} to={{pathname: "/:key/:uuid/frameselection", state: imagePath}}>
                     <div key={index} style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
@@ -95,7 +96,7 @@ const SelectImage = () => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link key={index} to="FrameSelection">
+                  <Link key={index} to="/:key/:uuid/frameselection">
                     <div key={index} style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
