@@ -69,14 +69,17 @@ const FrameSelection = () => {
 
   useEffect(() => {
 
-    setx(253 / imgW * imageWidth);
-    sety(1 / imgH * window.innerHeight);
-    setx2(633 / imgW * imageWidth);
-    sety2(16 / imgH * window.innerHeight);
-    setx3(632 / imgW * imageWidth);
-    sety3(1313 / imgH * window.innerHeight);
-    setx4(226.798429006512 / imgW * imageWidth);
-    sety4(1297.9777641776552 / imgH * window.innerHeight);
+    if(imageWidth < window.innerHeight)
+  {  
+      setx(selectionWidth*0.2)
+      sety(centerRectangleY + selectionWidth*0.2)
+      setx2(selectionWidth*0.2)
+      sety2(centerRectangleY + selectionWidth*1.65)
+      setx4(selectionWidth*0.9)
+      sety4(selectionWidth*0.2)
+      setx3(selectionWidth*0.9)
+      sety3(centerRectangleY + selectionWidth*1.65)
+    }
 
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
 
@@ -103,7 +106,7 @@ const FrameSelection = () => {
 
 
 
-  console.log('data', centerRectangleX, centerRectangleY);
+  console.log('data', x3, y3);
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
@@ -126,32 +129,34 @@ const FrameSelection = () => {
               fillEnabled={false}
               opacity={1}
             />
-            {/* <AreaSelection />
-           
-            
-            // <Image
-            //   x={centerRectangleX}
-            //   y={0}
-            //   image={borderImage}
-            //   // ref={imageRef}
-            //   width={50}
-            //   height={100}
-            //   fillEnabled={false}
-            //   opacity={1}
-            // />
-            // <Image
-            //   x={centerRectangleX + selectionWidth}
-            //   y={0}
-            //   image={borderImage}
-            //   // ref={imageRef}
-            //   width={50}
-            //   height={100}
-            //   fillEnabled={false}
-            //   opacity={1}
-            // /> */}
 
-            <AreaSelection centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
-            {/* <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImage={borderImage} borderImageRef={borderImageRef}  /> */}
+
+            {/* <Image
+              x={centerRectangleX}
+              y={0}
+              image={borderImage}
+              // ref={imageRef}
+              width={50}
+              height={100}
+              fillEnabled={false}
+              opacity={1}
+            />
+            <Image
+              x={centerRectangleX + selectionWidth}
+              y={0}
+              image={borderImage}
+              // ref={imageRef}
+              width={50}
+              height={100}
+              fillEnabled={false}
+              opacity={1}
+            /> */}
+            {(imageWidth > window.innerHeight) && ( y == 0)
+              ?
+              <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+              :
+              <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImage={borderImage} borderImageRef={borderImageRef} />
+            }
 
           </Layer>
         </Stage>

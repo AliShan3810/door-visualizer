@@ -5,7 +5,7 @@ import { Image, Rect, Group } from 'react-konva';
 
 
 
-const AreaSelection = ({ centerRectangleX, centerRectangleY, setCenterRectangleX, setCenterRectangleY, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
+const AreaSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3, sety3, x4, setx4, y4, sety4, centerRectangleX, centerRectangleY, setCenterRectangleX, setCenterRectangleY, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
 
   return (
     <Group
@@ -20,9 +20,21 @@ const AreaSelection = ({ centerRectangleX, centerRectangleY, setCenterRectangleX
           y: this.absolutePosition().y,
         };
       }}
+      onDragMove={e => {
+        setCenterRectangleX(e.target.x())
+        setCenterRectangleY(e.target.y())
+      }}
       onDragEnd={e => {
         setCenterRectangleX(e.target.x())
         setCenterRectangleY(e.target.y())
+        setx(centerRectangleX + selectionWidth*0.1)
+        sety(centerRectangleY + selectionWidth*0.2)
+        setx2(centerRectangleX + selectionWidth*0.1)
+        sety2(centerRectangleY + selectionWidth*1.65)
+        setx4(centerRectangleX + selectionWidth*0.8)
+        sety4(centerRectangleY + selectionWidth*0.2)
+        setx3(centerRectangleX + selectionWidth*0.8)
+        sety3(centerRectangleY + selectionWidth*1.65)
       }}
     >
 
