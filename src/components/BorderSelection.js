@@ -15,7 +15,7 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
 
       <Line
         points={[x, y, x2, y2]}
-        stroke={'red'}
+        stroke={'white'}
         strokeWidth={5}
         lineCap={'round'}
         lineJoin={'round'}
@@ -23,7 +23,7 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
       />
       <Line
         points={[x2, y2, x3, y3]}
-        stroke={'red'}
+        stroke={'white'}
         strokeWidth={5}
         lineCap={'round'}
         lineJoin={'round'}
@@ -33,7 +33,7 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
       />
       <Line
         points={[x4, y4, x3, y3]}
-        stroke={'red'}
+        stroke={'white'}
         strokeWidth={5}
         lineCap={'round'}
         lineJoin={'round'}
@@ -43,7 +43,7 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
       />
       <Line
         points={[x, y, x4, y4]}
-        stroke={'red'}
+        stroke={'white'}
         strokeWidth={5}
         lineCap={'round'}
         lineJoin={'round'}

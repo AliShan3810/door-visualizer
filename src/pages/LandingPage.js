@@ -8,7 +8,9 @@ import thumbnail1 from "../assets/images/thumbnail1.png"
 import thumbnail from "../assets/images/thumbnail.png"
 import qrcode from "../assets/images/qrcode.png"
 
-const LandingPage = () => {
+const LandingPage = (route) => {
+
+  console.log(route);
   return (
     <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', flex: 0.4 }}>

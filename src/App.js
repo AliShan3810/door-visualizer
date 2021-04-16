@@ -1,24 +1,36 @@
 import logo from './logo.svg';
 import './App.css';
+import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from } from "@apollo/client";
+import { onError } from "@apollo/client/link/error";
+import GetExampleImages from './components/GetExampleImages';
+
+
+// const errorLink = (({ graphqlErrors, networkErrors }) => {
+
+//   if (graphqlErrors) {
+//     graphqlErrors.map(({ message, location, path }) => {
+
+//       alert(`GraphQl errors ${message}`)
+
+//     })
+//   }
+// })
+
+// const link = from([
+//   errorLink,
+//   new HttpLink({ uri: 'https://cors-anywhere.herokuapp.com/https://door-visualizr-backend-mock.vercel.app/api/graphql' })
+// ])
+
+const client = new ApolloClient({
+  uri: 'https://cors-anywhere.herokuapp.com/https://door-visualizr-backend-mock.vercel.app/api/graphql',
+  cache: new InMemoryCache()
+})
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save toO reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ApolloProvider client={client}>
+      <GetExampleImages />
+    </ApolloProvider>
   );
 }
 

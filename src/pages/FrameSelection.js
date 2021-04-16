@@ -106,7 +106,6 @@ const FrameSelection = () => {
 
 
 
-  console.log('data', x3, y3);
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
