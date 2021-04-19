@@ -10,7 +10,6 @@ import qrcode from "../assets/images/qrcode.png"
 
 const LandingPage = (route) => {
 
-  console.log(route);
   return (
     <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', flex: 0.4 }}>

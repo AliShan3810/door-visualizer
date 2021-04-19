@@ -10,10 +10,14 @@ query
        id
         url
       }
-      image{
+     
+      
+    }
+    horizontals{
+      thumbnail{
+        id
         url
       }
-      
     }
   }
   
@@ -29,3 +33,26 @@ key
   }
   
 }`
+
+export const GET_USER_SCENERIO_ID = gql`
+query
+{
+  
+  getUserScenario(id:"dsdsds"){
+    id
+      
+        
+      }
+  
+}`
+
+
+// export const GET_EXAMPLE_DATA = gql`
+// query
+// {
+//   GetRates {
+//     rates(currency: "USD") {
+//       currency
+//     }
+  
+// }`

@@ -1,22 +1,22 @@
 import React,{useEffect} from "react";
 import { useQuery, gql } from "@apollo/client";
-import  {LoadExampleImages}  from "../graphQL/Queries";
+// import  {LoadExampleImages}  from "../graphQL/Queries";
 
 
 const GetExampleImages=()=> {
 
-  const {error, loading, data}= useQuery(LoadExampleImages);
+//   const {error, loading, data}= useQuery(LoadExampleImages);
 
-  useEffect(() => {
+//   useEffect(() => {
     
-console.log('data', data.getExampleImages.verticals[0].image.url);
+// console.log('data', data.getExampleImages.verticals[0].image.url);
 
-  }, [data])
+//   }, [data])
   return (
   
     <div>
     <h2>My first Apollo app 🚀 {}</h2>
-    <img src={data.getExampleImages.verticals[0].image.url} width={500} height={500}/>
+    {/* <img src={data.getExampleImages.verticals[0].image.url} width={500} height={500}/> */}
   </div>
   );
 }
