@@ -10,6 +10,11 @@ import qrcode from "../assets/images/qrcode.png"
 
 const LandingPage = (props) => {
   const [uploadImage, setUploadImage] = useState();
+
+  if(uploadImage){
+    props.history.push('/:key/:uuid/frameselection', uploadImage)
+  }
+
   return (
     <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', flex: 0.4 }}>
@@ -32,11 +37,11 @@ const LandingPage = (props) => {
             </label>
           </div>
           {/* <Link to="FrameSelection" style={{textDecoration: 'none'}}> */}
-            <div className='step2-rbbox' >
+            <div className='step2-rbbox'>
               <div style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
                 <form action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
-                  <input name="source" type="file" value={uploadImage} onChange={(img) => setUploadImage(img.target.value)} id="step2-uploadfile" hidden />
-                  <a href="FrameSelection.js"></a> 
+                  <input type="file" onChange={(img) => setUploadImage(URL.createObjectURL(img.target.files[0]))}
+                   id="step2-uploadfile" hidden />
                 </form>
                 <div className='step2-rbbutton' style={{ flexDirection: 'row', display: 'flex', justifyContent: 'space-between', width: 150, height: 38, paddingRight: 25, paddingLeft: 20 }} >
                   <img src={thumbnail1} style={{ width: 20, height: 20, }} />
@@ -71,7 +76,7 @@ const LandingPage = (props) => {
               // flex:1
 
             }}>
-            <Link to={{pathname: "/:key/examples", state : uploadImage}}  style={{textDecoration: 'none'}} >
+            <Link to={{pathname: "/:key/examples"}}  style={{textDecoration: 'none'}} >
               <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
                 <div style={{ marginLeft: 25, marginTop: 10 }}>
                   <img style={{ width: 18, height: 18 }} src={thumbnail} />
