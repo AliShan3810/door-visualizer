@@ -79,7 +79,7 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link key={index} to={{pathname: "/:key/:uuid/frameselection", state: imagePath}}>
+                  <Link to={{pathname:"FrameSelection", state: item.image}}>
                     <div key={index} style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
@@ -96,9 +96,9 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link key={index} to="/:key/:uuid/frameselection">
-                    <div key={index} style={{}}>
-                      <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                  <Link to={{pathname:"FrameSelection", state: item.image}}>
+                    <div key={index}>
+                      <img src={item.image} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   </Link>
                 )
