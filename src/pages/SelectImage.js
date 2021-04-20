@@ -72,7 +72,7 @@ const SelectImage = (props) => {
         </div>
 
         <div style={{ display: 'flex', marginTop: 30 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', }}>
+          <div style={{ flexWrap: 'wrap', }}>
             <label style={{ fontFamily: 'Roboto', fontSize: 15, fontWeight: 500 }}>
               Horizontals
             </label>
@@ -88,7 +88,7 @@ const SelectImage = (props) => {
               })}
             </div>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', }}>
+          <div style={{ flexWrap: 'wrap', }}>
 
             <label style={{ fontFamily: 'Roboto', fontSize: 15, fontWeight: 500 }}>
               Verticals

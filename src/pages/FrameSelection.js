@@ -14,8 +14,8 @@ import AreaSelection from "../components/AreaSelection";
 import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
 
 const FrameSelection = (props) => {
-  const ImagePath = props.location.state.imageUrl
-  const key = props.location.state.key
+  const ImagePath = props?.location?.state?.imageUrl
+  const key = props?.location?.state?.key
   const { loading, error, data } = useQuery(GET_USER_SCENERIO_ID);
 
   const [imgW, setImgW] = useState(1);
@@ -56,16 +56,15 @@ const FrameSelection = (props) => {
   }, []);
   const imageWidth = calcImgWidth(imgW, imgH);
   useEffect(() => {
-    if(imageWidth < window.innerHeight)
-  {  
-      setx(selectionWidth*0.2)
-      sety(centerRectangleY + selectionWidth*0.2)
-      setx2(selectionWidth*0.2)
-      sety2(centerRectangleY + selectionWidth*1.65)
-      setx4(selectionWidth*0.9)
-      sety4(selectionWidth*0.2)
-      setx3(selectionWidth*0.9)
-      sety3(centerRectangleY + selectionWidth*1.65)
+    if (imageWidth < window.innerHeight) {
+      setx(selectionWidth * 0.2)
+      sety(centerRectangleY + selectionWidth * 0.2)
+      setx2(selectionWidth * 0.2)
+      sety2(centerRectangleY + selectionWidth * 1.65)
+      setx4(selectionWidth * 0.9)
+      sety4(selectionWidth * 0.2)
+      setx3(selectionWidth * 0.9)
+      sety3(centerRectangleY + selectionWidth * 1.65)
     }
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
   }, [imgW, imgH])
@@ -138,7 +137,7 @@ const FrameSelection = (props) => {
               fillEnabled={false}
               opacity={1}
             /> */}
-            {(imageWidth > window.innerHeight) && ( y == 0)
+            {(imageWidth > window.innerHeight) && (y == 0)
               ?
               <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
               :
@@ -148,7 +147,7 @@ const FrameSelection = (props) => {
         </Stage>
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
-      <div style={{ flex: 0.4, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div style={{ flex: 0.39, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ marginLeft: 30, }}>
           <div style={{ marginBottom: 30, }}>
             <img src={circle} style={{ width: 50, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
@@ -167,7 +166,7 @@ const FrameSelection = (props) => {
               door frame.
             </label>
           </div>
-          <Link to={{pathname:`/${key}/uuid/imagevisualization`, state: {imageUrl: ImagePath, key:key}}} style={{ textDecoration: "none" }}>
+          <Link to={{ pathname: `/${key}/uuid/imagevisualization`, state: { imageUrl: ImagePath, key: key } }} style={{ textDecoration: "none" }}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done
