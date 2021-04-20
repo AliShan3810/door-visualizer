@@ -71,6 +71,8 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
         }}
         width={50}
         height={50}
+        offsetX={25}
+        offsetY={25}
       />
       <Image
         image={borderImage}
@@ -92,6 +94,8 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
         // }}
         width={50}
         height={50}
+        offsetX={25}
+        offsetY={25}
       />
       <Image
         image={borderImage}
@@ -113,6 +117,8 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
         // }}
         width={50}
         height={50}
+        offsetX={25}
+        offsetY={25}
       />
       <Image
         image={borderImage}
@@ -134,6 +140,8 @@ const BorderSelection = ({ x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3
         // }}
         width={50}
         height={50}
+        offsetX={25}
+        offsetY={25}
       />
     </Group>
   )
