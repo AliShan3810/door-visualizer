@@ -1,5 +1,6 @@
-import React, {useEffect,useRef} from "react";
+import React, {useEffect,useRef,useState} from "react";
 import { Link } from 'react-router-dom';
+import { Stage, Layer, Image } from 'react-konva';
 import {
 	WebGLRenderer,
 	Scene,
@@ -33,25 +34,36 @@ import shadowRight1 from "../assets/shadows_new/own_flat_shadow-right1.png";
 import shadowCentre from "../assets/shadows_new/own_flat_shadow-center.png";
 import shadowLeft1 from "../assets/shadows_new/own_flat_shadow-left1.png";
 import shadowLeft2 from "../assets/shadows_new/own_flat_shadow-left2.png";
+
 const ImageVisualization = (props) => {
   
+  const [imgW, setImgW] = useState(1);
+  const [imgH, setImgH] = useState(1);
+  const [image, setImage] = useState(new window.Image());
+
+  const heightCalculate = window.innerHeight - 15 - 15
+
+  const calcImgWidth = (imageW, imageH) => {
+    return heightCalculate * (imageW / imageH)
+  }
   const canvasRef = useRef();
   const imagePath = props.location.state.imageUrl
   const key = props.location.state.key
+  const imageWidth = calcImgWidth(imgW, imgH);
 
   var scene = new Scene();
   var camera = new PerspectiveCamera(
     75,
-    window.innerWidth / window.innerHeight,
+    window.innerWidth / heightCalculate,
     0.1,
     1000
   );
   var renderer = new WebGLRenderer({ alpha: true, preserveDrawingBuffer: true });
   renderer.autoClear = true;
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, heightCalculate);
   useEffect(() => {
     
-    const image = new Image();
+    // const image = new window.Image();
     const DOOR_SRC = deinetuer;
     var doorSrc = DOOR_SRC;
     const door = new Object3D();
@@ -59,16 +71,19 @@ const ImageVisualization = (props) => {
     const canvasThree = canvasRef.current;
     const canvasImage = canvasThree.getContext('2d');
     const ctxCanvasThree = canvasThree.getContext("2d");
-    canvasThree.width = 1600
-    canvasThree.height = 1200;
+    // canvasThree.width = 612
+    // canvasThree.height = 407;
     
     image.onload = () => {
-      canvasImage.drawImage(image, 0, 0, image.width, image.height);
+      // canvasImage.drawImage(image, 0, 0, image.width, image.height);
+      setImgW(image.width);
+      setImgH(image.height);
       applyLights()
     };
     image.src = imagePath;
+    setImage(image)
     // var lights = [];
-    var doorImage = new Image();
+    const doorImage = new window.Image();
     // var backgroundImage= new Image();
     var light_sources, sum, len, area_sum, average, d_img;
     // var currFrame = [];
@@ -319,6 +334,11 @@ const ImageVisualization = (props) => {
     
     //   return vector;
     // }
+
+    const doorImageWidth = (imageW, imageH) => {
+      return heightCalculate * (imageW / imageH)
+    }
+
     const handleTextureLoad = (texture) => {
       // removeAllPlanes();
       d_img = new MeshPhongMaterial({
@@ -345,19 +365,15 @@ const ImageVisualization = (props) => {
       }
     }
     doorTexture.load(doorSrc, handleTextureLoad, undefined, undefined);
-    //ANCHOR Door Image Load Event Handler
+    //ANCHOR Door Image Load Event Handle
     doorImage.addEventListener("load", () => {
       // ctxCanvasThree.clearRect(0, 0, canvasThree.width, canvasThree.height);
       ctxCanvasThree.drawImage(
         doorImage,
         0,
         0,
-        doorImage.width,
-        doorImage.height,
-        0,
-        0,
-        ctxCanvasThree.canvas.width,
-        ctxCanvasThree.canvas.height
+        doorImageWidth(doorImage.width, doorImage.height),
+        heightCalculate,
       );
       
     //   door.children[0].geometry.verticesNeedUpdate = true;
@@ -530,18 +546,32 @@ const ImageVisualization = (props) => {
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.15, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
         <Link to={`/${key}/uuid/frameselection`}>
-          <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <div style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
           </div>
         </Link>
-        <div class='camera' style={{ position: 'absolute', marginTop: 60 }}>
-          <img src={cameraImage} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
+        <div class='camera' style={{ position: 'absolute', marginTop: 50 }}>
+          <img src={cameraImage} style={{ width: 18, objectFit: 'fill' }} alt="Door" />
         </div>
       </div>
-      <div style={{ flex: 0.4, marginTop: 15}}>
-        {/* <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" /> */}
-        <canvas ref={canvasRef} />
+      <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
+        <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <Layer>
+            <Image
+              x={0}
+              y={0}
+              image={image}
+              ref={canvasRef}
+              width={imageWidth}
+              height={heightCalculate}
+            />
+          </Layer>
+        </Stage>
       </div>
+      {/* <div style={{ flex: 0.4, marginTop: 15}}> */}
+        {/* <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" /> */}
+        {/* <canvas ref={canvasRef} /> */}
+      {/* </div> */}
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
       <div style={{ flex: 0.6, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ marginLeft: 20, }}>
@@ -556,16 +586,16 @@ const ImageVisualization = (props) => {
           <div style={{ display: 'flex', }}>
             <div style={{ marginTop: 150, marginRight: 100, position: 'absolute', display: 'flex', flexDirection: 'column', }}>
               <div class="icon1" style={{}}>
-                <img src={rightArrow} style={{ width: 26, objectFit: 'fill' }} alt="Door" />
+                <img src={rightArrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
               </div>
               <div class="icon2" style={{}}>
-                <img src={downArrow} style={{ width: 15, objectFit: 'fill', }} alt="Door" />
+                <img src={downArrow} style={{ width: 13, objectFit: 'fill', }} alt="Door" />
               </div>
               <div class="icon3" style={{}}>
-                <img src={share} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
+                <img src={share} style={{ width: 15, objectFit: 'fill' }} alt="Door" />
               </div>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', marginRight: 100, marginLeft: 100 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', marginRight: 100, marginLeft: 100, overflowY: 'scroll', height: 350 }}>
               {images.map((item, index) => {
                 return (
                   <div key={index} style={{}}>

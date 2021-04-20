@@ -48,7 +48,7 @@ const LandingPage = (props) => {
   if (userKey.error) return <p>Error :(</p>;
 
   if (uploadImage && uuid) {
-    props.history.push(`/${key}/${uuid}/frameselection`, uploadImage)
+    props.history.push({pathname:`/${key}/${key}/frameselection`, state:{imageUrl: uploadImage, key: key}})
   }
   if (keyState) {
     return (

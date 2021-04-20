@@ -67,7 +67,7 @@ const SelectImage = (props) => {
             <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
           </div>
         </Link>
-        <div style={{ marginTop: 30 }}>
+        <div style={{ marginTop: 10 }}>
           <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
             Choose an image
           </label>
@@ -90,8 +90,7 @@ const SelectImage = (props) => {
               })}
             </div>
           </div>
-          <div style={{ flexWrap: 'wrap', }}>
-
+          <div style={{ flexWrap: 'wrap' }}>
             <label style={{ fontFamily: 'Roboto', fontSize: 15, fontWeight: 500 }}>
               Verticals
             </label>

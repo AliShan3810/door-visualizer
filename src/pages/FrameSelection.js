@@ -37,8 +37,9 @@ const FrameSelection = (props) => {
   const imageRef = useRef();
   const borderImageRef = useRef();
   const doubleArrowImageRef = useRef();
+  const heightCalculate = window.innerHeight - 15 - 15
   const calcImgWidth = (imageW, imageH) => {
-    return window.innerHeight * (imageW / imageH)
+    return heightCalculate * (imageW / imageH)
   }
   useEffect(() => {
     const img = new window.Image();
@@ -57,7 +58,7 @@ const FrameSelection = (props) => {
   }, []);
   const imageWidth = calcImgWidth(imgW, imgH);
   useEffect(() => {
-    if (imageWidth < window.innerHeight) {
+    if (imageWidth < heightCalculate) {
       setx(selectionWidth * 0.2)
       sety(centerRectangleY + selectionWidth * 0.2)
       setx2(selectionWidth * 0.2)
@@ -73,6 +74,7 @@ const FrameSelection = (props) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
+      console.log('this.width',this.width);
       setImgW(this.width);
       setImgH(this.height);
     }
@@ -84,14 +86,14 @@ const FrameSelection = (props) => {
 
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
-      <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ position: "absolute", zIndex: 1, top: 15, left: 10 }}>
         <Link to={`/${key}`}>
           <div
             style={{
               backgroundColor: "#219EBC",
-              width: 40,
+              width: 35,
               borderRadius: 40,
-              height: 40,
+              height: 35,
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
@@ -105,8 +107,8 @@ const FrameSelection = (props) => {
           </div>
         </Link>
       </div>
-      <div style={{ flex: 0.3 }}>
-        <Stage x={0} y={0} width={imageWidth} height={window.innerHeight}>
+      <div style={{ marginTop: 15, marginBottom: 15 }}>
+        <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
           <Layer>
             <Image
               x={0}
@@ -114,7 +116,7 @@ const FrameSelection = (props) => {
               image={image}
               ref={imageRef}
               width={imageWidth}
-              height={window.innerHeight}
+              height={heightCalculate}
               fillEnabled={false}
               opacity={1}
             />
@@ -138,7 +140,7 @@ const FrameSelection = (props) => {
               fillEnabled={false}
               opacity={1}
             /> */}
-            {(imageWidth > window.innerHeight) && (y == 0)
+            {(imgW > imgH) && (y == 0)
               ?
               <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
               :
@@ -148,7 +150,7 @@ const FrameSelection = (props) => {
         </Stage>
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
-      <div style={{ flex: 0.39, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ marginLeft: 30, }}>
           <div style={{ marginBottom: 30, }}>
             <img src={circle} style={{ width: 50, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
