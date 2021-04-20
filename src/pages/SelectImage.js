@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useQuery, gql } from "@apollo/client";
+import { useQuery } from "@apollo/client";
 import { LoadExampleImages } from "../graphQL/Queries";
 import { Link } from 'react-router-dom'
 
@@ -17,7 +17,7 @@ import { collectFields } from "graphql/execution/execute";
 
 
 const SelectImage = (props) => {
-  const imagePath = props.location.state
+  var key = props.match.params.key;
   // const horizontalImages = [
   //   { id: 1, image: door1 },
   //   { id: 2, image: door2 },
@@ -41,8 +41,7 @@ const SelectImage = (props) => {
   const [horizontalImages, setHorizontalImage] = useState([])
 
   useEffect(() => {
-    if(!loading)
-    {
+    if (!loading) {
       setVerticalImage(data.getExampleImages.verticals)
       setHorizontalImage(data.getExampleImages.horizontals)
     }
@@ -50,7 +49,8 @@ const SelectImage = (props) => {
   }, [loading])
 
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
+
   if (error) return <p>Error :(</p>;
 
   return (
@@ -60,7 +60,7 @@ const SelectImage = (props) => {
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
       <div style={{ flex: 0.6, marginLeft: 50, marginTop: 110, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <Link style={{ width: 50 }} to="/<key>">
+        <Link style={{ width: 50 }} to="/Hello World">
           <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
           </div>
@@ -79,7 +79,7 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link to={{pathname:"FrameSelection", state: item.image}}>
+                  <Link to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
                     <div key={index} style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
@@ -96,9 +96,9 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link to={{pathname:"FrameSelection", state: item.image}}>
+                  <Link to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
                     <div key={index}>
-                      <img src={item.image} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                      <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   </Link>
                 )

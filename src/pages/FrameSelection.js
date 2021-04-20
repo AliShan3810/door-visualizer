@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from 'react-router-dom'
-import Konva from 'konva';
 import { Stage, Layer, Circle, Image, Text, Line, Rect, Group } from 'react-konva';
+import { useQuery } from "@apollo/client";
+
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
 import circle from "../assets/images/circle.png"
@@ -10,8 +11,12 @@ import boderIcon from "../assets/images/border_icon.png"
 import doubleArrow from "../assets/images/double_arrow.png"
 import BorderSelection from "../components/BorderSelection";
 import AreaSelection from "../components/AreaSelection";
+import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
+
 const FrameSelection = (props) => {
-  const ImagePath = props.location.state
+  const ImagePath = props.location.state.imageUrl
+  const key = props.location.state.key
+  const { loading, error, data } = useQuery(GET_USER_SCENERIO_ID);
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -73,10 +78,14 @@ const FrameSelection = (props) => {
     }
   }
   const selectionWidth = 400;
+
+  if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
+  if (error) return <p>Error :(</p>;
+
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.3, marginTop: 20, marginRight: 20, display: 'flex', justifyContent: 'flex-end' }}>
-        <Link to="/">
+        <Link to={`/${key}`}>
           <div
             style={{
               backgroundColor: "#219EBC",
@@ -158,7 +167,7 @@ const FrameSelection = (props) => {
               door frame.
             </label>
           </div>
-          <Link to={{pathname:"/:key/:uuid/imagevisualization", state: ImagePath}} style={{ textDecoration: "none" }}>
+          <Link to={{pathname:`/${key}/uuid/imagevisualization`, state: {imageUrl: ImagePath, key:key}}} style={{ textDecoration: "none" }}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done

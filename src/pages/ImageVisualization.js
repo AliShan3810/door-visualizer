@@ -36,8 +36,8 @@ import shadowLeft2 from "../assets/shadows_new/own_flat_shadow-left2.png";
 const ImageVisualization = (props) => {
   
   const canvasRef = useRef();
-  const imagePath = props.location.state
-  console.log('imsdsdage', imagePath);
+  const imagePath = props.location.state.imageUrl
+  const key = props.location.state.key
 
   var scene = new Scene();
   var camera = new PerspectiveCamera(
@@ -529,7 +529,7 @@ const ImageVisualization = (props) => {
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.15, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-        <Link to="FrameSelection">
+        <Link to={`/${key}/uuid/frameselection`}>
           <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
           </div>

@@ -17,29 +17,30 @@ import ImageVisualization from './pages/ImageVisualization';
 
 const App = () => {
 
-  const [uuid, setUuid] = useState('')
-  const [key, setKey] = useState('')
+  // const [uuid, setUuid] = useState('')
+  // const [key, setKey] = useState('')
 
-  var userUuid = useQuery(GET_USER_SCENERIO_ID)
+  // var userUuid = useQuery(GET_USER_SCENERIO_ID)
 
-  var userKey = useQuery(GET_CUSTOMER_KEY)
+  // var userKey = useQuery(GET_CUSTOMER_KEY)
 
 
-  useEffect(() => {
+  // useEffect(() => {
 
-    if (!userUuid.loading && !userKey.loading) {
-      setUuid(userUuid.data.getUserScenario.id)
-      setKey(userKey.data.getCustomer.key)
-    }
+  //   if (!userUuid.loading && !userKey.loading) {
+  //     setUuid(userUuid.data.getUserScenario.id)
+  //     setKey(userKey.data.getCustomer.key)
+  //   }
 
-  }, [userUuid.loading, userKey.loading])
+  // }, [userUuid.loading, userKey.loading])
 
-  if (userUuid.loading && userKey.loading) return <p>Loading...</p>;
-  if (userUuid.error && userKey.error) return <p>Error :(</p>;
+  // if (userUuid.loading && userKey.loading) return <p>Loading...</p>;
+  // if (userUuid.error && userKey.error) return <p>Error :(</p>;
 
   return (
     <BrowserRouter>
       {/* <Route exact path="/" component={App} /> */}
+
       <Route path="/:key" exact component={LandingPage} />
       <Route path="/:key/examples" component={SelectImage} />
       <Route path="/:key/:uuid/frameselection" component={FrameSelection} />

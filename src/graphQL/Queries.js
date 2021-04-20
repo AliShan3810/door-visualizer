@@ -27,7 +27,7 @@ export const GET_CUSTOMER_KEY = gql`
 query
 {
   
-  getCustomer(customerKey:"ssssd"){
+  getCustomer(customerKey:"key"){
 key
     
   }
@@ -40,6 +40,28 @@ query
   
   getUserScenario(id:"dsdsds"){
     id
+        image{
+          id
+          url
+        }
+        corners{
+          topLeft{
+            x
+            y
+          }
+          topRight{
+            x
+            y
+          }
+          bottomLeft{
+            x
+            y
+          }
+          bottomRight{
+            x
+            y
+          }
+        }
       
         
       }
