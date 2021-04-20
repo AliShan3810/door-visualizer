@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom'
-import { useQuery, gql } from "@apollo/client";
+import { useQuery, gql, useMutation } from "@apollo/client";
 import { GET_CUSTOMER_KEY } from "../graphQL/Queries";
+import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
 
 
 import "../css/LandingPage.css";
@@ -13,27 +14,41 @@ import qrcode from "../assets/images/qrcode.png"
 
 
 const LandingPage = (props) => {
-  const [uploadImage, setUploadImage] = useState();
+  const [uploadImage, setUploadImage] = useState(null);
   const [keyState, setKeyState] = useState(false);
   var key = props.match.params.key;
 
+  const [uploadData, { data }] = useMutation(CREATE_USER_SCENERIO);
 
-  const { data, loading, error } = useQuery(GET_CUSTOMER_KEY,
-    { variables: { key: `${key}` } });
+  //   const uploadFile=()=>{
 
+  // uploadData({
+  //   variables:{
+  //     fileUpload: uploadImage
+  //   }
+  // })
+  //   }
+  var uuid = data?.createUserScenario?.id
+  var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: `${key}` } });
   useEffect(() => {
-    if (!loading) {
-      if (data.getCustomer.key) {
+    if (!userKey.loading) {
+      if (userKey.data.getCustomer.key) {
         setKeyState(true)
       }
     }
-  }, [loading])
+  }, [userKey.loading])
 
-  if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (error) return <p>Error :(</p>;
+  useEffect(() => {
+    if (!userKey.loading) {
 
-  if (uploadImage) {
-    props.history.push(`/${key}/${key}/frameselection`, uploadImage)
+    }
+  }, [uploadImage])
+
+  if (userKey.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
+  if (userKey.error) return <p>Error :(</p>;
+
+  if (uploadImage && uuid) {
+    props.history.push(`/${key}/${uuid}/frameselection`, uploadImage)
   }
   if (keyState) {
     return (
@@ -60,8 +75,10 @@ const LandingPage = (props) => {
             {/* <Link to="FrameSelection" style={{textDecoration: 'none'}}> */}
             <div className='step2-rbbox'>
               <div style={{ flexDirection: 'row', display: 'flex', justifyContent: 'center' }}>
-                <form action="{% url 'upload' %}" method="POST" enctype="multipart/form-data">
-                  <input type="file" onChange={(img) => setUploadImage(URL.createObjectURL(img.target.files[0]))}
+                <form action="#" method="POST" enctype="multipart/form-data">
+                  <input type="file" onChange={(img) => {setUploadImage(URL.createObjectURL(img.target.files[0]))
+                uploadData({ variables: { customerKey: "asdadas" } });  
+                }}
                     id="step2-uploadfile" hidden />
                 </form>
                 <div className='step2-rbbutton' style={{ flexDirection: 'row', display: 'flex', justifyContent: 'space-between', width: 150, height: 38, paddingRight: 25, paddingLeft: 20 }} >
@@ -97,7 +114,7 @@ const LandingPage = (props) => {
                 // flex:1
 
               }}>
-              <Link to={{ pathname: `/${key}/examples`, state: key }} style={{ textDecoration: 'none' }} >
+              <Link  to={{ pathname: `/${key}/examples`, state: {key : key, uuid: uuid} }} style={{ textDecoration: 'none' }} >
                 <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
                   <div style={{ marginLeft: 25, marginTop: 10 }}>
                     <img style={{ width: 18, height: 18 }} src={thumbnail} />

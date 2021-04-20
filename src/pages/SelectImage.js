@@ -18,6 +18,8 @@ import { collectFields } from "graphql/execution/execute";
 
 const SelectImage = (props) => {
   var key = props.match.params.key;
+  var uuid = props.match.params.uuid;
+
   // const horizontalImages = [
   //   { id: 1, image: door1 },
   //   { id: 2, image: door2 },
@@ -79,7 +81,7 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
+                  <Link to={{ pathname: `/${key}/${uuid}/frameselection`, state: {imageUrl: item.thumbnail.url, key:key, uuid:uuid} }}>
                     <div key={index} style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
@@ -96,7 +98,7 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
+                  <Link  to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
                     <div key={index}>
                       <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
