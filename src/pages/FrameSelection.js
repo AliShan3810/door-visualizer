@@ -15,6 +15,8 @@ import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
 
 const FrameSelection = (props) => {
   const ImagePath = props.location.state?.imageUrl
+
+  console.log('datass', ImagePath);
   const key = props.location.state?.key
   const uuid = props.location.state?.uuid
   const { loading, error, data } = useQuery(GET_USER_SCENERIO_ID);
@@ -74,7 +76,6 @@ const FrameSelection = (props) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
-      console.log('this.width',this.width);
       setImgW(this.width);
       setImgH(this.height);
     }
@@ -82,7 +83,7 @@ const FrameSelection = (props) => {
   const selectionWidth = 400;
 
   if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (error) return <p>Error :(</p>;
+  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{  fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
