@@ -41,7 +41,7 @@ const FrameSelection = (props) => {
   const imageRef = useRef();
   const borderImageRef = useRef();
   const doubleArrowImageRef = useRef();
-  const heightCalculate = window.innerHeight - 15 - 15
+  const heightCalculate = window.innerHeight - 10 - 30
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
@@ -97,8 +97,10 @@ const FrameSelection = (props) => {
   if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
+    imageWidth > heightCalculate ?
+    (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
-      <div style={{ position: "absolute", zIndex: 1, top: 15, left: 10 }}>
+      <div style={{ position: "absolute", zIndex: 1, top: 10, left: 10 }}>
         <Link to={`/${key}`}>
           <div
             style={{
@@ -119,7 +121,7 @@ const FrameSelection = (props) => {
           </div>
         </Link>
       </div>
-      <div style={{ marginTop: 15, marginBottom: 15 }}>
+      <div style={{ marginTop: 10, marginBottom: 30 }}>
         <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
           <Layer>
             <Image
@@ -132,26 +134,6 @@ const FrameSelection = (props) => {
               fillEnabled={false}
               opacity={1}
             />
-            {/* <Image
-              x={centerRectangleX}
-              y={0}
-              image={borderImage}
-              // ref={imageRef}
-              width={50}
-              height={100}
-              fillEnabled={false}
-              opacity={1}
-            />
-            <Image
-              x={centerRectangleX + selectionWidth}
-              y={0}
-              image={borderImage}
-              // ref={imageRef}
-              width={50}
-              height={100}
-              fillEnabled={false}
-              opacity={1}
-            /> */}
             {(imgW > imgH) && (y == 0)
               ?
               <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
@@ -162,20 +144,85 @@ const FrameSelection = (props) => {
         </Stage>
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div style={{ marginLeft: 30, }}>
-          <div style={{ marginBottom: 30, }}>
-            <img src={circle} style={{ width: 50, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
-          </div>
-          <label
-            style={{ fontFamily: "Roboto", fontSize: 60, fontWeight: 700 }}
-          >
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80  }}>
+        <div style={{marginLeft: 40}}>
+          <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
             Nice!
           </label>
-          <div style={{ textAlign: "justify", width: 300, marginTop: 5 }}>
+          <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
             <label
-              style={{ fontFamily: "Roboto", fontSize: 20, fontWeight: 400 }}
+              style={{ fontFamily: "Roboto",color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
             >
+              Now please help us place your door properly.
+              Drag this window to the center of your existing door or wall opening.
+            </label>
+          </div>
+          <Link to={{ pathname: `/${key}/uuid/imagevisualization`, state: { imageUrl: ImagePath, key: key } }} style={{textDecoration: "none"}}>
+            <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+              <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+                Done
+              </label>
+            </div>
+          </Link>
+        </div>
+      </div>
+    </div> )
+    : (
+      <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
+      <div style={{ flex: 0.3, marginTop: 15, marginRight: 5, display: 'flex', justifyContent: 'flex-end' }}>
+        <Link to={`/${key}`}>
+          <div
+            style={{
+              backgroundColor: "#219EBC",
+              width: 35,
+              borderRadius: 40,
+              height: 35,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <img
+              src={arrow}
+              style={{ width: 25, objectFit: "fill" }}
+              alt="Door"
+            />
+          </div>
+        </Link>
+      </div>
+      <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
+        <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <Layer>
+            <Image
+              x={0}
+              y={0}
+              image={image}
+              ref={imageRef}
+              width={imageWidth}
+              height={heightCalculate}
+              fillEnabled={false}
+              opacity={1}
+            />
+            {(imgW > imgH) && (y == 0)
+              ?
+              <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+              :
+              <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImage={borderImage} borderImageRef={borderImageRef} />
+            }
+          </Layer>
+        </Stage>
+      </div>
+      <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+      <div style={{ flex: 0.3, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{marginLeft: 40, marginTop: 30}}>
+          <div style={{marginLeft: -15}}>
+            <img src={circle} style={{ width: 150, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
+          </div>
+          <label style={{ fontFamily: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+            Nice!
+          </label>
+          <div style={{ textAlign: "justify", width: 300, marginTop: 15 }}>
+            <label style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}>
               Now please help us place your door properly. Pull these dots all
               the way to the outermost edges of your wall opening or existing
               door frame.
@@ -191,6 +238,7 @@ const FrameSelection = (props) => {
         </div>
       </div>
     </div>
+    )
   );
 };
 export default FrameSelection;
