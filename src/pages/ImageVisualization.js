@@ -39,7 +39,7 @@ const ImageVisualization = (props) => {
   const [imgH, setImgH] = useState(1);
   const [image, setImage] = useState(new window.Image());
 
-  const heightCalculate = window.innerHeight - 15 - 15
+  const heightCalculate = window.innerHeight - 45 - 45
 
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
@@ -60,7 +60,7 @@ const ImageVisualization = (props) => {
   );
   var renderer = new WebGLRenderer({ alpha: true, preserveDrawingBuffer: true });
   renderer.autoClear = true;
-  renderer.setSize(window.innerWidth, heightCalculate);
+  renderer.setSize(heightCalculate);
   useEffect(() => {
     
     // const image = new window.Image();
@@ -543,15 +543,91 @@ const ImageVisualization = (props) => {
     { id: 12, image: door11 },
   ]
   return (
-    <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
-      <div style={{ flex: 0.15, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+    imageWidth > heightCalculate ?
+    (<div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
+      <div style={{ position: "absolute", zIndex: 1, top: 15, left: 30 }}>
+        <Link to={`/${key}/${uuid}/refine`}>
+          <div style={{ backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
+          </div>
+        </Link>
+      </div>
+      <div style={{display: 'flex', flexDirection: 'column'}}>
+        <div style={{flex: 0.3, marginTop: 40}}>
+          <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+            <Layer>
+              <Image
+                x={0}
+                y={0}
+                image={image}
+                ref={canvasRef}
+                width={imageWidth}
+                height={heightCalculate}
+              />
+            </Layer>
+          </Stage>
+        </div>
+          <div style={{display: 'flex', justifyContent: 'space-between'}}>
+            <div>
+              <div class='camera' style={{marginLeft: 30, marginTop: 10}}>
+                <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3}} alt="Door" />
+              </div>
+            </div>
+            <div style={{display: 'flex'}}>
+              <div class="icon1">
+                <img src={rightArrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
+              </div>
+              <div class="icon2" style={{marginLeft: 20}}>
+                <img src={downArrow} style={{ width: 13, objectFit: 'fill', }} alt="Door" />
+              </div>
+              <div class="icon3" style={{marginLeft: 20}}>
+                <img src={share} style={{ width: 15, objectFit: 'fill' }} alt="Door" />
+              </div>
+            </div>
+          </div>
+        {/* <div style={{ flex: 0.4, marginTop: 15}}> */}
+          {/* <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" /> */}
+          {/* <canvas ref={canvasRef} /> */}
+        {/* </div> */}
+      </div>
+      <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+      <div style={{ flex: 0.6, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{marginLeft: 40}}>
+          <div style={{marginBottom: 30}}>
+            <label style={{ fontFamily: 'Roboto', color: '#3A3A3A', fontSize: 60, fontWeight: 700 }}>
+              VISUALIZE
+            </label>
+            <div style={{ textAlign: 'justify', width: 300 }}>
+              <label style={{ fontFamily: 'Roboto', color: '#3A3A3A', fontSize: 20, fontWeight: 400 }}>
+                Scroll through our range of doors and pick one you like.
+            </label>
+          </div>
+          </div>
+          <div style={{width: 480}}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', overflowY: 'scroll', height: 350 }}>
+              {images.map((item, index) => {
+                return (
+                  <div key={index}>
+                    <img src={item.image} style={{ width: 100, height: 180, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    ) :
+    (
+      <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
+      <div style={{ flex: 0.15, marginTop: 20, marginRight: 10, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
         <Link to={`/${key}/${uuid}/refine`}>
           <div style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
+            <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
           </div>
         </Link>
         <div class='camera' style={{ position: 'absolute', marginTop: 50 }}>
-          <img src={cameraImage} style={{ width: 18, objectFit: 'fill' }} alt="Door" />
+          <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3 }} alt="Door" />
         </div>
       </div>
       <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
@@ -574,24 +650,26 @@ const ImageVisualization = (props) => {
       {/* </div> */}
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
       <div style={{ flex: 0.6, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div style={{ marginLeft: 20, }}>
-          <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
-            VISUALIZE
-          </label>
-          <div style={{ textAlign: 'justify', width: 300, marginBottom: 50, marginTop: 5 }}>
-            <label style={{ fontFamily: 'Roboto', fontSize: 20, fontWeight: 400 }}>
-              Scroll through our range of doors and pick one you like.
-          </label>
+        <div style={{marginLeft: 10}}>
+          <div style={{marginLeft: 35, marginBottom: 30}}>
+            <label style={{ fontFamily: 'Roboto', color: '#3A3A3A', fontSize: 60, fontWeight: 700 }}>
+              VISUALIZE
+            </label>
+            <div style={{ textAlign: 'justify', width: 300 }}>
+              <label style={{ fontFamily: 'Roboto', color: '#3A3A3A', fontSize: 20, fontWeight: 400 }}>
+                Scroll through our range of doors and pick one you like.
+            </label>
           </div>
-          <div style={{ display: 'flex', }}>
-            <div style={{ marginTop: 150, marginRight: 100, position: 'absolute', display: 'flex', flexDirection: 'column', }}>
-              <div class="icon1" style={{}}>
+          </div>
+          <div style={{}}>
+            <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', marginTop: 40}}>
+              <div class="icon1">
                 <img src={rightArrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
               </div>
-              <div class="icon2" style={{}}>
+              <div class="icon2">
                 <img src={downArrow} style={{ width: 13, objectFit: 'fill', }} alt="Door" />
               </div>
-              <div class="icon3" style={{}}>
+              <div class="icon3">
                 <img src={share} style={{ width: 15, objectFit: 'fill' }} alt="Door" />
               </div>
             </div>
@@ -599,7 +677,7 @@ const ImageVisualization = (props) => {
               {images.map((item, index) => {
                 return (
                   <div key={index} style={{}}>
-                    <img src={item.image} style={{ width: 100, height: 180, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                    <img src={item.image} style={{ width: 100, height: 180, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                   </div>
                 )
               })}
@@ -608,6 +686,7 @@ const ImageVisualization = (props) => {
         </div>
       </div>
     </div>
+    )
   );
 };
 export default ImageVisualization;

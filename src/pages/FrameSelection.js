@@ -16,7 +16,7 @@ import { UPLOAD_START_END_LOCATION } from "../graphQL/Mutations";
 
 
 const FrameSelection = (props) => {
-  const ImagePath = props.location.state?.imageUrl
+  const imagePath = props.location.state?.imageUrl
   const key = props.location.state?.key
   const uuid = props.location.state?.uuid
 
@@ -52,13 +52,13 @@ const FrameSelection = (props) => {
     borderImg.crossOrigin = "Anonymous";
     img.crossOrigin = "Anonymous";
     doubleArroww.crossOrigin = "Anonymous";
-    img.src = door5
+    img.src = imagePath
     doubleArroww.src = doubleArrow
     setImage(img);
     borderImg.src = boderIcon
     setBorderImage(borderImg);
     setDoubleArrowPath(doubleArroww)
-    setActualImageDimensions(door5);
+    setActualImageDimensions(imagePath);
   }, []);
 
   const imageWidth = calcImgWidth(imgW, imgH);
@@ -157,7 +157,7 @@ const FrameSelection = (props) => {
               Drag this window to the center of your existing door or wall opening.
             </label>
           </div>
-          <Link to={{ pathname: `/${key}/uuid/imagevisualization`, state: { imageUrl: ImagePath, key: key } }} style={{textDecoration: "none"}}>
+          <Link to={{pathname:`/${key}/${uuid}/doors`, state: {imageUrl: imagePath, key:key, uuid:uuid}}} style={{textDecoration: "none"}}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done
@@ -228,7 +228,7 @@ const FrameSelection = (props) => {
               door frame.
             </label>
           </div>
-          <Link to={{ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: ImagePath, key: key, uuid: uuid } }} style={{ textDecoration: "none" }}>
+          <Link to={{pathname:`/${key}/${uuid}/doors`, state: {imageUrl: imagePath, key:key, uuid:uuid}}} style={{ textDecoration: "none" }}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done

@@ -73,7 +73,7 @@ const SelectImage = (props) => {
               {horizontalImages.map((item, index) => {
                 return (
                   <Link key={index} to={{ pathname: `/${key}/${uuid}/refine`, state: {imageUrl: item.thumbnail.url, key:key, uuid:uuid} }}>
-                    <div  style={{}}>
+                    <div>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   </Link>
