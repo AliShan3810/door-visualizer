@@ -14,9 +14,9 @@ import AreaSelection from "../components/AreaSelection";
 import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
 
 const FrameSelection = (props) => {
-  const ImagePath = props.location.state.imageUrl
-  const key = props.location.state.key
-  const uuid = props.location.state.uuid
+  const ImagePath = props.location.state?.imageUrl
+  const key = props.location.state?.key
+  const uuid = props.location.state?.uuid
   const { loading, error, data } = useQuery(GET_USER_SCENERIO_ID);
 
   const [imgW, setImgW] = useState(1);
@@ -169,7 +169,7 @@ const FrameSelection = (props) => {
               door frame.
             </label>
           </div>
-          <Link to={{pathname:`/${key}/${uuid}/imagevisualization`, state: {imageUrl: ImagePath, key:key}}} style={{ textDecoration: "none" }}>
+          <Link to={{pathname:`/${key}/${uuid}/doors`, state: {imageUrl: ImagePath, key:key, uuid:uuid}}} style={{ textDecoration: "none" }}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done

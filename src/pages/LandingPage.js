@@ -20,24 +20,18 @@ const LandingPage = (props) => {
 
   const [uploadData, { data }] = useMutation(CREATE_USER_SCENERIO);
 
-  //   const uploadFile=()=>{
-
-  // uploadData({
-  //   variables:{
-  //     fileUpload: uploadImage
-  //   }
-  // })
-  //   }
+    
   var uuid = data?.createUserScenario?.id
   var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: `${key}` } });
+
   useEffect(() => {
     if (!userKey.loading) {
       if (userKey.data.getCustomer.key) {
+        uploadData({ variables: { customerKey: "asdadas" } }); 
         setKeyState(true)
       }
     }
   }, [userKey.loading])
-
   useEffect(() => {
     if (!userKey.loading) {
 
@@ -48,7 +42,7 @@ const LandingPage = (props) => {
   if (userKey.error) return <p>Error :(</p>;
 
   if (uploadImage && uuid) {
-    props.history.push({pathname:`/${key}/${key}/frameselection`, state:{imageUrl: uploadImage, key: key}})
+    props.history.push({pathname:`/${key}/${uuid}/refine`, state:{imageUrl: uploadImage, key: key, uuid: uuid}})
   }
   if (keyState) {
     return (
@@ -111,7 +105,6 @@ const LandingPage = (props) => {
                 marginTop: 20,
                 maxWidth: 260,
                 alignItems: 'center',
-                // flex:1
 
               }}>
               <Link  to={{ pathname: `/${key}/examples`, state: {key : key, uuid: uuid} }} style={{ textDecoration: 'none' }} >

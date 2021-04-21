@@ -6,20 +6,11 @@ import { Link } from 'react-router-dom'
 import door from "../assets/images/door.png"
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
-import door1 from "../assets/images/door1.png"
-import door2 from "../assets/images/door2.png"
-import door3 from "../assets/images/door3.png"
-import door4 from "../assets/images/door4.png"
-import door5 from "../assets/images/door5.png"
-import door6 from "../assets/images/door6.png"
-import door7 from "../assets/images/door7.png"
-import { collectFields } from "graphql/execution/execute";
 
 
 const SelectImage = (props) => {
-  var key = props.match.params.key;
-  var uuid = props.match.params.uuid;
-
+  var key = props.location.state.key;
+  var uuid = props.location.state.uuid;
   // const horizontalImages = [
   //   { id: 1, image: door1 },
   //   { id: 2, image: door2 },
@@ -62,7 +53,7 @@ const SelectImage = (props) => {
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
       <div style={{ flex: 0.6, marginLeft: 50, marginTop: 110, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <Link style={{ width: 50 }} to="/Hello World">
+        <Link style={{ width: 50 }} to={`/${key}`}>
           <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
           </div>
@@ -81,8 +72,8 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link to={{ pathname: `/${key}/${uuid}/frameselection`, state: {imageUrl: item.thumbnail.url, key:key, uuid:uuid} }}>
-                    <div key={index} style={{}}>
+                  <Link key={index} to={{ pathname: `/${key}/${uuid}/refine`, state: {imageUrl: item.thumbnail.url, key:key, uuid:uuid} }}>
+                    <div  style={{}}>
                       <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   </Link>
@@ -97,8 +88,8 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link  to={{ pathname: `/${key}/uuid/frameselection`, state: {imageUrl: item.thumbnail.url, key:key} }}>
-                    <div key={index}>
+                  <Link key={index}  to={{ pathname: `/${key}/uuid/refine`, state: {imageUrl: item.thumbnail.url, key:key} }}>
+                    <div >
                       <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   </Link>

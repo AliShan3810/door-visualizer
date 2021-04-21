@@ -21,8 +21,6 @@ import cameraImage from "../assets/images/camera.png"
 import share from "../assets/images/share.png"
 import rightArrow from "../assets/images/rightArrow.png"
 import downArrow from "../assets/images/downArrow.png"
-import door5 from "../assets/images/door5.png"
-import scene5 from "../assets/images/scene5.png"
 import canvasImg from "../assets/images/canvasImage.png"
 import door8 from "../assets/images/door8.png"
 import door9 from "../assets/images/door9.png"
@@ -49,6 +47,8 @@ const ImageVisualization = (props) => {
   const canvasRef = useRef();
   const imagePath = props.location.state.imageUrl
   const key = props.location.state.key
+  const uuid = props.location.state.uuid
+
   const imageWidth = calcImgWidth(imgW, imgH);
 
   var scene = new Scene();
@@ -545,7 +545,7 @@ const ImageVisualization = (props) => {
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ flex: 0.15, marginTop: 20, marginRight: 20, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-        <Link to={`/${key}/uuid/frameselection`}>
+        <Link to={`/${key}/${uuid}/refine`}>
           <div style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
           </div>

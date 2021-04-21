@@ -43,8 +43,8 @@ const App = () => {
 
       <Route path="/:key" exact component={LandingPage} />
       <Route path="/:key/examples" component={SelectImage} />
-      <Route path="/:key/:uuid/frameselection" component={FrameSelection} />
-      <Route path="/:key/:uuid/imagevisualization" component={ImageVisualization} />
+      <Route path="/:key/:uuid/refine" component={FrameSelection} />
+      <Route path="/:key/:uuid/doors" component={ImageVisualization} />
     </ BrowserRouter >
   )
 
