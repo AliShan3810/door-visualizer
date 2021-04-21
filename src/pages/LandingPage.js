@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from 'react-router-dom'
-import { useQuery, gql, useMutation } from "@apollo/client";
+import { useQuery, useMutation } from "@apollo/client";
 import { GET_CUSTOMER_KEY } from "../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
 
@@ -30,7 +30,7 @@ const LandingPage = (props) => {
   useEffect(() => {
     if (!userKey.loading) {
       if (userKey?.data?.getCustomer?.key) {
-        uploadData({ variables: { customerKey: "asdadas" } });
+        uploadData({ variables: { customerKey: `${key}` } });
         setKeyState(true)
       }
     }
@@ -38,7 +38,7 @@ const LandingPage = (props) => {
 
   useEffect(() => {
     if (uploadImage) {
-      uploadData({ variables: { customerKey: "asdadas" } });
+      uploadData({ variables: { customerKey: `${key}` } });
     }
   }, [uploadImage])
 

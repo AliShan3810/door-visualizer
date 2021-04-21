@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from 'react-router-dom'
-import { Stage, Layer, Circle, Image, Text, Line, Rect, Group } from 'react-konva';
-import { useQuery } from "@apollo/client";
+import { Stage, Layer, Image } from 'react-konva';
+import { useQuery, useMutation } from "@apollo/client";
 
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
@@ -12,19 +12,21 @@ import doubleArrow from "../assets/images/double_arrow.png"
 import BorderSelection from "../components/BorderSelection";
 import AreaSelection from "../components/AreaSelection";
 import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
+import { UPLOAD_START_END_LOCATION } from "../graphQL/Mutations";
+
 
 const FrameSelection = (props) => {
   const ImagePath = props.location.state?.imageUrl
-
-  console.log('datass', ImagePath);
   const key = props.location.state?.key
   const uuid = props.location.state?.uuid
-  const { loading, error, data } = useQuery(GET_USER_SCENERIO_ID);
+
+  const { loading, error } = useQuery(GET_USER_SCENERIO_ID);
+  const [uploadStartEndPoints, { data }] = useMutation(UPLOAD_START_END_LOCATION);
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
-  const [centerRectangleX, setCenterRectangleX] = useState(0);
-  const [centerRectangleY, setCenterRectangleY] = useState(0);
+  const [centerRectangleX, setCenterRectangleX] = useState(null);
+  const [centerRectangleY, setCenterRectangleY] = useState(null);
   const [x, setx] = useState(0);
   const [y, sety] = useState(0);
   const [x2, setx2] = useState(0);
@@ -58,7 +60,9 @@ const FrameSelection = (props) => {
     setDoubleArrowPath(doubleArroww)
     setActualImageDimensions(door5);
   }, []);
+
   const imageWidth = calcImgWidth(imgW, imgH);
+
   useEffect(() => {
     if (imageWidth < heightCalculate) {
       setx(selectionWidth * 0.2)
@@ -72,6 +76,13 @@ const FrameSelection = (props) => {
     }
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
   }, [imgW, imgH])
+
+
+  useEffect(() => {
+    uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
+
+  }, [centerRectangleX, centerRectangleY])
+
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
     img.src = path
@@ -83,7 +94,7 @@ const FrameSelection = (props) => {
   const selectionWidth = 400;
 
   if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{  fontSize: 100 }}>Error &#x2620;</p></div>;
+  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
@@ -170,7 +181,7 @@ const FrameSelection = (props) => {
               door frame.
             </label>
           </div>
-          <Link to={{pathname:`/${key}/${uuid}/doors`, state: {imageUrl: ImagePath, key:key, uuid:uuid}}} style={{ textDecoration: "none" }}>
+          <Link to={{ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: ImagePath, key: key, uuid: uuid } }} style={{ textDecoration: "none" }}>
             <div style={{ backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 20 }}>
               <label style={{ fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done
