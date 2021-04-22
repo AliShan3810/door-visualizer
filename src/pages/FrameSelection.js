@@ -11,7 +11,7 @@ import doubleArrow from "../assets/images/double_arrow.png"
 import BorderSelection from "../components/BorderSelection";
 import AreaSelection from "../components/AreaSelection";
 import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
-import { UPLOAD_START_END_LOCATION } from "../graphQL/Mutations";
+import { UPLOAD_START_END_LOCATION, REFINE_CORNERS } from "../graphQL/Mutations";
 
 
 const FrameSelection = (props) => {
@@ -19,7 +19,8 @@ const FrameSelection = (props) => {
   const key = props.location.state?.key
   const uuid = props.location.state?.uuid
   const { loading, error } = useQuery(GET_USER_SCENERIO_ID, { variables: { uuid: uuid } });
-  const [uploadStartEndPoints, { data }] = useMutation(UPLOAD_START_END_LOCATION);
+  const [uploadStartEndPoints, {data:data} ] = useMutation(UPLOAD_START_END_LOCATION);
+  const [refineCorners,] = useMutation(REFINE_CORNERS);
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -76,13 +77,11 @@ const FrameSelection = (props) => {
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
   }, [imgW, imgH])
 
+  useEffect(() => {
+    uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
 
-  // useEffect(() => {
-  //   if(startEndPointState){
-  //     console.log('state', startEndPointState)
-  //   uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
-  // }
-  // }, [centerRectangleX, centerRectangleY])
+  }, [centerRectangleX, centerRectangleY])
+
 
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
@@ -102,25 +101,29 @@ const FrameSelection = (props) => {
       (
         <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
           <div style={{ position: "absolute", zIndex: 1, top: 10, left: 10 }}>
-            <Link to={`/${key}`}>
-              <div
-                style={{
-                  backgroundColor: "#219EBC",
-                  width: 35,
-                  borderRadius: 40,
-                  height: 35,
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <img
-                  src={arrow}
-                  style={{ width: 25, objectFit: "fill" }}
-                  alt="Door"
-                />
-              </div>
-            </Link>
+            <div
+              onClick={(e) => {
+                e.preventDefault();
+                props.history.push({ pathname: `/${key}` })
+
+              }}
+              style={{
+                cursor: 'pointer',
+                backgroundColor: "#219EBC",
+                width: 35,
+                borderRadius: 40,
+                height: 35,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <img
+                src={arrow}
+                style={{ width: 25, objectFit: "fill" }}
+                alt="Door"
+              />
+            </div>
           </div>
           <div style={{ marginTop: 10, marginBottom: 30 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
@@ -158,12 +161,13 @@ const FrameSelection = (props) => {
                   Drag this window to the center of your existing door or wall opening.
             </label>
               </div>
-              <div  onClick={  async(e) => {
+              <div onClick={async (e) => {
                 e.preventDefault();
-                await uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
+                await  refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
+                
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{ cursor:'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-                <label style={{cursor:'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+                <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                   Done
               </label>
               </div>
@@ -173,25 +177,29 @@ const FrameSelection = (props) => {
       : (
         <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
           <div style={{ flex: 0.3, marginTop: 15, marginRight: 5, display: 'flex', justifyContent: 'flex-end' }}>
-            <Link to={`/${key}`}>
-              <div
-                style={{
-                  backgroundColor: "#219EBC",
-                  width: 35,
-                  borderRadius: 40,
-                  height: 35,
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <img
-                  src={arrow}
-                  style={{ width: 25, objectFit: "fill" }}
-                  alt="Door"
-                />
-              </div>
-            </Link>
+            <div
+              onClick={(e) => {
+                e.preventDefault();
+                props.history.push({ pathname: `/${key}` })
+
+              }}
+              style={{
+                cursor: 'pointer',
+                backgroundColor: "#219EBC",
+                width: 35,
+                borderRadius: 40,
+                height: 35,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <img
+                src={arrow}
+                style={{ width: 25, objectFit: "fill" }}
+                alt="Door"
+              />
+            </div>
           </div>
           <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
@@ -234,8 +242,8 @@ const FrameSelection = (props) => {
               <div onClick={(e) => {
                 e.preventDefault();
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{cursor:'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-                <label style={{ cursor:'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+                <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                   Done
         </label>
               </div>

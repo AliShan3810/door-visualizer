@@ -5,14 +5,12 @@ query
 {
   getExampleImages(customerKey:"ssssd"){
     verticals{
-      
       thumbnail{
        id
         url
-      }
-     
-      
+      }      
     }
+
     horizontals{
       thumbnail{
         id
@@ -24,26 +22,36 @@ query
 }`
 
 export const GET_CUSTOMER_KEY = gql`
-query getCustomer($key:String!)
+query
 {
+  getCustomer(customerKey:"key"){
   
-  getCustomer(customerKey:$key){
-key
-    
+    key
+ 
   }
   
 }`
 
 export const GET_USER_SCENERIO_ID = gql`
-query getUserScenario($uuid:String!)
-{
-  
-  getUserScenario(id:$uuid){
+query
+{  
+  getUserScenario(id:"dsdsds"){ 
     id
-        image{
-          id
-          url
-        }
+      image{
+        id
+        url
+      }
+       
+    }
+  
+}`
+
+
+export const GET_REFINED_CORNERS = gql`
+query getRefinedCorners($uuid:String!)
+{  
+  getUserScenario(id:$uuid){ 
+        
         corners{
           topLeft{
             x
@@ -61,20 +69,6 @@ query getUserScenario($uuid:String!)
             x
             y
           }
-        }
-      
-        
-      }
-  
+        }             
+      } 
 }`
-
-
-// export const GET_EXAMPLE_DATA = gql`
-// query
-// {
-//   GetRates {
-//     rates(currency: "USD") {
-//       currency
-//     }
-  
-// }`

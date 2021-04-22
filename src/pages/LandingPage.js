@@ -129,7 +129,7 @@ const LandingPage = (props) => {
     );
   }
 
-  return <p></p>;
+  return null;
 };
 
 export default LandingPage;
