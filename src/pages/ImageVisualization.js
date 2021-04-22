@@ -32,27 +32,22 @@ import shadowRight1 from "../assets/shadows_new/own_flat_shadow-right1.png";
 import shadowCentre from "../assets/shadows_new/own_flat_shadow-center.png";
 import shadowLeft1 from "../assets/shadows_new/own_flat_shadow-left1.png";
 import shadowLeft2 from "../assets/shadows_new/own_flat_shadow-left2.png";
-
 const ImageVisualization = (props) => {
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
   const [image, setImage] = useState(new window.Image());
-
-  const heightCalculate = window.innerHeight - 45 - 45;
-
+  const [doorImg, setDoorImg] = useState();
+  const heightCalculate = window.innerHeight - 40 - 40
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
-
   const canvasRef = useRef();
   const imagePath = props.location.state.imageUrl
   const key = props.location.state.key
   const uuid = props.location.state.uuid
   const { loading, error } = useQuery(GET_REFINED_CORNERS, { variables: { uuid: uuid } });
-
   const imageWidth = calcImgWidth(imgW, imgH);
-
   var scene = new Scene();
   var camera = new PerspectiveCamera(
     75,
@@ -65,7 +60,6 @@ const ImageVisualization = (props) => {
   renderer.setSize(heightCalculate);
 
   useEffect(() => {
-    // const image = new window.Image();
     if (!loading) {
       const DOOR_SRC = deinetuer;
       var doorSrc = DOOR_SRC;
@@ -322,7 +316,7 @@ const ImageVisualization = (props) => {
       }
       const drawScene = () => {
         // var imgData = renderer.domElement.toDataURL("image/png");
-        doorImage.src = canvasImg;
+        doorImage.src = doorImg ? doorImg : canvasImg;
       }
 
       // const toScreenXY = (pos, canvas) => {
@@ -337,11 +331,9 @@ const ImageVisualization = (props) => {
 
       //   return vector;
       // }
-
       const doorImageWidth = (imageW, imageH) => {
         return heightCalculate * (imageW / imageH)
       }
-
       const handleTextureLoad = (texture) => {
         // removeAllPlanes();
         d_img = new MeshPhongMaterial({
@@ -370,7 +362,7 @@ const ImageVisualization = (props) => {
       doorTexture.load(doorSrc, handleTextureLoad, undefined, undefined);
       //ANCHOR Door Image Load Event Handle
       doorImage.addEventListener("load", () => {
-        // ctxCanvasThree.clearRect(0, 0, canvasThree.width, canvasThree.height);
+        // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
         ctxCanvasThree.drawImage(
           doorImage,
           0,
@@ -530,9 +522,8 @@ const ImageVisualization = (props) => {
         // };
       });
     }
+  }, [loading, doorImg])
 
-  }, [loading])
-  
   const images = [
     { id: 1, image: door8 },
     { id: 2, image: door9 },
@@ -549,7 +540,6 @@ const ImageVisualization = (props) => {
   ]
   if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
   if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
-
   return (
     imageWidth > heightCalculate ?
       (<div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
@@ -615,7 +605,7 @@ const ImageVisualization = (props) => {
               <div style={{ display: 'flex', flexWrap: 'wrap', overflowY: 'scroll', height: 350 }}>
                 {images.map((item, index) => {
                   return (
-                    <div key={index}>
+                    <div key={index} style={{ cursor: 'pointer' }} onClick={() => setDoorImg(item.image)}>
                       <img src={item.image} style={{ width: 100, height: 180, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>
                   )
@@ -684,7 +674,7 @@ const ImageVisualization = (props) => {
                 <div style={{ display: 'flex', flexWrap: 'wrap', marginRight: 100, marginLeft: 100, overflowY: 'scroll', height: 350 }}>
                   {images.map((item, index) => {
                     return (
-                      <div key={index} style={{}}>
+                      <div key={index} style={{ cursor: 'pointer' }} onClick={() => setDoorImg(item.image)}>
                         <img src={item.image} style={{ width: 100, height: 180, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                       </div>
                     )
