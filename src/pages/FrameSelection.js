@@ -6,7 +6,6 @@ import { useQuery, useMutation } from "@apollo/client";
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
 import circle from "../assets/images/circle.png"
-import boderIcon from "../assets/images/border_icon.png"
 import doubleArrow from "../assets/images/double_arrow.png"
 import BorderSelection from "../components/BorderSelection";
 import AreaSelection from "../components/AreaSelection";
@@ -47,16 +46,12 @@ const FrameSelection = (props) => {
   }
   useEffect(() => {
     const img = new window.Image();
-    const borderImg = new window.Image();
     const doubleArroww = new window.Image();
-    borderImg.crossOrigin = "Anonymous";
     img.crossOrigin = "Anonymous";
     doubleArroww.crossOrigin = "Anonymous";
     img.src = imagePath
     doubleArroww.src = doubleArrow
     setImage(img);
-    borderImg.src = boderIcon
-    setBorderImage(borderImg);
     setDoubleArrowPath(doubleArroww)
     setActualImageDimensions(imagePath);
   }, []);
@@ -142,7 +137,7 @@ const FrameSelection = (props) => {
                   ?
                   <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
                   :
-                  <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImage={borderImage} borderImageRef={borderImageRef} />
+                  <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
                 }
               </Layer>
             </Stage>

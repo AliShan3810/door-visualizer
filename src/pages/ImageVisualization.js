@@ -568,7 +568,7 @@ const ImageVisualization = (props) => {
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <div>
               <div class='camera' style={{ marginLeft: 30, marginTop: 10 }}>
-                <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3 }} alt="Door" />
+                <img src={cameraImage} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
               </div>
             </div>
             <div style={{ display: 'flex' }}>
