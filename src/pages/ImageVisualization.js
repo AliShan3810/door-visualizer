@@ -5,14 +5,12 @@ import {
 	WebGLRenderer,
 	Scene,
 	PerspectiveCamera,
-	Vector3,
 	AmbientLight,
 	TextureLoader,
 	Mesh,
 	PlaneGeometry,
 	MeshPhongMaterial,
 	Object3D,
-	SpotLight,
 } from "three";
 import "../css/ImageVisualization.css";
 import logo from "../assets/images/logo.png"
@@ -546,7 +544,7 @@ const ImageVisualization = (props) => {
     imageWidth > heightCalculate ?
     (<div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
       <div style={{ position: "absolute", zIndex: 1, top: 15, left: 30 }}>
-        <Link to={`/${key}/${uuid}/refine`}>
+        <Link to={{pathname:`/${key}/${uuid}/refine`, state: {uuid: uuid, imageUrl: imagePath, key: key,}}}>
           <div style={{ backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
           </div>

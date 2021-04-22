@@ -16,21 +16,22 @@ import qrcode from "../assets/images/qrcode.png"
 
 
 const LandingPage = (props) => {
+
+  var key = props.match.params.key;
+  
   const [uploadImage, setUploadImage] = useState(null);
   const [keyState, setKeyState] = useState(false);
 
   const [uploadData, { data }] = useMutation(CREATE_USER_SCENERIO);
-
-  var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: `${key}` } });
-
-
-  var key = props.match.params.key;
   var uuid = data?.createUserScenario?.id
+
+  var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
+
 
   useEffect(() => {
     if (!userKey.loading) {
       if (userKey?.data?.getCustomer?.key) {
-        uploadData({ variables: { customerKey: `${key}` } });
+        uploadData({ variables: { customerKey: key } });
         setKeyState(true)
       }
     }

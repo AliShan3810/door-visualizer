@@ -24,10 +24,10 @@ query
 }`
 
 export const GET_CUSTOMER_KEY = gql`
-query
+query getCustomer($key:String!)
 {
   
-  getCustomer(customerKey:"key"){
+  getCustomer(customerKey:$key){
 key
     
   }
@@ -35,10 +35,10 @@ key
 }`
 
 export const GET_USER_SCENERIO_ID = gql`
-query
+query getUserScenario($uuid:String!)
 {
   
-  getUserScenario(id:"dsdsds"){
+  getUserScenario(id:$uuid){
     id
         image{
           id
