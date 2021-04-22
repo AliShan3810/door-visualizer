@@ -44,7 +44,7 @@ const SelectImage = (props) => {
 
   if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
 
-  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{  fontSize: 100 }}>Error &#x2620;</p></div>;
+  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
     <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
@@ -53,11 +53,14 @@ const SelectImage = (props) => {
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
       <div style={{ flex: 0.6, marginLeft: 50, marginTop: 110, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <Link style={{ width: 50 }} to={`/${key}`}>
-          <div style={{ backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
-          </div>
-        </Link>
+        <div
+          onClick={(e) => {
+            e.preventDefault();
+            props.history.push({ pathname: `/${key}` })
+          }}
+          style={{ width: 50, cursor: 'pointer', backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
+        </div>
         <div style={{ marginTop: 10 }}>
           <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
             Choose an image
@@ -72,11 +75,12 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap', }}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <Link key={index} to={{ pathname: `/${key}/${uuid}/refine`, state: {imageUrl: item.thumbnail.url, key:key, uuid:uuid} }}>
-                    <div>
-                      <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
-                    </div>
-                  </Link>
+                  <div style={{ cursor: 'pointer' }} key={index} onClick={(e) => {
+                    e.preventDefault();
+                    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: item.thumbnail.url, key: key, uuid: uuid } })
+                  }}>
+                    <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
+                  </div>
                 )
               })}
             </div>
@@ -88,7 +92,7 @@ const SelectImage = (props) => {
             <div style={{ display: 'flex', flexWrap: 'wrap' }}>
               {verticalImages.map((item, index) => {
                 return (
-                  <Link key={index}  to={{ pathname: `/${key}/uuid/refine`, state: {imageUrl: item.thumbnail.url, key:key} }}>
+                  <Link key={index} to={{ pathname: `/${key}/uuid/refine`, state: { imageUrl: item.thumbnail.url, key: key } }}>
                     <div >
                       <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
                     </div>

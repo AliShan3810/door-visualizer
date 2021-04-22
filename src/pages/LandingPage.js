@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Link } from 'react-router-dom'
 import { useQuery, useMutation } from "@apollo/client";
 import { GET_CUSTOMER_KEY } from "../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
@@ -91,29 +90,30 @@ const LandingPage = (props) => {
 
 
             </div>
-            <Link to={{ pathname: `/${key}/examples`, state: { key: key, uuid: uuid } }} style={{ textDecoration: 'none', maxWidth: 305 }} >
               <div
+              onClick={ (e) => {
+                e.preventDefault();
+                props.history.push({ pathname: `/${key}/examples`, state: { key: key, uuid: uuid } })
+              }}
                 style={{
-                  display: "inline-block",
-                  padding: "0px 25px 0px 15px",
-                  margin: 5,
                   border: 1,
+                  cursor:'pointer',
                   borderStyle: "solid",
                   borderColor: "#219EBC",
                   borderRadius: 5,
-                  height: 38,
-                  marginTop: 20,
-                  maxWidth: 260,
+                  height: 35,
                   alignItems: 'center',
+                  maxWidth: 270,
+                  marginTop:20
 
                 }}>
-                <div class="row" style={{ display: 'flex', alignItems: 'center' }}>
-                  <div style={{ marginLeft: 25, marginTop: 10 }}>
+                <div class="row" style={{ display: 'flex', alignItems: 'center', height:35, justifyContent:'center' }}>
+                  <div style={{   marginTop:5 }}>
                     <img style={{ width: 18, height: 18 }} src={thumbnail} />
                   </div>
                   <div
                     id="step1-doorbutton"
-                    style={{ marginTop: 5, marginLeft: 10 }}>
+                    style={{  marginLeft: 10 }}>
                     <label
                       class="step2-rbblabel"
                       style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
@@ -122,7 +122,6 @@ const LandingPage = (props) => {
                   </div>
                 </div>
               </div>
-            </Link>
           </div>
         </div>
       </div>

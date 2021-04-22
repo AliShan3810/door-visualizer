@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Link } from 'react-router-dom'
 import { Stage, Layer, Image } from 'react-konva';
 import { useQuery, useMutation } from "@apollo/client";
 
@@ -73,8 +72,8 @@ const FrameSelection = (props) => {
   }, [imgW, imgH])
 
   useEffect(() => {
+    if((imgW > imgH) && (y == 0))
     uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
-
   }, [centerRectangleX, centerRectangleY])
 
 

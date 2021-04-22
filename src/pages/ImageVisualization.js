@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from 'react-router-dom';
 import { Stage, Layer, Image } from 'react-konva';
 import { useQuery, useMutation } from "@apollo/client";
 import {
@@ -544,11 +543,15 @@ const ImageVisualization = (props) => {
     imageWidth > heightCalculate ?
       (<div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
         <div style={{ position: "absolute", zIndex: 1, top: 15, left: 30 }}>
-          <Link to={{ pathname: `/${key}/${uuid}/refine`, state: { uuid: uuid, imageUrl: imagePath, key: key, } }}>
-            <div style={{ backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <div
+            onClick={ (e) => {
+              e.preventDefault();
+              props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { uuid: uuid, imageUrl: imagePath, key: key, } })
+            }}
+            
+            style={{cursor:'pointer', backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
               <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
             </div>
-          </Link>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ flex: 0.3, marginTop: 40 }}>
@@ -619,11 +622,14 @@ const ImageVisualization = (props) => {
       (
         <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
           <div style={{ flex: 0.15, marginTop: 20, marginRight: 10, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-            <Link to={`/${key}/${uuid}/refine`}>
-              <div style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <div
+              onClick={ (e) => {
+                e.preventDefault();
+                props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { uuid: uuid, imageUrl: imagePath, key: key, } })
+              }}
+              style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                 <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
               </div>
-            </Link>
             <div class='camera' style={{ position: 'absolute', marginTop: 50 }}>
               <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3 }} alt="Door" />
             </div>
