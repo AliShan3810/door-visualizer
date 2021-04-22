@@ -17,7 +17,7 @@ const FrameSelection = (props) => {
   const key = props.location.state?.key
   const uuid = props.location.state?.uuid
   const { loading, error } = useQuery(GET_USER_SCENERIO_ID, { variables: { uuid: uuid } });
-  const [uploadStartEndPoints, {data:data} ] = useMutation(UPLOAD_START_END_LOCATION);
+  const [uploadStartEndPoints] = useMutation(UPLOAD_START_END_LOCATION);
   const [refineCorners,] = useMutation(REFINE_CORNERS);
 
   const [imgW, setImgW] = useState(1);
@@ -25,6 +25,7 @@ const FrameSelection = (props) => {
 
   const [centerRectangleX, setCenterRectangleX] = useState(null);
   const [centerRectangleY, setCenterRectangleY] = useState(null);
+  const [selectionState, setSelectionState] = useState(null);
   const [x, setx] = useState(0);
   const [y, sety] = useState(0);
   const [x2, setx2] = useState(0);
@@ -67,15 +68,20 @@ const FrameSelection = (props) => {
       sety4(selectionWidth * 0.2)
       setx3(selectionWidth * 0.9)
       sety3(centerRectangleY + selectionWidth * 1.65)
+      setSelectionState(false)
+
+    }
+    else {
+
+      setSelectionState(true)
     }
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
-  }, [imgW, imgH])
 
-  useEffect(() => {
-    if((imgW > imgH) && (y == 0))
-    uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
-  }, [centerRectangleX, centerRectangleY])
+  }, [imageWidth, heightCalculate])
 
+
+
+  console.log('data', selectionState, imageWidth, heightCalculate);
 
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
@@ -132,7 +138,7 @@ const FrameSelection = (props) => {
                   fillEnabled={false}
                   opacity={1}
                 />
-                {(imgW > imgH) && (y == 0)
+                {selectionState
                   ?
                   <AreaSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
                   :
@@ -142,31 +148,58 @@ const FrameSelection = (props) => {
             </Stage>
           </div>
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
-            <div style={{ marginLeft: 40 }}>
-              <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
-                Nice!
+
+          { selectionState
+            ?
+            (<div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
+              <div style={{ marginLeft: 40 }}>
+                <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+                  Nice!
           </label>
-              <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
-                <label
-                  style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
-                >
-                  Now please help us place your door properly.
-                  Drag this window to the center of your existing door or wall opening.
+                <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+                  <label
+                    style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+                  >
+                    Now please help us place your door properly.
+                    Drag this window to the center of your existing door or wall opening.
             </label>
-              </div>
-              <div onClick={async (e) => {
-                e.preventDefault();
-                await  refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
-                
-                props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-                <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
-                  Done
+                </div>
+                <div onClick={async (e) => {
+                  e.preventDefault();
+                  setSelectionState(false)
+                  await uploadStartEndPoints({ variables: { customerKey: key, value: 5, startPoint: Math.floor(centerRectangleX), endPoint: Math.floor(centerRectangleY) } });
+                }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+                  <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+                    Done
               </label>
+                </div>
               </div>
-            </div>
-          </div>
+            </div>)
+            :
+            (<div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
+              <div style={{ marginLeft: 40 }}>
+                <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+                  Got it!
+          </label>
+                <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+                  <label
+                    style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+                  >
+                    Let’s get down to final refinements. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
+            </label>
+                </div>
+                <div onClick={async (e) => {
+                  e.preventDefault();
+                  await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
+
+                  props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
+                }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+                  <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+                    Done
+              </label>
+                </div>
+              </div>
+            </div>)}
         </div>)
       : (
         <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
@@ -224,17 +257,16 @@ const FrameSelection = (props) => {
                 <img src={circle} style={{ width: 150, borderRadius: 150, objectFit: 'fill' }} alt="Door" />
               </div>
               <label style={{ fontFamily: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
-                Nice!
+                Got it!
           </label>
               <div style={{ textAlign: "justify", width: 300, marginTop: 15 }}>
                 <label style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}>
-                  Now please help us place your door properly. Pull these dots all
-                  the way to the outermost edges of your wall opening or existing
-                  door frame.
+                  Let’s get down to final refinements. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
             </label>
               </div>
-              <div onClick={(e) => {
+              <div onClick={async (e) => {
                 e.preventDefault();
+                await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
               }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
                 <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>

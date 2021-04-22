@@ -9,7 +9,7 @@ export const CREATE_USER_SCENERIO = gql`
     {
       id
     }
-  }`
+  }`;
 
 export const UPLOAD_START_END_LOCATION = gql`
   mutation uploadStartEndPoints($customerKey: String! $value: Int! $startPoint: Int! $endPoint:Int) {
@@ -23,7 +23,7 @@ export const UPLOAD_START_END_LOCATION = gql`
     {
       id
     }
-  }`
+  }`;
 
 export const REFINE_CORNERS = gql`
   mutation refineCorners($uuid: String! $x:Int! $y:Int! $x2:Int! $y2:Int! $x3:Int! $y3:Int! $x4:Int! $y4:Int!) {
@@ -48,4 +48,4 @@ export const REFINE_CORNERS = gql`
     {
       id
     }
-  }`
+  }`;
