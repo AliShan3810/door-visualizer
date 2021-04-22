@@ -72,3 +72,21 @@ query getRefinedCorners($uuid:String!)
         }             
       } 
 }`
+
+
+export const GET_VISUAL_DOORS = gql`
+query 
+{  
+  getVisualDoors(customerKey:"adad" filter:{
+    woodenSurface: true
+    whiteSurface: true
+    glassCutouts:true
+  }){
+    id
+    name
+    slug
+    thumbnail{
+      id
+    }
+  }
+}`

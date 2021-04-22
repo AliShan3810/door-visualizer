@@ -13,7 +13,7 @@ import {
   Object3D,
 } from "three";
 import "../css/ImageVisualization.css";
-import { GET_REFINED_CORNERS } from "../graphQL/Queries";
+import { GET_REFINED_CORNERS, GET_VISUAL_DOORS } from "../graphQL/Queries";
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
 import cameraImage from "../assets/images/camera.png"
@@ -46,6 +46,7 @@ const ImageVisualization = (props) => {
   const key = props.location.state.key
   const uuid = props.location.state.uuid
   const { loading, error } = useQuery(GET_REFINED_CORNERS, { variables: { uuid: uuid } });
+  var visualDoors = useQuery(GET_VISUAL_DOORS);
   const imageWidth = calcImgWidth(imgW, imgH);
   var scene = new Scene();
   var camera = new PerspectiveCamera(
@@ -543,15 +544,15 @@ const ImageVisualization = (props) => {
     imageWidth > heightCalculate ?
       (<div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
         <div style={{ position: "absolute", zIndex: 1, top: 15, left: 30 }}>
-            <div
-            onClick={ (e) => {
+          <div
+            onClick={(e) => {
               e.preventDefault();
               props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { uuid: uuid, imageUrl: imagePath, key: key, } })
             }}
-            
-            style={{cursor:'pointer', backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-              <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
-            </div>
+
+            style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 32, borderRadius: 40, height: 32, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
+          </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ flex: 0.3, marginTop: 40 }}>
@@ -622,14 +623,14 @@ const ImageVisualization = (props) => {
       (
         <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
           <div style={{ flex: 0.15, marginTop: 20, marginRight: 10, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-              <div
-              onClick={ (e) => {
+            <div
+              onClick={(e) => {
                 e.preventDefault();
                 props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { uuid: uuid, imageUrl: imagePath, key: key, } })
               }}
               style={{ backgroundColor: '#219EBC', width: 35, borderRadius: 40, height: 35, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
-              </div>
+              <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
+            </div>
             <div class='camera' style={{ position: 'absolute', marginTop: 50 }}>
               <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3 }} alt="Door" />
             </div>
