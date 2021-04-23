@@ -14,6 +14,8 @@ import {
   Object3D,
 } from "three";
 import "../css/ImageVisualization.css";
+import UserScenario from '../components/lightingImage/UserScenario';
+import LightingEngine from '../components/lightingImage/LightingEngine';
 import { GET_REFINED_CORNERS, GET_VISUAL_DOORS } from "../graphQL/Queries";
 import logo from "../assets/images/logo.png"
 import arrow from "../assets/images/backArrow.png"
@@ -40,6 +42,108 @@ const ImageVisualization = (props) => {
   const [image, setImage] = useState(new window.Image());
   const [doorImg, setDoorImg] = useState();
   const heightCalculate = window.innerHeight - 40 - 40
+  const points = {
+    points: [
+        [
+            65.25654260889564,
+            264.02515279798337
+        ],
+        [
+            429,
+            244
+        ],
+        [
+            443,
+            875
+        ],
+        [
+            108,
+            895
+        ]
+      ]
+}
+
+const lightSources = [
+  [
+      587,
+      545,
+      0.803285962703124,
+      26114
+  ],
+  [
+      610,
+      329,
+      0.8238704177323103,
+      21148
+  ],
+  [
+      608,
+      1159,
+      0.7888235294117647,
+      7162
+  ],
+  [
+      735,
+      873,
+      0.8056093323405311,
+      2074
+  ],
+  [
+      739,
+      1044,
+      0.796078431372549,
+      6000
+  ],
+  [
+      1189,
+      370,
+      0.8111026228673288,
+      269794
+  ],
+  [
+      1030,
+      1159,
+      0.8387543252595155,
+      4838
+  ],
+  [
+      1124,
+      1143,
+      0.872829131652661,
+      8080
+  ],
+  [
+      1215,
+      1128,
+      0.8869565217391304,
+      8690
+  ],
+  [
+      1379,
+      1044,
+      0.8351902350344111,
+      7907
+  ],
+  [
+      1340,
+      1156,
+      0.8658263305322128,
+      3985
+  ],
+  [
+      1524,
+      661,
+      0.8063916475681182,
+      10283
+  ],
+  [
+      1509,
+      473,
+      0.8339803921568627,
+      33012
+  ]
+]
+
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
@@ -70,6 +174,8 @@ const ImageVisualization = (props) => {
       const canvasThree = canvasRef.current;
       const canvasImage = canvasThree.getContext('2d');
       const ctxCanvasThree = canvasThree.getContext("2d");
+      const scenario = new UserScenario(image, points, lightSources);
+      const lighting = new LightingEngine(canvasThree, scenario);
       // canvasThree.width = 612
       // canvasThree.height = 407;
 
@@ -681,7 +787,7 @@ const ImageVisualization = (props) => {
               <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
             </div>
             <div class='camera' style={{ position: 'absolute', marginTop: 50 }}>
-              <img src={cameraImage} style={{ width: 20, objectFit: 'fill', marginTop: 3 }} alt="Door" />
+              <img src={cameraImage} style={{ width: 20, objectFit: 'fill'}} alt="Door" />
             </div>
           </div>
           <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
