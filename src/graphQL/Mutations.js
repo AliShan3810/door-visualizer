@@ -1,29 +1,18 @@
 import { gql } from "@apollo/client";
 
 export const CREATE_USER_SCENERIO = gql`
-  mutation uploadData($customerKey: String! ) {
+  mutation uploadData($customerKey: String! $doorLocationStart: Int! $doorLocationEnd: Int!) {
     createUserScenario(parameters: {
       exampleImageId: 12
       customerKey: $customerKey
+      doorLocationStart: $doorLocationStart
+      doorLocationEnd: $doorLocationEnd
     }) 
     {
       id
     }
   }`;
 
-export const UPLOAD_START_END_LOCATION = gql`
-  mutation uploadStartEndPoints($customerKey: String! $value: Int! $startPoint: Int! $endPoint:Int) {
-    createUserScenario(parameters: {
-    exampleImageId: $value
-    customerKey: $customerKey
-    doorLocationEnd: $endPoint
-    doorLocationStart: $startPoint
-     
-    }) 
-    {
-      id
-    }
-  }`;
 
 export const REFINE_CORNERS = gql`
   mutation refineCorners($uuid: String! $x:Int! $y:Int! $x2:Int! $y2:Int! $x3:Int! $y3:Int! $x4:Int! $y4:Int!) {

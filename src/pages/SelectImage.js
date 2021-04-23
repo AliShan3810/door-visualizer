@@ -9,8 +9,9 @@ import arrow from "../assets/images/backArrow.png"
 
 
 const SelectImage = (props) => {
-  var key = props.location.state.key;
-  var uuid = props.location.state.uuid;
+  var key = props.match.params.key;
+  // var key = props.location.state.key;
+  var uuid = 'as';
   // const horizontalImages = [
   //   { id: 1, image: door1 },
   //   { id: 2, image: door2 },

@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation } from "@apollo/client";
+import { Stage, Layer, Image } from 'react-konva';
+
 import { GET_CUSTOMER_KEY } from "../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
 
@@ -7,9 +9,11 @@ import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
 import "../css/LandingPage.css";
 import FileUpload from "../components/file-upload.component";
 
-
+import logo from "../assets/images/logo.png";
+import arrow from "../assets/images/backArrow.png";
+import doubleArrow from "../assets/images/double_arrow.png";
+import AreaSelection from "../components/AreaSelection";
 import door from "../assets/images/door.png"
-import logo from "../assets/images/logo.png"
 import thumbnail from "../assets/images/thumbnail.png"
 import qrcode from "../assets/images/qrcode.png"
 
@@ -17,9 +21,9 @@ import qrcode from "../assets/images/qrcode.png"
 const LandingPage = (props) => {
 
   var key = props.match.params.key;
-  
+
   const [uploadImage, setUploadImage] = useState(null);
-  const [keyState, setKeyState] = useState(false);
+  const [keyValue, setKeyValue] = useState(null);
 
   const [uploadData, { data }] = useMutation(CREATE_USER_SCENERIO);
   var uuid = data?.createUserScenario?.id
@@ -27,29 +31,97 @@ const LandingPage = (props) => {
   var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
 
 
+
+
+  // useEffect(() => {
+  //   if (uploadImage) {
+  //     uploadData({ variables: { customerKey: `${key}` } });
+  //   }
+  // }, [uploadImage])
+
+
+  const [imgW, setImgW] = useState(1);
+  const [imgH, setImgH] = useState(1);
+
+  const [centerRectangleX, setCenterRectangleX] = useState(null);
+  const [centerRectangleY, setCenterRectangleY] = useState(null);
+
+  const [image, setImage] = useState(new window.Image());
+  const [doubleArrowPath, setDoubleArrowPath] = useState(new window.Image());
+
+  const imageRef = useRef();
+  const doubleArrowImageRef = useRef();
+
+  const heightCalculate = window.innerHeight - 10 - 30
+
+  const calcImgWidth = (imageW, imageH) => {
+    return heightCalculate * (imageW / imageH)
+  }
+
+  useEffect(() => {
+    if (uploadImage) {
+      const img = new window.Image();
+      const doubleArroww = new window.Image();
+      img.crossOrigin = "Anonymous";
+      doubleArroww.crossOrigin = "Anonymous";
+      img.src = uploadImage
+      doubleArroww.src = doubleArrow
+      setImage(img);
+      setDoubleArrowPath(doubleArroww)
+      setActualImageDimensions(uploadImage);
+    }
+  }, [uploadImage]);
+
+  const imageWidth = calcImgWidth(imgW, imgH);
+
+  useEffect(() => {
+
+    setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
+
+  }, [imageWidth, heightCalculate])
+
+
   useEffect(() => {
     if (!userKey.loading) {
       if (userKey?.data?.getCustomer?.key) {
-        uploadData({ variables: { customerKey: key } });
-        setKeyState(true)
+        setKeyValue(userKey?.data?.getCustomer?.key)
       }
     }
   }, [userKey.loading])
 
+
   useEffect(() => {
-    if (uploadImage) {
-      uploadData({ variables: { customerKey: `${key}` } });
+    if (!userKey.loading && uploadImage) {
+      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
     }
-  }, [uploadImage])
+  }, [centerRectangleX, centerRectangleY])
+
+  const setActualImageDimensions = (path) => {
+    const img = new window.Image();
+    img.src = path
+    img.onload = function () {
+      setImgW(this.width);
+      setImgH(this.height);
+    }
+  }
+  const selectionWidth = 400;
 
   if (userKey.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (userKey.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{  fontSize: 100 }}>Error &#x2620;</p></div>;
-  if (uploadImage && uuid) {
-    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage, key: key, uuid: uuid } })
+  if (userKey.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
+ 
+  if (uploadImage && (imageWidth < heightCalculate) && uuid) {
+    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
   }
+
   const updateUploadedFiles = (file) =>
-    setUploadImage(file)
-  if (keyState) {
+    {
+      
+      setUploadImage(file)
+    
+    }
+
+
+  if (keyValue && !uploadImage) {
     return (
       <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', flex: 0.4 }}>
@@ -89,44 +161,122 @@ const LandingPage = (props) => {
 
 
             </div>
-              <div
-              onClick={ (e) => {
+            <div
+              onClick={(e) => {
                 e.preventDefault();
-                props.history.push({ pathname: `/${key}/examples`, state: { key: key, uuid: uuid } })
+                props.history.push({ pathname: `/${key}/examples` })
               }}
-                style={{
-                  border: 1,
-                  cursor:'pointer',
-                  borderStyle: "solid",
-                  borderColor: "#219EBC",
-                  borderRadius: 5,
-                  height: 35,
-                  alignItems: 'center',
-                  maxWidth: 270,
-                  marginTop:20
+              style={{
+                border: 1,
+                cursor: 'pointer',
+                borderStyle: "solid",
+                borderColor: "#219EBC",
+                borderRadius: 5,
+                height: 35,
+                alignItems: 'center',
+                maxWidth: 270,
+                marginTop: 20
 
-                }}>
-                <div class="row" style={{ display: 'flex', alignItems: 'center', height:35, justifyContent:'center' }}>
-                  <div style={{   marginTop:5 }}>
-                    <img style={{ width: 18, height: 18 }} src={thumbnail} />
-                  </div>
-                  <div
-                    id="step1-doorbutton"
-                    style={{  marginLeft: 10 }}>
-                    <label
-                      class="step2-rbblabel"
-                      style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
-                      or use one of our images
+              }}>
+              <div class="row" style={{ display: 'flex', alignItems: 'center', height: 35, justifyContent: 'center' }}>
+                <div style={{ marginTop: 5 }}>
+                  <img style={{ width: 18, height: 18 }} src={thumbnail} />
+                </div>
+                <div
+                  id="step1-doorbutton"
+                  style={{ marginLeft: 10 }}>
+                  <label
+                    class="step2-rbblabel"
+                    style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
+                    or use one of our images
                   </label>
-                  </div>
                 </div>
               </div>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
+  if (imageWidth > heightCalculate) {
+    return (
+      <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
+        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 10 }}>
+          <div
+            onClick={(e) => {
+              e.preventDefault();
+              props.history.push({ pathname: `/${key}` })
+
+            }}
+            style={{
+              cursor: 'pointer',
+              backgroundColor: "#219EBC",
+              width: 35,
+              borderRadius: 40,
+              height: 35,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <img
+              src={arrow}
+              style={{ width: 25, objectFit: "fill" }}
+              alt="Door"
+            />
+          </div>
+        </div>
+        <div style={{ marginTop: 10, marginBottom: 30 }}>
+          <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+            <Layer>
+              <Image
+                x={0}
+                y={0}
+                image={image}
+                ref={imageRef}
+                width={imageWidth}
+                height={heightCalculate}
+                fillEnabled={false}
+                opacity={1}
+              />
+
+              <AreaSelection centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+
+            </Layer>
+          </Stage>
+        </div>
+        <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+
+
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
+          <div style={{ marginLeft: 40 }}>
+            <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+              Nice!
+            </label>
+            <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+              <label
+                style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+              >
+                Now please help us place your door properly.
+                Drag this window to the center of your existing door or wall opening.
+              </label>
+            </div>
+            <div onClick={async (e) => {
+              e.preventDefault();
+              props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage, key: key, centerRectangleX: centerRectangleX, centerRectangleY: centerRectangleY } })
+
+            }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+              <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+                Done
+                </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  
   return null;
 };
 
