@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Stage, Layer, Image } from 'react-konva';
+import { Link } from 'react-router-dom'
 import { useQuery, useMutation } from "@apollo/client";
 import {
   WebGLRenderer,
@@ -33,6 +34,7 @@ import shadowLeft1 from "../assets/shadows_new/own_flat_shadow-left1.png";
 import shadowLeft2 from "../assets/shadows_new/own_flat_shadow-left2.png";
 const ImageVisualization = (props) => {
 
+  const [shareFile, setShareFile] = useState(null);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
   const [image, setImage] = useState(new window.Image());
@@ -524,6 +526,45 @@ const ImageVisualization = (props) => {
     }
   }, [loading, doorImg])
 
+  var file;
+  var sharing;
+  useEffect(() => {
+    async function fetchData() {
+      const response = await fetch(imagePath);
+      const blob = await response.blob();
+      file = new File([blob], 'share.jpg', { type: blob.type });
+      // sharing= URL.createObjectURL(file.target.files[0]);
+      setShareFile(file)
+    }
+    fetchData();
+
+  }, [])
+  const handleOnSubmit = async () => {
+    const response = await fetch(imagePath);
+    // here image is url/location of image
+    const blob = await response.blob();
+    const file = new File([blob], 'share.jpg', { type: blob.type });
+    if (navigator.share) {
+      await navigator.share({
+        title: "title",
+        text: "your text",
+        url: "https://web.whatsapp.com/",
+        files: [file]
+      })
+        .then(() => console.log('Successful share'))
+        .catch((error) => console.log('Error in sharing', error));
+    } else {
+      console.log(`system does not support sharing files.`);
+    }
+  }
+
+  useEffect(() => {
+    if (navigator.share === undefined) {
+      if (window.location.protocol === 'http:') {
+        window.location.replace(window.location.href.replace(/^http:/, 'https:'));
+      }
+    }
+  }, []);
   const images = [
     { id: 1, image: door8 },
     { id: 2, image: door9 },
@@ -554,6 +595,7 @@ const ImageVisualization = (props) => {
             <img src={arrow} style={{ width: 22, objectFit: 'fill' }} alt="Door" />
           </div>
         </div>
+
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ flex: 0.3, marginTop: 40 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
@@ -579,12 +621,19 @@ const ImageVisualization = (props) => {
               <div class="icon1">
                 <img src={rightArrow} style={{ width: 20, objectFit: 'fill' }} alt="Door" />
               </div>
-              <div class="icon2" style={{ marginLeft: 20 }}>
-                <img src={downArrow} style={{ width: 13, objectFit: 'fill', }} alt="Door" />
-              </div>
-              <div class="icon3" style={{ marginLeft: 20 }}>
-                <img src={share} style={{ width: 15, objectFit: 'fill' }} alt="Door" />
-              </div>
+              <Link to={`${images[0].image}`} target="_blank" style={{ textDecoration: 'none' }} download>
+                <div class="icon2" style={{ marginLeft: 20 }}>
+                  <img src={downArrow} style={{ width: 13, objectFit: 'fill' }} alt="Door" />
+                </div>
+              </Link>
+              <a style={{ textDecoration: 'none' }} target="blank" href={`whatsapp://send?text=${imagePath}`} data-original-title="whatsapp" rel="tooltip" data-placement="left" data-action="share/whatsapp/share">
+                <div onClick={(e) => {
+                  // e.preventDefault();
+                  // handleOnSubmit()
+                }} class="icon3" style={{ cursor: 'pointer', marginLeft: 20 }}>
+                  <img src={share} style={{ width: 15, objectFit: 'fill' }} alt="Door" />
+                </div>
+              </a>
             </div>
           </div>
           {/* <div style={{ flex: 0.4, marginTop: 15}}> */}

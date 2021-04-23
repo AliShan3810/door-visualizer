@@ -15,9 +15,16 @@
   background-color: #219EBC;
   padding: 0px 10px 0px 10px;
   transition-duration: 0.5s;
+  white-space: nowrap;
 }
-.icon1:hover:before {content:"more about this door"}
-.icon1:hover:before {color: white; margin-right: 10px;}
+.icon1:hover:before {content:"more about this door";
+  white-space: nowrap;
+
+}
+.icon1:hover:before {color: white; margin-right: 10px;
+
+  white-space: nowrap;
+}
 
 .icon2{
   background-color: #219EBC;
@@ -28,6 +35,8 @@
   justify-content: center;
   align-items: center;
   margin-top: 10px;
+  white-space: nowrap;
+
 }
 .icon2:hover {
   cursor: pointer;
@@ -35,9 +44,14 @@
   background-color: #219EBC;
   padding: 0px 5px 0px 5px;
   transition-duration: 0.5s;
+  white-space: nowrap;
+
 }
 .icon2:hover:before {content:"download this image"}
-.icon2:hover:before {color: white; margin-right: 10px;}
+.icon2:hover:before {color: white; margin-right: 10px;
+
+  white-space: nowrap;
+}
 
 .icon3{
   background-color: #219EBC;
@@ -48,6 +62,8 @@
   justify-content: center;
   align-items: center;
   margin-top: 10px;
+  white-space: nowrap;
+
 }
 .icon3:hover {
   cursor: pointer;
@@ -55,6 +71,8 @@
   background-color: #219EBC;
   padding: 0px 5px 0px 5px;
   transition-duration: 0.5s;
+  white-space: nowrap;
+
 }
 .icon3:hover:before {content:"share via WhatsApp"}
 .icon3:hover:before {color: white; margin-right: 10px;}
@@ -67,6 +85,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  white-space: nowrap;
+
 }
 .camera:hover {
   cursor: pointer;
@@ -74,6 +94,8 @@
   background-color: #219EBC;
   padding: 0px 5px 0px 5px;
   transition-duration: 0.5s;
+  white-space: nowrap;
+
 }
 .camera:hover:before {content:"same door, new picture"}
 .camera:hover:before {color: white; margin-right: 10px;}

@@ -2,10 +2,10 @@ import React, { useEffect, useState, useRef } from "react";
 import { Stage, Layer, Image } from 'react-konva';
 import { useQuery, useMutation } from "@apollo/client";
 
-import logo from "../assets/images/logo.png"
-import arrow from "../assets/images/backArrow.png"
-import circle from "../assets/images/circle.png"
-import doubleArrow from "../assets/images/double_arrow.png"
+import logo from "../assets/images/logo.png";
+import arrow from "../assets/images/backArrow.png";
+import circle from "../assets/images/circle.png";
+import doubleArrow from "../assets/images/double_arrow.png";
 import BorderSelection from "../components/BorderSelection";
 import AreaSelection from "../components/AreaSelection";
 import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
@@ -80,8 +80,6 @@ const FrameSelection = (props) => {
   }, [imageWidth, heightCalculate])
 
 
-
-  console.log('data', selectionState, imageWidth, heightCalculate);
 
   const setActualImageDimensions = (path) => {
     const img = new window.Image();

@@ -49,7 +49,6 @@ const LandingPage = (props) => {
   }
   const updateUploadedFiles = (file) =>
     setUploadImage(file)
-
   if (keyState) {
     return (
       <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
