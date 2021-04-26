@@ -26,7 +26,9 @@ const SelectImage = (props) => {
   //   { id: 7, image: door5 },
   //   { id: 8, image: door6 },
   // ]
-  var exampleImages = useQuery(LoadExampleImages);
+  var exampleImages = useQuery(LoadExampleImages, {
+    variables: { key: key },
+  });
   const [uploadData, { data, loading, error }] = useMutation(CREATE_EXAMPLE_IMAGES_USER_SCENERIO);
   var uuid = data?.createUserScenario?.id
 

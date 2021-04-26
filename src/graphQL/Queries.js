@@ -1,9 +1,9 @@
 import { gql } from "@apollo/client";
 
 export const LoadExampleImages = gql`
-query
+query loadExampleImages($key: String!)
 {
-  getExampleImages(customerKey:"ssssd"){
+  getExampleImages(customerKey:$key){
     verticals{
       thumbnail{
        id
@@ -19,21 +19,21 @@ query
     }
   }
   
-}`
+}`;
 
 export const GET_CUSTOMER_KEY = gql`
-query
+query getCustomerKey($key: String!)
 {
-  getCustomer(customerKey:"key"){
+  getCustomer(customerKey:$key){
   
     key
  
   }
   
-}`
+}`;
 
-export const GET_IMAGE = gql`
-query getUuid($uuid:String!)
+export const GET_USER_SCNERIO = gql`
+query getUserScenario($uuid:String!)
 {  
   getUserScenario(id:$uuid){ 
     image{
@@ -64,13 +64,13 @@ query getUuid($uuid:String!)
     
        
     }
-}`
+}`;
 
 
 export const GET_VISUAL_DOORS = gql`
-query 
+query  getVisualDoors($key: String!)
 {  
-  getVisualDoors(customerKey:"adad" filter:{
+  getVisualDoors(customerKey:$key filter:{
     woodenSurface: true
     whiteSurface: true
     glassCutouts:true
@@ -82,18 +82,18 @@ query
       id
     }
   }
-}`
+}`;
 
 export const GET_VISUALIZED_DOOR = gql`
-query 
+query getVisualizedUserScenerio($uuid: String! $doorId: String! )
 {  
   getVisualizedUserScenario(parameter: {
-    userScenarioDoorId: "sdkjf"
-    visualDoorId: "sadfkj"
+    userScenarioDoorId: $uuid
+    visualDoorId: $doorId
     image: "file://asdasdasd"
   }) {
     visualDoor {
       id
     }
   }
-}`
+}`;

@@ -5,7 +5,7 @@ import { useQuery, useMutation } from "@apollo/client";
 import "../../css/ImageVisualization.css";
 import UserScenario from "../../components/lightingImage/UserScenario";
 import LightingEngine from "../../components/lightingImage/LightingEngine";
-import { GET_IMAGE, GET_VISUAL_DOORS, GET_VISUALIZED_DOOR } from "../../graphQL/Queries";
+import { GET_USER_SCNERIO, GET_VISUAL_DOORS, GET_VISUALIZED_DOOR } from "../../graphQL/Queries";
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
 import cameraImage from "../../assets/images/camera.png";
@@ -21,6 +21,7 @@ import './style.css';
 
 const ImageVisualization = (props) => {
 
+  const [selectedDoorId, setSelectedDoorId] = useState(null);
   const [shareFile, setShareFile] = useState(null);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -61,11 +62,13 @@ const ImageVisualization = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
 
-  const { data, loading, error } = useQuery(GET_IMAGE, {
+  const { data, loading, error } = useQuery(GET_USER_SCNERIO, {
     variables: { uuid: uuid },
   });
-  var visualDoors = useQuery(GET_VISUAL_DOORS);
-  var visualizedDoors = useQuery(GET_VISUALIZED_DOOR);
+  var visualDoors = useQuery(GET_VISUAL_DOORS, {
+    variables: { key: key },
+  });
+  // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
   const imageWidth = calcImgWidth(imgW, imgH);
   useEffect(() => {
@@ -244,7 +247,7 @@ const ImageVisualization = (props) => {
                 />
               </div>
             </div>
-            <div style={{ display: "flex",  marginBottom:10 }}>
+            <div style={{ display: "flex", marginBottom: 10 }}>
               <div class="icon1">
                 <img
                   src={rightArrow}
@@ -342,13 +345,17 @@ const ImageVisualization = (props) => {
                   return (
                     <div
                       key={index}
-                      
-                      >
+
+                    >
                       <img
-                      onClick={() => setDoorImg(item.image)}
+                        onClick={() => {
+                          setDoorImg(item.image);
+
+                          setSelectedDoorId(item.id)
+                        }}
                         src={item.image}
                         style={{
-                          cursor:'pointer',
+                          cursor: 'pointer',
                           width: 100,
                           height: 180,
                           marginRight: 15,
@@ -476,35 +483,35 @@ const ImageVisualization = (props) => {
                   />
                 </div>
                 <Link
-                to={`${images[0]?.image}`}
-                target="_blank"
-                style={{ textDecoration: "none" }}
-                download>
-             
-                <div class="icon2">
-                  <img
-                    src={downArrow}
-                    style={{ width: 13, objectFit: "fill" }}
-                    alt="Door"
-                  />
-                </div>
-              </Link>
+                  to={`${images[0]?.image}`}
+                  target="_blank"
+                  style={{ textDecoration: "none" }}
+                  download>
+
+                  <div class="icon2">
+                    <img
+                      src={downArrow}
+                      style={{ width: 13, objectFit: "fill" }}
+                      alt="Door"
+                    />
+                  </div>
+                </Link>
                 <a
-                style={{ textDecoration: "none" }}
-                target="blank"
-                href={`whatsapp://send?text=${imagePath}`}
-                data-original-title="whatsapp"
-                rel="tooltip"
-                data-placement="left"
-                data-action="share/whatsapp/share"
-              >
-                <div class="icon3">
-                  <img
-                    src={share}
-                    style={{ width: 15, objectFit: "fill" }}
-                    alt="Door"
-                  />
-                </div>
+                  style={{ textDecoration: "none" }}
+                  target="blank"
+                  href={`whatsapp://send?text=${imagePath}`}
+                  data-original-title="whatsapp"
+                  rel="tooltip"
+                  data-placement="left"
+                  data-action="share/whatsapp/share"
+                >
+                  <div class="icon3">
+                    <img
+                      src={share}
+                      style={{ width: 15, objectFit: "fill" }}
+                      alt="Door"
+                    />
+                  </div>
                 </a>
               </div>
               <div>
@@ -521,13 +528,16 @@ const ImageVisualization = (props) => {
                     return (
                       <div
                         key={index}
-                        // style={{ cursor: "pointer" }}
-                        >
+                      // style={{ cursor: "pointer" }}
+                      >
                         <img
                           src={item.image}
-                          onClick={() => setDoorImg(item.image)}
+                          onClick={() => {
+                            setDoorImg(item.image);
+                            setSelectedDoorId(item.id)
+                          }}
                           style={{
-                            cursor:'pointer',
+                            cursor: 'pointer',
                             width: 100,
                             height: 180,
                             marginRight: 15,
