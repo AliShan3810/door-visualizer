@@ -13,6 +13,17 @@ export const CREATE_USER_SCENERIO = gql`
     }
   }`;
 
+export const CREATE_EXAMPLE_IMAGES_USER_SCENERIO = gql`
+  mutation uploadData($customerKey: String! $exampleImageId: Int!) {
+    createUserScenario(parameters: {
+      customerKey: $customerKey
+      exampleImageId: $exampleImageId
+    }) 
+    {
+      id
+    }
+  }`;
+
 
 export const REFINE_CORNERS = gql`
   mutation refineCorners($uuid: String! $x:Int! $y:Int! $x2:Int! $y2:Int! $x3:Int! $y3:Int! $x4:Int! $y4:Int!) {

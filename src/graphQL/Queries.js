@@ -32,45 +32,38 @@ query
   
 }`
 
-export const GET_USER_SCENERIO_ID = gql`
-query
-{  
-  getUserScenario(id:"dsdsds"){ 
-    id
-      image{
-        id
-        url
-      }
-       
-    }
-  
-}`
-
-
-export const GET_REFINED_CORNERS = gql`
-query getRefinedCorners($uuid:String!)
+export const GET_IMAGE = gql`
+query getUuid($uuid:String!)
 {  
   getUserScenario(id:$uuid){ 
-        
-        corners{
-          topLeft{
-            x
-            y
-          }
-          topRight{
-            x
-            y
-          }
-          bottomLeft{
-            x
-            y
-          }
-          bottomRight{
-            x
-            y
-          }
-        }             
-      } 
+    image{
+      url
+      id
+    }
+    
+    orientation
+    lightPosition
+    corners{
+      topLeft{
+        x
+        y
+      }
+      topRight{
+        x
+        y
+      }
+      bottomLeft{
+        x
+        y
+      }
+      bottomRight{
+        x
+        y
+      }
+    }
+    
+       
+    }
 }`
 
 

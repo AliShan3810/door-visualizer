@@ -6,7 +6,7 @@ import logo from "../assets/images/logo.png";
 import arrow from "../assets/images/backArrow.png";
 import doubleArrow from "../assets/images/double_arrow.png";
 import BorderSelection from "../components/BorderSelection";
-import { GET_USER_SCENERIO_ID } from "../graphQL/Queries";
+import { GET_IMAGE } from "../graphQL/Queries";
 import { REFINE_CORNERS } from "../graphQL/Mutations";
 
 
@@ -15,15 +15,11 @@ const FrameSelection = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
 
-  const centerRectangleX = props.location.state?.centerRectangleX;
-  const centerRectangleY = props.location.state?.centerRectangleY;
-
-  const { loading, error } = useQuery(GET_USER_SCENERIO_ID, { variables: { uuid: uuid } });
-  const [refineCorners,] = useMutation(REFINE_CORNERS);
-
+  const { data, loading, error } = useQuery(GET_IMAGE, { variables: { uuid: uuid } });
+  const [refineCorners] = useMutation(REFINE_CORNERS);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
-
+  console.log();
   const [x, setx] = useState(0);
   const [y, sety] = useState(0);
   const [x2, setx2] = useState(0);
@@ -42,9 +38,9 @@ const FrameSelection = (props) => {
   useEffect(() => {
     const img = new window.Image();
     const doubleArroww = new window.Image();
-    img.crossOrigin = "Anonymous";
-    doubleArroww.crossOrigin = "Anonymous";
-    img.src = imagePath
+    img.crossOrigin = "";
+    doubleArroww.crossOrigin = "";
+    img.src = 'https://i.imgur.com/kzGwAc4.jpg'
     doubleArroww.src = doubleArrow
     setImage(img);
     setActualImageDimensions(imagePath);
@@ -55,13 +51,13 @@ const FrameSelection = (props) => {
   useEffect(() => {
 
     setx(400 * 0.2)
-    sety(centerRectangleY + 400 * 0.2)
+    sety(0 + 400 * 0.2)
     setx2(400 * 0.2)
-    sety2(centerRectangleY + 400 * 1.65)
+    sety2(0 + 400 * 1.65)
     setx4(400 * 0.9)
     sety4(400 * 0.2)
     setx3(400 * 0.9)
-    sety3(centerRectangleY + 400 * 1.65)
+    sety3(0 + 400 * 1.65)
 
   }, [])
 
@@ -80,8 +76,8 @@ const FrameSelection = (props) => {
   if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
-    <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
-      <div style={{ position: "absolute", zIndex: 1, top: 10, left: 10 }}>
+    <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
+      <div style={{ position: "absolute", zIndex: 1, top: 10, left: 50 }}>
         <div
           onClick={(e) => {
             e.preventDefault();
@@ -145,9 +141,13 @@ const FrameSelection = (props) => {
 
             props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
           }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-            <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+            {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
               Done
-              </label>
+              </label>}
+
+            {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 50, fontWeight: 700 }}>
+              &#x25cc;
+                </label>}
           </div>
         </div>
       </div>

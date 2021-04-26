@@ -5,7 +5,7 @@ import { useQuery, useMutation } from "@apollo/client";
 import "../css/ImageVisualization.css";
 import UserScenario from "../components/lightingImage/UserScenario";
 import LightingEngine from "../components/lightingImage/LightingEngine";
-import { GET_REFINED_CORNERS, GET_VISUAL_DOORS } from "../graphQL/Queries";
+import { GET_IMAGE, GET_VISUAL_DOORS } from "../graphQL/Queries";
 import logo from "../assets/images/logo.png";
 import arrow from "../assets/images/backArrow.png";
 import cameraImage from "../assets/images/camera.png";
@@ -56,9 +56,9 @@ const ImageVisualization = (props) => {
   };
   const canvasRef = useRef();
   const imagePath = props.location.state.imageUrl;
-  const key = props.location.state.key;
-  const uuid = props.location.state.uuid;
-  const { loading, error } = useQuery(GET_REFINED_CORNERS, {
+  const key = props.match.params.key;
+  const uuid = props.match.params.uuid;
+  const {data, loading, error } = useQuery(GET_IMAGE, {
     variables: { uuid: uuid },
   });
   var visualDoors = useQuery(GET_VISUAL_DOORS);
@@ -189,15 +189,15 @@ const ImageVisualization = (props) => {
             e.preventDefault();
             props.history.push({
               pathname: `/${key}/${uuid}/refine`,
-              state: { uuid: uuid, imageUrl: imagePath, key: key },
+              state: { imageUrl: imagePath},
             });
           }}
           style={{
-            cursor: "pointer",
+            cursor: 'pointer',
             backgroundColor: "#219EBC",
-            width: 32,
+            width: 35,
             borderRadius: 40,
-            height: 32,
+            height: 35,
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
@@ -373,6 +373,7 @@ const ImageVisualization = (props) => {
             });
           }}
           style={{
+            cursor:'pointer',
             backgroundColor: "#219EBC",
             width: 35,
             borderRadius: 40,

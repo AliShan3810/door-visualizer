@@ -24,8 +24,9 @@ const LandingPage = (props) => {
 
   const [uploadImage, setUploadImage] = useState(null);
   const [keyValue, setKeyValue] = useState(null);
+  const [selectionArea, setSelectionArea] = useState(false);
 
-  const [uploadData, { data }] = useMutation(CREATE_USER_SCENERIO);
+  const [uploadData, { data, loading }] = useMutation(CREATE_USER_SCENERIO);
   var uuid = data?.createUserScenario?.id
 
   var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
@@ -33,11 +34,11 @@ const LandingPage = (props) => {
 
 
 
-  // useEffect(() => {
-  //   if (uploadImage) {
-  //     uploadData({ variables: { customerKey: `${key}` } });
-  //   }
-  // }, [uploadImage])
+  useEffect(() => {
+    if (!loading && uuid) {
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
+    }
+  }, [loading])
 
 
   const [imgW, setImgW] = useState(1);
@@ -91,10 +92,20 @@ const LandingPage = (props) => {
 
 
   useEffect(() => {
-    if (!userKey.loading && uploadImage) {
-      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+    if (!loading && uuid) {
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
     }
-  }, [centerRectangleX, centerRectangleY])
+  }, [loading])
+
+  if (selectionArea) {
+    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+  }
+  useEffect(() => {
+    if (imageWidth < heightCalculate) {
+    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+    setSelectionArea(true)
+    }
+  }, [imageWidth])
 
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
@@ -108,18 +119,16 @@ const LandingPage = (props) => {
 
   if (userKey.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
   if (userKey.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
- 
+
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
     props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
   }
 
-  const updateUploadedFiles = (file) =>
-    {
-      
-      setUploadImage(file)
-    
-    }
+  const updateUploadedFiles = (file) => {
 
+    setUploadImage(file)
+
+  }
 
   if (keyValue && !uploadImage) {
     return (
@@ -201,13 +210,12 @@ const LandingPage = (props) => {
 
   if (imageWidth > heightCalculate) {
     return (
-      <div style={{ flexDirection: 'row', display: 'flex', flex: 1 }}>
-        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 10 }}>
+      <div style={{ flexDirection: 'row', display: 'flex', justifyContent:'center', flex:1 }}>
+        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 70 }}>
           <div
             onClick={(e) => {
               e.preventDefault();
-              props.history.push({ pathname: `/${key}` })
-
+              setUploadImage(null)
             }}
             style={{
               cursor: 'pointer',
@@ -264,19 +272,22 @@ const LandingPage = (props) => {
             </div>
             <div onClick={async (e) => {
               e.preventDefault();
-              props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage, key: key, centerRectangleX: centerRectangleX, centerRectangleY: centerRectangleY } })
+              await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
 
             }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-              <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done
-                </label>
+                </label>}
+              {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 50, fontWeight: 700 }}>
+                 &#x25cc;
+                </label>}
             </div>
           </div>
         </div>
       </div>
     )
   }
-  
+
   return null;
 };
 
