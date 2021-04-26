@@ -83,3 +83,17 @@ query
     }
   }
 }`
+
+export const GET_VISUALIZED_DOOR = gql`
+query 
+{  
+  getVisualizedUserScenario(parameter: {
+    userScenarioDoorId: "sdkjf"
+    visualDoorId: "sadfkj"
+    image: "file://asdasdasd"
+  }) {
+    visualDoor {
+      id
+    }
+  }
+}`
