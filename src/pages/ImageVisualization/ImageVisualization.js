@@ -2,21 +2,22 @@ import React, { useEffect, useRef, useState } from "react";
 import { Stage, Layer, Image } from "react-konva";
 import { Link } from "react-router-dom";
 import { useQuery, useMutation } from "@apollo/client";
-import "../css/ImageVisualization.css";
-import UserScenario from "../components/lightingImage/UserScenario";
-import LightingEngine from "../components/lightingImage/LightingEngine";
-import { GET_IMAGE, GET_VISUAL_DOORS } from "../graphQL/Queries";
-import logo from "../assets/images/logo.png";
-import arrow from "../assets/images/backArrow.png";
-import cameraImage from "../assets/images/camera.png";
-import share from "../assets/images/share.png";
-import rightArrow from "../assets/images/rightArrow.png";
-import downArrow from "../assets/images/downArrow.png";
-import canvasImg from "../assets/images/canvasImage.png";
-import door8 from "../assets/images/door8.png";
-import door9 from "../assets/images/door9.png";
-import door10 from "../assets/images/door10.png";
-import door11 from "../assets/images/door11.png";
+import "../../css/ImageVisualization.css";
+import UserScenario from "../../components/lightingImage/UserScenario";
+import LightingEngine from "../../components/lightingImage/LightingEngine";
+import { GET_IMAGE, GET_VISUAL_DOORS } from "../../graphQL/Queries";
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/backArrow.png";
+import cameraImage from "../../assets/images/camera.png";
+import share from "../../assets/images/share.png";
+import rightArrow from "../../assets/images/rightArrow.png";
+import downArrow from "../../assets/images/downArrow.png";
+import canvasImg from "../../assets/images/canvasImage.png";
+import door8 from "../../assets/images/door8.png";
+import door9 from "../../assets/images/door9.png";
+import door10 from "../../assets/images/door10.png";
+import door11 from "../../assets/images/door11.png";
+import './style.css';
 
 const ImageVisualization = (props) => {
 
@@ -322,7 +323,7 @@ const ImageVisualization = (props) => {
             </div>
           </div>
           <div style={{ width: 480 }}>
-            <div
+            <div id='scrollBar'
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -479,7 +480,38 @@ const ImageVisualization = (props) => {
                 />
               </div>
             </div>
-            <div
+            <div>
+              <div id='scrollBar'
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  marginRight: 100,
+                  marginLeft: 100,
+                  overflowY: "scroll",
+                  height: 350,
+                }}>
+                {images.map((item, index) => {
+                  return (
+                    <div
+                      key={index}
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setDoorImg(item.image)}>
+                      <img
+                        src={item.image}
+                        style={{
+                          width: 100,
+                          height: 180,
+                          marginRight: 15,
+                          objectFit: "fill",
+                        }}
+                        alt="Door"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {/* <div id='scollBar'
               style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -507,7 +539,7 @@ const ImageVisualization = (props) => {
                   </div>
                 );
               })}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

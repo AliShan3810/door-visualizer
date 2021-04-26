@@ -31,7 +31,7 @@ const FrameSelection = (props) => {
   const [image, setImage] = useState(new window.Image());
   const imageRef = useRef();
   const borderImageRef = useRef();
-  const heightCalculate = window.innerHeight - 10 - 30
+  const heightCalculate = window.innerHeight - 20 - 30
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
@@ -43,7 +43,7 @@ const FrameSelection = (props) => {
     img.src = 'https://i.imgur.com/kzGwAc4.jpg'
     doubleArroww.src = doubleArrow
     setImage(img);
-    setActualImageDimensions(imagePath);
+    setActualImageDimensions('https://i.imgur.com/kzGwAc4.jpg');
   }, []);
 
   const imageWidth = calcImgWidth(imgW, imgH);
@@ -76,8 +76,10 @@ const FrameSelection = (props) => {
   if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
 
   return (
-    <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
-      <div style={{ position: "absolute", zIndex: 1, top: 10, left: 50 }}>
+    imageWidth > heightCalculate ?
+    (
+      <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
+      <div style={{ position: "absolute", zIndex: 1, top: 20, left: 120 }}>
         <div
           onClick={(e) => {
             e.preventDefault();
@@ -102,7 +104,7 @@ const FrameSelection = (props) => {
           />
         </div>
       </div>
-      <div style={{ marginTop: 10, marginBottom: 30 }}>
+      <div style={{ marginTop: 20, marginBottom: 30  }}>
         <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
           <Layer>
             <Image
@@ -115,9 +117,7 @@ const FrameSelection = (props) => {
               fillEnabled={false}
               opacity={1}
             />
-
             <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
-
           </Layer>
         </Stage>
       </div>
@@ -125,23 +125,25 @@ const FrameSelection = (props) => {
 
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
         <div style={{ marginLeft: 40 }}>
-          <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
-            Got it!
-          </label>
-          <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
-            <label
-              style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
-            >
-              Let’s get down to final refinements. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
+            <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+              Got it!
             </label>
-          </div>
+            <div style={{ textAlign: 'justify' ,width: 345, marginTop: 20 }}>
+              <label
+                style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+              >
+                Let’s get down to final refinements. Pull these dots all the way to the 
+                outermost edges of your wall opening
+                or existing door frame.
+              </label>
+            </div>
           <div onClick={async (e) => {
             e.preventDefault();
             await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
             props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-          }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
-            {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+          }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 35 }}>
+           {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
               Done
               </label>}
 
@@ -152,7 +154,85 @@ const FrameSelection = (props) => {
         </div>
       </div>
     </div>
+    ) :
+    (
+    <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
+      <div style={{ flex: 0.3, marginTop: 18, marginRight: 5, display: 'flex', justifyContent: 'flex-end' }}>
+        <div
+          onClick={(e) => {
+            e.preventDefault();
+            props.history.push({ pathname: `/${key}` })
 
+          }}
+          style={{
+            cursor: 'pointer',
+            backgroundColor: "#219EBC",
+            width: 35,
+            borderRadius: 40,
+            height: 35,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <img
+            src={arrow}
+            style={{ width: 25, objectFit: "fill" }}
+            alt="Door"
+          />
+        </div>
+      </div>
+      <div style={{ marginTop: 20 }}>
+        <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <Layer>
+            <Image
+              x={0}
+              y={0}
+              image={image}
+              ref={imageRef}
+              width={imageWidth}
+              height={heightCalculate}
+              fillEnabled={false}
+              opacity={1}
+            />
+            <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+          </Layer>
+        </Stage>
+      </div>
+      <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
+        <div style={{ marginLeft: 40 }}>
+            <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+              Nice!
+            </label>
+            <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+              <label
+                style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+              >
+                Now please help us place your door properly. 
+                Pull these dots all the way to the outermost 
+                edges of your wall opening or existing door frame.
+              </label>
+            </div>
+          <div onClick={async (e) => {
+            e.preventDefault();
+            await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
+
+            props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
+          }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 25 }}>
+           {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              Done
+              </label>}
+
+              {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 50, fontWeight: 700 }}>
+                 &#x25cc;
+                </label>}
+          </div>
+        </div>
+      </div>
+    </div>
+    )
   );
 };
 export default FrameSelection;

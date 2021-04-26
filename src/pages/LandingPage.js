@@ -210,8 +210,8 @@ const LandingPage = (props) => {
 
   if (imageWidth > heightCalculate) {
     return (
-      <div style={{ flexDirection: 'row', display: 'flex', justifyContent:'center', flex:1 }}>
-        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 70 }}>
+      <div style={{ flexDirection: 'row', display: 'flex', flex:1, justifyContent: 'center' }}>
+        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 135 }}>
           <div
             onClick={(e) => {
               e.preventDefault();
@@ -256,7 +256,6 @@ const LandingPage = (props) => {
         </div>
         <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80 }}>
           <div style={{ marginLeft: 40 }}>
             <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
@@ -274,7 +273,7 @@ const LandingPage = (props) => {
               e.preventDefault();
               await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
 
-            }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 45 }}>
+            }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 35 }}>
               {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                 Done
                 </label>}
