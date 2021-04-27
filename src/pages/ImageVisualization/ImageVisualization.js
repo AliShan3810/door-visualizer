@@ -57,6 +57,7 @@ const ImageVisualization = (props) => {
     return heightCalculate * (imageW / imageH);
   };
   const canvasRef = useRef();
+  const stageRef = useRef(null);
 
   const imagePath = props.location.state.imageUrl;
   const key = props.match.params.key;
@@ -71,10 +72,11 @@ const ImageVisualization = (props) => {
   // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
   const imageWidth = calcImgWidth(imgW, imgH);
+  let ctxCanvasThree;
   useEffect(() => {
     if (!loading) {
       const canvasThree = canvasRef.current;
-      const ctxCanvasThree = canvasThree.getContext("2d");
+      ctxCanvasThree = canvasThree.getContext("2d");
       const scenario = new UserScenario(image, points, lightSources);
       const lighting = new LightingEngine(canvasThree, scenario);
 
@@ -106,7 +108,6 @@ const ImageVisualization = (props) => {
   }, [loading, doorImg]);
 
   var file;
-  var sharing;
 
   useEffect(() => {
     async function fetchData() {
@@ -147,6 +148,16 @@ const ImageVisualization = (props) => {
       }
     }
   }, []);
+  var link = { x: null };
+  const downloadURI = (uri, name) => {
+    link.x = document.createElement('a');
+    link.x.download = name;
+    link.x.href = uri;
+    document.body.appendChild(link.x);
+    link.x.click();
+    document.body.removeChild(link.x);
+    delete link.x;
+  }
 
   let images = []
   if (!visualDoors.loading && visualDoors) {
@@ -224,7 +235,7 @@ const ImageVisualization = (props) => {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ flex: 0.3, marginTop: 40 }}>
-            <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+            <Stage ref={stageRef} x={0} y={0} width={imageWidth} height={heightCalculate}>
               <Layer>
                 <Image
                   x={0}
@@ -255,19 +266,23 @@ const ImageVisualization = (props) => {
                   alt="Door"
                 />
               </div>
-              <Link
+              {/* <Link
                 to={`${images[0]?.image}`}
                 target="_blank"
                 style={{ textDecoration: "none" }}
-                download>
-                <div class="icon2" style={{ marginLeft: 20 }}>
-                  <img
-                    src={downArrow}
-                    style={{ width: 13, objectFit: "fill" }}
-                    alt="Door"
-                  />
-                </div>
-              </Link>
+                download> */}
+              <div onClick={() => {
+                var dataURL = stageRef.current?.toDataURL({ pixelRatio: 3 });
+                downloadURI(dataURL, 'stage.png');
+
+              }} class="icon2" style={{ marginLeft: 20 }}>
+                <img
+                  src={downArrow}
+                  style={{ width: 13, objectFit: "fill" }}
+                  alt="Door"
+                />
+              </div>
+              {/* </Link> */}
               <a
                 style={{ textDecoration: "none" }}
                 target="blank"
@@ -415,7 +430,7 @@ const ImageVisualization = (props) => {
           </div>
         </div>
         <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
-          <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <Stage ref={stageRef} x={0} y={0} width={imageWidth} height={heightCalculate}>
             <Layer>
               <Image
                 x={0}
@@ -482,20 +497,24 @@ const ImageVisualization = (props) => {
                     alt="Door"
                   />
                 </div>
-                <Link
+                {/* <Link
                   to={`${images[0]?.image}`}
                   target="_blank"
                   style={{ textDecoration: "none" }}
-                  download>
+                  download> */}
 
-                  <div class="icon2">
-                    <img
-                      src={downArrow}
-                      style={{ width: 13, objectFit: "fill" }}
-                      alt="Door"
-                    />
-                  </div>
-                </Link>
+                <div onClick={() => {
+                  var dataURL = stageRef.current?.toDataURL({ pixelRatio: 3 });
+                  downloadURI(dataURL, 'stage.png');
+
+                }} class="icon2">
+                  <img
+                    src={downArrow}
+                    style={{ width: 13, objectFit: "fill" }}
+                    alt="Door"
+                  />
+                </div>
+                {/* </Link> */}
                 <a
                   style={{ textDecoration: "none" }}
                   target="blank"
