@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Stage, Layer, Image } from 'react-konva';
+import { Stage, Layer, Image, Circle, Group } from 'react-konva';
+import Konva from 'konva';
+
 import { useQuery, useMutation } from "@apollo/client";
 
 import logo from "../assets/images/logo.png";
@@ -14,11 +16,33 @@ const FrameSelection = (props) => {
   const imagePath = props.location.state?.imageUrl
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
+  const layerRef = useRef(null)
+  const stageRef = useRef(null)
+
+
+
+
+  const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
+  stageRef.current?.clear();
+  stageRef.current?.add(x5);
+  // function updatePreview() {
+  //   // we just need to update ALL nodes in the preview
+  //   layerRef.current?.children.forEach((shape) => {
+  //     // find cloned node
+  //     const clone = x5.findOne('.' + shape.name());
+  //     // update its position from the original
+  //     clone.position(shape.position());
+  //   });
+  //   stageRef.current?.batchDraw();
+  // }
 
   var userScenerio = useQuery(GET_USER_SCNERIO, { variables: { uuid: uuid } });
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
+  const [pointePositionX, setPointePositionX] = useState(0);
+  const [pointePositionY, setPointePositionY] = useState(0);
+  const [showMagnifier, setShowMagnifier] = useState(false);
   const [x, setx] = useState(0);
   const [y, sety] = useState(0);
   const [x2, setx2] = useState(0);
@@ -70,6 +94,29 @@ const FrameSelection = (props) => {
     }
   }, [userScenerio.loading])
 
+  const MagnifiedTooltip = ({ height, image, width }) => {
+    const clipSize = height / 2;
+    const offset = height / 30;
+    const scale = 2;
+
+    return (
+      <Group
+        clipFunc={ctx => {
+          ctx.arc(30, 30, 30, 0, Math.PI * 2);
+        }}
+      >
+        <Image
+          image={image}
+          height={height}
+          offsetX={pointePositionX - offset}
+          offsetY={pointePositionY - offset}
+          // offsetX={pointePositionX - offset + 35}
+          // offsetY={pointePositionY - offset + 40}
+          width={width}
+        />
+      </Group>
+    );
+  };
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
     img.src = path
@@ -81,6 +128,7 @@ const FrameSelection = (props) => {
 
   if (userScenerio.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
   if (userScenerio.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
+
 
   return (
     imageWidth > heightCalculate ?
@@ -124,13 +172,30 @@ const FrameSelection = (props) => {
                   fillEnabled={false}
                   opacity={1}
                 />
-                <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+
               </Layer>
             </Stage>
           </div>
+
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight:30, background:'red' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight: 30, }}>
+            <div style={{ marginLeft: 50, width: 100, height: 80 }}>
+
+              {showMagnifier && <Stage ref={stageRef} x={0} y={0}
+
+                width={80} height={80}>
+                <Layer ref={layerRef}>
+                  <MagnifiedTooltip
+                    height={heightCalculate}
+                    image={image}
+                    // pointerPos={pointerPosition}
+                    width={imageWidth}
+                  />
+                </Layer>
+              </Stage>}
+            </div>
             <div style={{ marginLeft: 40 }}>
               <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
                 Got it!
@@ -149,7 +214,7 @@ const FrameSelection = (props) => {
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, display: 'flex', justifyContent: 'center', alignItems: 'center',height: 40, borderRadius: 5, marginTop: 35 }}>
+              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, display: 'flex', justifyContent: 'center', alignItems: 'center', height: 40, borderRadius: 5, marginTop: 35 }}>
                 {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
                   Done
               </label>}
@@ -191,7 +256,7 @@ const FrameSelection = (props) => {
           </div>
           <div style={{ marginTop: 20 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
-              <Layer>
+              <Layer ref={layerRef}>
                 <Image
                   x={0}
                   y={0}
@@ -202,13 +267,29 @@ const FrameSelection = (props) => {
                   fillEnabled={false}
                   opacity={1}
                 />
-                <BorderSelection x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
               </Layer>
             </Stage>
           </div>
+
+
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight:30 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight: 30 }}>
+            <div style={{ marginLeft: 50, width: 100, height: 80 }}>
+
+              {showMagnifier && <Stage ref={stageRef} x={0} y={0}
+
+                width={80} height={80}>
+                <Layer ref={layerRef}>
+                  <MagnifiedTooltip
+                    height={heightCalculate}
+                    image={image}
+                    width={imageWidth}
+                  />
+                </Layer>
+              </Stage>}
+            </div>
             <div style={{ marginLeft: 40 }}>
               <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
                 Nice!

@@ -27,7 +27,7 @@ const ImageVisualization = (props) => {
   const [imgH, setImgH] = useState(1);
   const [image, setImage] = useState(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  const heightCalculate = window.innerHeight - 40 - 40;
+  const heightCalculate = window.innerHeight - 40 - 60;
   const points = {
     points: [
       [65.25654260889564, 264.02515279798337],
