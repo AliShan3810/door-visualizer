@@ -6,7 +6,7 @@ import { onError } from "@apollo/client/link/error";
 import { GET_CUSTOMER_KEY, GET_USER_SCENERIO_ID } from "./graphQL/Queries";
 
 import LandingPage from './pages/LandingPage';
-import SelectImage from './pages/SelectImage';
+import ExampleImages from './pages/Examples/index';
 import FrameSelection from './pages/FrameSelection';
 import ImageVisualization from './pages/ImageVisualization/ImageVisualization';
 
@@ -40,7 +40,7 @@ const App = () => {
       {/* <Route exact path="/" component={App} /> */}
 
       <Route path="/:key" exact component={LandingPage} />
-      <Route path="/:key/examples" component={SelectImage} />
+      <Route path="/:key/examples" component={ExampleImages} />
       <Route path="/:key/:uuid/refine" component={FrameSelection} />
       <Route path="/:key/:uuid/doors" component={ImageVisualization} />
     </ BrowserRouter >

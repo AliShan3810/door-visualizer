@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useQuery, useMutation } from "@apollo/client";
-import { LoadExampleImages } from "../graphQL/Queries";
-import { CREATE_EXAMPLE_IMAGES_USER_SCENERIO } from "../graphQL/Mutations";
+import { LoadExampleImages } from "../../graphQL/Queries";
+import { CREATE_EXAMPLE_IMAGES_USER_SCENERIO } from "../../graphQL/Mutations";
 
-import door from "../assets/images/door.png"
-import logo from "../assets/images/logo.png"
-import arrow from "../assets/images/backArrow.png"
+import styles from './styles.module.css';
+
+import door from "../../assets/images/door.png"
+import logo from "../../assets/images/logo.png"
+import arrow from "../../assets/images/backArrow.png"
 
 
-const SelectImage = (props) => {
+const ExampleImages = (props) => {
   var key = props.match.params.key;
   // const horizontalImages = [
   //   { id: 1, image: door1 },
@@ -52,58 +54,58 @@ const SelectImage = (props) => {
   }, [loading])
 
 
-  if (exampleImages?.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
+  if (exampleImages?.loading) return <div className={styles.error}><p className={styles.api_text}>&#x25cc;</p></div>;
+  if (loading) return <div className={styles.error}><p className={styles.api_text}>&#x25cc;</p></div>;
 
-  if (exampleImages?.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
-  if (error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
+  if (exampleImages?.error) return <div className={styles.error} ><p className={styles.api_text}>Error &#x2620;</p></div>;
+  if (error) return <div className={styles.error} ><p className={styles.api_text}>Error &#x2620;</p></div>;
 
   return (
-    <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
-      <div style={{ height: '100%', flex: 0.4 }}>
-        <img src={door} style={{ height: '100vh', objectFit: 'cover' }} alt="Door" />
+    <div className={styles.container}>
+      <div className={styles.logo_container}>
+        <img src={door} className={styles.logo} alt="Door" />
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 70 }} alt="Door" />
-      <div style={{ flex: 0.6, marginLeft: 50, marginTop: 110, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className={styles.image_upload_container}>
         <div
           onClick={(e) => {
             e.preventDefault();
             props.history.push({ pathname: `/${key}` })
           }}
-          style={{ width: 50, cursor: 'pointer', backgroundColor: '#219EBC', width: 40, borderRadius: 40, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-          <img src={arrow} style={{ width: 25, objectFit: 'fill' }} alt="Door" />
+          className={styles.arrow_container}>
+          <img src={arrow} className={styles.arrow} alt="Door" />
         </div>
         <div style={{ marginTop: 10 }}>
-          <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700 }}>
+          <label className={styles.choose_image}>
             Choose an image
           </label>
         </div>
 
-        <div style={{ display: 'flex', marginTop: 30 }}>
-          <div style={{ flexWrap: 'wrap', }}>
-            <label style={{ fontFamily: 'Roboto', fontSize: 15, fontWeight: 500 }}>
+        <div className={styles.images_container}>
+          <div className={styles.label_container}>
+            <label className={styles.label}>
               Horizontals
             </label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', }}>
+            <div className={styles.images_array_container}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <div key={index} style={{ cursor: 'pointer' }}
+                  <div key={index} className={styles.cursor}
                     onClick={(e) => {
                       e.preventDefault();
                       setSelectionImage(item.thumbnail.url)
                       uploadData({ variables: { customerKey: key, exampleImageId: parseInt(item.thumbnail.id, 6) } });
                     }}>
-                    <img src={item.thumbnail.url} style={{ width: 150, marginRight: 15, marginTop: 15, objectFit: 'fill' }} alt="Door" />
+                    <img src={item.thumbnail.url} className={styles.horizontal_image_style} alt="Door" />
                   </div>
                 )
               })}
             </div>
           </div>
-          <div style={{ flexWrap: 'wrap' }}>
-            <label style={{ fontFamily: 'Roboto', fontSize: 15, fontWeight: 500 }}>
+          <div className={styles.label_container}>
+            <label className={styles.label}>
               Verticals
             </label>
-            <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+            <div className={styles.images_array_container}>
               {verticalImages.map((item, index) => {
 
                 return (
@@ -114,8 +116,8 @@ const SelectImage = (props) => {
                       setSelectionImage(item.thumbnail.url)
                       uploadData({ variables: { customerKey: key, exampleImageId: parseInt(item.thumbnail.id, 8) } });
                     }}
-                    style={{ cursor: 'pointer' }} >
-                    <img src={item.thumbnail.url} style={{ width: 100, height: 120, marginTop: 15, marginRight: 15, objectFit: 'fill' }} alt="Door" />
+                    className={styles.cursor} >
+                    <img src={item.thumbnail.url} className={styles.vertical_image_style} alt="Door" />
                   </div>
                 )
               })}
@@ -129,4 +131,4 @@ const SelectImage = (props) => {
   );
 };
 
-export default SelectImage;
+export default ExampleImages;
