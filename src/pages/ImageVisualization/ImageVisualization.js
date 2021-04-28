@@ -27,7 +27,7 @@ const ImageVisualization = (props) => {
   const [imgH, setImgH] = useState(1);
   const [image, setImage] = useState(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  const heightCalculate = window.innerHeight - 40 - 60;
+  const heightCalculate = window.innerHeight - 30
   const points = {
     points: [
       [65.25654260889564, 264.02515279798337],
@@ -107,17 +107,7 @@ const ImageVisualization = (props) => {
     }
   }, [loading, doorImg]);
 
-  var file;
-
-  useEffect(() => {
-    async function fetchData() {
-      const response = await fetch(imagePath);
-      const blob = await response.blob();
-      file = new File([blob], "share.jpg", { type: blob.type });
-      setShareFile(file);
-    }
-    fetchData();
-  }, []);
+  var subWidth = window.innerWidth - imageWidth;
 
   const handleOnSubmit = async () => {
     const response = await fetch(imagePath);
@@ -139,15 +129,7 @@ const ImageVisualization = (props) => {
     }
   };
 
-  useEffect(() => {
-    if (navigator.share === undefined) {
-      if (window.location.protocol === "http:") {
-        window.location.replace(
-          window.location.href.replace(/^http:/, "https:")
-        );
-      }
-    }
-  }, []);
+
   var link = { x: null };
   const downloadURI = (uri, name) => {
     link.x = document.createElement('a');
@@ -174,9 +156,14 @@ const ImageVisualization = (props) => {
       { id: 10, image: door9 },
       { id: 11, image: door10 },
       { id: 12, image: door11 },
+      { id: 13, image: door11 },
+      { id: 14, image: door8 },
+      { id: 15, image: door9 },
+      { id: 16, image: door10 },
+      { id: 17, image: door11 },
     ]
   };
-
+  
   if (loading && visualDoors.loading)
     return (
       <div
@@ -234,21 +221,21 @@ const ImageVisualization = (props) => {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ flex: 0.3, marginTop: 40 }}>
-            <Stage ref={stageRef} x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <div style={{ marginTop: 40 }}>
+            <Stage ref={stageRef} x={0} y={0} width={imgW > imageWidth ? imageWidth - subWidth : imageWidth} height={heightCalculate - 65}>
               <Layer>
                 <Image
                   x={0}
                   y={0}
                   image={image}
                   ref={canvasRef}
-                  width={imageWidth}
-                  height={heightCalculate}
+                  width={imgW > imageWidth ? imageWidth - subWidth : imageWidth}
+                  height={heightCalculate - 65}
                 />
               </Layer>
             </Stage>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", }}>
             <div>
               <div class="camera" style={{ marginLeft: 30, marginTop: 10 }}>
                 <img
@@ -258,7 +245,7 @@ const ImageVisualization = (props) => {
                 />
               </div>
             </div>
-            <div style={{ display: "flex", marginBottom: 10 }}>
+            <div style={{ display: "flex" }}>
               <div class="icon1">
                 <img
                   src={rightArrow}
@@ -324,8 +311,9 @@ const ImageVisualization = (props) => {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
+            marginRight: 150,
           }}>
-          <div style={{ marginLeft: 40 }}>
+          <div style={{ marginLeft: 40, marginTop: 25 }}>
             <div style={{ marginBottom: 30 }}>
               <label
                 style={{
@@ -348,13 +336,13 @@ const ImageVisualization = (props) => {
               </label>
               </div>
             </div>
-            <div style={{ width: 480 }}>
+            <div style={{}}>
               <div id='scrollBar'
                 style={{
                   display: "flex",
                   flexWrap: "wrap",
                   overflowY: "scroll",
-                  height: 350,
+                  height: '62vh',
                 }}>
                 {images.map((item, index) => {
                   return (
@@ -387,49 +375,56 @@ const ImageVisualization = (props) => {
         </div>
       </div>
     ) : (
-      <div style={{ flexDirection: "row", display: "flex", flex: 1 }}>
-        <div
-          style={{
-            flex: 0.15,
-            marginTop: 20,
-            marginRight: 10,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-          }}>
+      <div style={{ flexDirection: "row", display: "flex", flex: 1, }}>
+
+        <div style={{
+          marginTop: 15, marginBottom: 15, display: "flex",
+          flexDirection: "row",
+        }}>
           <div
-            onClick={(e) => {
-              e.preventDefault();
-              props.history.push({
-                pathname: `/${key}/${uuid}/refine`,
-                state: { uuid: uuid, imageUrl: imagePath, key: key },
-              });
-            }}
             style={{
-              cursor: 'pointer',
-              backgroundColor: "#219EBC",
-              width: 35,
-              borderRadius: 40,
-              height: 35,
+              flex: 0.15,
+              marginRight: 10,
               display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
+              flexDirection: "column",
+              zIndex: 200,
+              marginRight: 10,
+              marginLeft: 80
+
             }}>
-            <img
-              src={arrow}
-              style={{ width: 22, objectFit: "fill" }}
-              alt="Door"
-            />
+
+            <div
+              onClick={(e) => {
+                e.preventDefault();
+                props.history.push({
+                  pathname: `/${key}/${uuid}/refine`,
+                  state: { uuid: uuid, imageUrl: imagePath, key: key },
+                });
+              }}
+              style={{
+                cursor: 'pointer',
+                backgroundColor: "#219EBC",
+                width: 35,
+                borderRadius: 40,
+                height: 35,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+              }}>
+              <img
+                src={arrow}
+                style={{ width: 22, objectFit: "fill" }}
+                alt="Door"
+              />
+            </div>
+            <div class="camera" style={{ position: "absolute", marginTop: 50 }}>
+              <img
+                src={cameraImage}
+                style={{ width: 20, objectFit: "fill" }}
+                alt="Door"
+              />
+            </div>
           </div>
-          <div class="camera" style={{ position: "absolute", marginTop: 50 }}>
-            <img
-              src={cameraImage}
-              style={{ width: 20, objectFit: "fill" }}
-              alt="Door"
-            />
-          </div>
-        </div>
-        <div style={{ flex: 0.3, marginTop: 15, marginBottom: 15 }}>
           <Stage ref={stageRef} x={0} y={0} width={imageWidth} height={heightCalculate}>
             <Layer>
               <Image
@@ -454,7 +449,7 @@ const ImageVisualization = (props) => {
         />
         <div
           style={{
-            flex: 0.6,
+            flex: 0.8,
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -518,7 +513,7 @@ const ImageVisualization = (props) => {
                 <a
                   style={{ textDecoration: "none" }}
                   target="blank"
-                  href={`whatsapp://send?text=${imagePath}`}
+                  href={`whatsapp://send?text=${image.src}`}
                   data-original-title="whatsapp"
                   rel="tooltip"
                   data-placement="left"
@@ -538,10 +533,11 @@ const ImageVisualization = (props) => {
                   style={{
                     display: "flex",
                     flexWrap: "wrap",
-                    marginRight: 100,
-                    marginLeft: 100,
+                    marginRight: 50,
+                    marginLeft: 170,
                     overflowY: "scroll",
-                    height: 350,
+                    height: '74vh',
+
                   }}>
                   {images.map((item, index) => {
                     return (

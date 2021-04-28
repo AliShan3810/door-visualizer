@@ -107,6 +107,8 @@ const LandingPage = (props) => {
     }
   }, [imageWidth])
 
+  var subWidth = window.innerWidth - imageWidth;
+  
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
     img.src = path
@@ -236,14 +238,14 @@ const LandingPage = (props) => {
           </div>
         </div>
         <div style={{ marginTop: 10, marginBottom: 30 }}>
-          <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+          <Stage x={0} y={0} width={imgW > imageWidth ? imageWidth - subWidth : imageWidth} height={heightCalculate}>
             <Layer>
               <Image
                 x={0}
                 y={0}
                 image={image}
                 ref={imageRef}
-                width={imageWidth}
+                width={imgW > imageWidth ? imageWidth - subWidth : imageWidth}
                 height={heightCalculate}
                 fillEnabled={false}
                 opacity={1}

@@ -25,16 +25,6 @@ const FrameSelection = (props) => {
   const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
   stageRef.current?.clear();
   stageRef.current?.add(x5);
-  // function updatePreview() {
-  //   // we just need to update ALL nodes in the preview
-  //   layerRef.current?.children.forEach((shape) => {
-  //     // find cloned node
-  //     const clone = x5.findOne('.' + shape.name());
-  //     // update its position from the original
-  //     clone.position(shape.position());
-  //   });
-  //   stageRef.current?.batchDraw();
-  // }
 
   var userScenerio = useQuery(GET_USER_SCNERIO, { variables: { uuid: uuid } });
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
