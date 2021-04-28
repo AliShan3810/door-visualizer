@@ -4,6 +4,7 @@ import { LoadExampleImages } from "../../graphQL/Queries";
 import { CREATE_EXAMPLE_IMAGES_USER_SCENERIO } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
+import commonStyles from '../../css/CommonStyles.module.css';
 
 import door from "../../assets/images/door.png"
 import logo from "../../assets/images/logo.png"
@@ -54,16 +55,16 @@ const ExampleImages = (props) => {
   }, [loading])
 
 
-  if (exampleImages?.loading) return <div className={styles.error}><p className={styles.api_text}>&#x25cc;</p></div>;
-  if (loading) return <div className={styles.error}><p className={styles.api_text}>&#x25cc;</p></div>;
+  if (exampleImages?.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
 
-  if (exampleImages?.error) return <div className={styles.error} ><p className={styles.api_text}>Error &#x2620;</p></div>;
-  if (error) return <div className={styles.error} ><p className={styles.api_text}>Error &#x2620;</p></div>;
+  if (exampleImages?.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
+  if (error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   return (
     <div className={styles.container}>
       <div className={styles.logo_container}>
-        <img src={door} className={styles.logo} alt="Door" />
+        <img src={door} className={commonStyles.logo} alt="Door" />
       </div>
       <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 70 }} alt="Door" />
       <div className={styles.image_upload_container}>
@@ -76,7 +77,7 @@ const ExampleImages = (props) => {
           <img src={arrow} className={styles.arrow} alt="Door" />
         </div>
         <div style={{ marginTop: 10 }}>
-          <label className={styles.choose_image}>
+          <label className={commonStyles.text1}>
             Choose an image
           </label>
         </div>

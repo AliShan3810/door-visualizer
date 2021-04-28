@@ -2,21 +2,21 @@ import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import { Stage, Layer, Image } from 'react-konva';
 
-import { GET_CUSTOMER_KEY } from "../graphQL/Queries";
-import { CREATE_USER_SCENERIO } from "../graphQL/Mutations";
+import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
+import { CREATE_USER_SCENERIO } from "../../graphQL/Mutations";
 
+import styles from './styles.module.css';
+import commonStyles from '../../css/CommonStyles.module.css';
 
-import "../css/LandingPage.css";
-import FileUpload from "../components/file-upload.component";
+import FileUpload from "../../components/file-upload.component";
 
-import logo from "../assets/images/logo.png";
-import arrow from "../assets/images/backArrow.png";
-import doubleArrow from "../assets/images/double_arrow.png";
-import AreaSelection from "../components/AreaSelection";
-import door from "../assets/images/door.png"
-import thumbnail from "../assets/images/thumbnail.png"
-import qrcode from "../assets/images/qrcode.png"
-
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/backArrow.png";
+import doubleArrow from "../../assets/images/double_arrow.png";
+import AreaSelection from "../../components/AreaSelection";
+import door from "../../assets/images/door.png"
+import thumbnail from "../../assets/images/thumbnail.png"
+import qrcode from "../../assets/images/qrcode.png"
 
 const LandingPage = (props) => {
 
@@ -31,15 +31,11 @@ const LandingPage = (props) => {
 
   var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
 
-
-
-
   useEffect(() => {
     if (!loading && uuid) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
     }
   }, [loading])
-
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -90,7 +86,6 @@ const LandingPage = (props) => {
     }
   }, [userKey.loading])
 
-
   useEffect(() => {
     if (!loading && uuid) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
@@ -102,13 +97,13 @@ const LandingPage = (props) => {
   }
   useEffect(() => {
     if (imageWidth < heightCalculate) {
-    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
-    setSelectionArea(true)
+      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+      setSelectionArea(true)
     }
   }, [imageWidth])
 
   var subWidth = window.innerWidth - imageWidth;
-  
+
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
     img.src = path
@@ -119,8 +114,8 @@ const LandingPage = (props) => {
   }
   const selectionWidth = 400;
 
-  if (userKey.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (userKey.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
+  if (userKey.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (userKey.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
     props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
@@ -134,22 +129,22 @@ const LandingPage = (props) => {
 
   if (keyValue && !uploadImage) {
     return (
-      <div style={{ display: 'flex', flex: 1, justifyContent: 'space-between' }}>
+      <div className={styles.container}>
         <div style={{ display: 'flex', flex: 0.4 }}>
-          <img src={door} style={{ height: '100vh', objectFit: 'cover' }} alt="Door" />
+          <img src={door} className={commonStyles.logo} alt="Door" />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', flex: 0.6, justifyContent: 'center' }}>
-          <img src={logo} style={{ height: 70, marginRight: 20, marginTop: 20, position: 'absolute', right: 0, top: 0 }} alt="Door" />
+        <div className={styles.logo_container}>
+          <img src={logo} className={styles.logo} alt="Door" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginLeft: 100 }}>
+          <div className={styles.text1_container}>
             <div style={{}}>
-              <label style={{ fontFamily: 'Roboto', fontSize: 60, fontWeight: 700, color: '#3A3A3A' }}>
+              <label className={commonStyles.text1}>
                 Hello!
             </label>
             </div>
-            <div style={{ textAlign: 'justify', width: 320, marginTop: 5 }}>
-              <label style={{ fontFamily: 'Roboto', fontSize: 20, fontWeight: 400 }}>
+            <div className={styles.text2_container}>
+              <label className={styles.text2}>
                 Visualize doors at your place.Simply share a picture of a
                 wall opening or an existing door and we’ll do the rest.
             </label>
@@ -162,10 +157,10 @@ const LandingPage = (props) => {
               updateFilesCb={updateUploadedFiles}
             />
 
-            <div style={{ display: 'flex', marginTop: 20, alignItems: 'center', height: 100 }}>
+            <div className={styles.text2_main_container}>
               <img src={qrcode} style={{ width: 94, height: 94 }} />
-              <div style={{ width: 300, marginLeft: 12, marginBottom: 20, display: 'flex', height: '100%', alignItems: 'flex-end' }}>
-                <label style={{ fontFamily: 'Roboto', fontSize: 20, fontWeight: 400 }}>
+              <div className={styles.text2_container}>
+                <label className={styles.text2}>
                   Don’t have pictures on your pc? {'\n'} Scan to proceed on your mobile.
               </label>
               </div>
@@ -177,28 +172,16 @@ const LandingPage = (props) => {
                 e.preventDefault();
                 props.history.push({ pathname: `/${key}/examples` })
               }}
-              style={{
-                border: 1,
-                cursor: 'pointer',
-                borderStyle: "solid",
-                borderColor: "#219EBC",
-                borderRadius: 5,
-                height: 35,
-                alignItems: 'center',
-                maxWidth: 270,
-                marginTop: 20
-
-              }}>
-              <div class="row" style={{ display: 'flex', alignItems: 'center', height: 35, justifyContent: 'center' }}>
+              className={styles.text3_main_container}>
+              <div class="row" className={styles.text3_container}>
                 <div style={{ marginTop: 5 }}>
                   <img style={{ width: 18, height: 18 }} src={thumbnail} />
                 </div>
                 <div
-                  id="step1-doorbutton"
                   style={{ marginLeft: 10 }}>
                   <label
                     class="step2-rbblabel"
-                    style={{ fontFamily: 'Roboto', fontSize: 18, fontWeight: 400, color: '#2193BC' }}>
+                    className={styles.text3}>
                     or use one of our images
                   </label>
                 </div>
@@ -212,27 +195,18 @@ const LandingPage = (props) => {
 
   if (imageWidth > heightCalculate) {
     return (
-      <div style={{ flexDirection: 'row', display: 'flex', flex:1, justifyContent: 'center' }}>
-        <div style={{ position: "absolute", zIndex: 1, top: 10, left: 135 }}>
+      <div className={styles.second_main_container}>
+        <div className={styles.second_logo_container}>
           <div
             onClick={(e) => {
               e.preventDefault();
               setUploadImage(null)
             }}
-            style={{
-              cursor: 'pointer',
-              backgroundColor: "#219EBC",
-              width: 35,
-              borderRadius: 40,
-              height: 35,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            className={styles.back_arrow_container}
           >
             <img
               src={arrow}
-              style={{ width: 25, objectFit: "fill" }}
+              className={styles.arrow}
               alt="Door"
             />
           </div>
@@ -256,16 +230,16 @@ const LandingPage = (props) => {
             </Layer>
           </Stage>
         </div>
-        <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+        <img src={logo} className={styles.second_logo} alt="Door" />
 
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight:30 }}>
+        <div className={styles.text4_container}>
           <div style={{ marginLeft: 40 }}>
-            <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+            <label className={styles.text4}>
               Nice!
             </label>
-            <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+            <div className={styles.text5_container}>
               <label
-                style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+                className={styles.text5}
               >
                 Now please help us place your door properly.
                 Drag this window to the center of your existing door or wall opening.
@@ -275,12 +249,12 @@ const LandingPage = (props) => {
               e.preventDefault();
               await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
 
-            }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 35 }}>
-              {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize:20, fontWeight: 700 }}>
+            }} className={styles.button_container}>
+              {!loading && <label className={styles.text6}>
                 Done
                 </label>}
-              {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 30, fontWeight: 'bolder' }}>
-                 &#x25cc;
+              {loading && <label className={styles.text7}>
+                &#x25cc;
                 </label>}
             </div>
           </div>

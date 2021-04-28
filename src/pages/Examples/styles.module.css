@@ -52,12 +52,6 @@
   width: 25px;
   object-fit: fill }
 
-  
-.choose_image{ 
-  font-family: 'Roboto', sans-serif;
-  font-size: 60px;
-  font-weight: 700;
-}
 
 .images_container{ 
   display: flex;

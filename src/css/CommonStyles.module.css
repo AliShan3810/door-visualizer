@@ -1,0 +1,23 @@
+.error{ 
+  display: flex; 
+  flex: 1; 
+  justify-content: center;
+  align-items: center; 
+  height: 100vh }
+
+.api_text{
+    width: 100; 
+    height: 100; 
+    font-size: 100px  
+}
+  
+.logo{
+  height: 100vh;
+  object-fit: cover
+}  
+
+.text1{
+  font-family: 'Roboto', sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+}

@@ -5,7 +5,7 @@ import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from, useQuery }
 import { onError } from "@apollo/client/link/error";
 import { GET_CUSTOMER_KEY, GET_USER_SCENERIO_ID } from "./graphQL/Queries";
 
-import LandingPage from './pages/LandingPage';
+import LandingPage from './pages/LandingPage/index';
 import ExampleImages from './pages/Examples/index';
 import FrameSelection from './pages/FrameSelection';
 import ImageVisualization from './pages/ImageVisualization/ImageVisualization';
