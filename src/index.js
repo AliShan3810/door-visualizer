@@ -5,8 +5,10 @@ import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from, useQuery }
 import './index.css';
 import App from './App';
 
+const { REACT_APP_GRAPH_API } = process.env
+
 const client = new ApolloClient({
-  uri: 'https://door-visualizr-backend-mock.vercel.app/api/graphql',
+  uri: REACT_APP_GRAPH_API,
   cache: new InMemoryCache(),
 })
 

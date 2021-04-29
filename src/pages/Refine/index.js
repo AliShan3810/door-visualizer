@@ -9,7 +9,7 @@ import { GET_USER_SCNERIO } from "../../graphQL/Queries";
 import { REFINE_CORNERS } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/CommonStyles.module.css';
+import commonStyles from '../../css/commonStyles.module.css';
 
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";

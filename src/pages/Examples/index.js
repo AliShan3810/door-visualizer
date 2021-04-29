@@ -4,7 +4,7 @@ import { LoadExampleImages } from "../../graphQL/Queries";
 import { CREATE_EXAMPLE_IMAGES_USER_SCENERIO } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/CommonStyles.module.css';
+import commonStyles from '../../css/commonStyles.module.css';
 
 import door from "../../assets/images/door.png"
 import logo from "../../assets/images/logo.png"

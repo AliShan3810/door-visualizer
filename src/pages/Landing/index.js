@@ -6,7 +6,7 @@ import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/CommonStyles.module.css';
+import commonStyles from '../../css/commonStyles.module.css';
 
 import FileUpload from "../../components/file-upload.component";
 
