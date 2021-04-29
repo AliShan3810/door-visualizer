@@ -29,6 +29,7 @@ import cameraImage from "../../assets/images/camera.png";
 import share from "../../assets/images/share.png";
 import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
+import doorCanvasImage from "../../assets/images/canvasImage.png";
 import canvasImg from "../../assets/images/own_flat_ahorn_01eiche_vintage_cross_01.png";
 import door8 from "../../assets/images/door8.png";
 import door9 from "../../assets/images/door9.png";
@@ -52,7 +53,9 @@ const ImageVisualization = (props) => {
   const heightCalculate = window.innerHeight - 30
   const [doorImgWidth, setDoorImgWidth] = useState();
   const [doorImgHeight, setDoorImgHeight] = useState();
+  const [shadowImg, setShadowImg] = useState();
   const doorImage = new window.Image();
+  const doorFitImage = new window.Image();
   const lightimg = new window.Image();
   const points = {
     points: [
@@ -106,6 +109,13 @@ const ImageVisualization = (props) => {
   var visualDoors = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
+  const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
+    variables: {
+      uuid: uuid,
+      visualDoorId: selectedDoorId,
+      shadowImage: shadowImg,
+    }
+  })
   // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
   const imageWidth = calcImgWidth(imgW, imgH);
@@ -121,10 +131,10 @@ const ImageVisualization = (props) => {
       const scenario = new UserScenario(image, points, lightSources, lightSources);
       const lighting_engine = new LightingEngine(canvasThree, scenario);
       const doorParameters = new DoorParameters(
-        canvasImg, //URL
-        'single', //String
-        false, //Bool
-        shadow //(Explained below)
+      'src\assets\images\own_flat_ahorn_01eiche_vintage_cross_01.png', //URL
+      'single', //String
+      false, //Bool
+      'src\assets\shadows_new\own_flat_shadow-left1.png' //(Explained below)
        );
       // feedDoorToEngine();
       const feedDoorToEngine = () => {
@@ -135,6 +145,7 @@ const ImageVisualization = (props) => {
         } else {
           setTimeout(feedDoorToEngine, 1000);
         }
+        step4LightingSetup()
       }
       const outputHandler = () => {
         console.log('data',lighting_engine.isReady());
@@ -167,6 +178,7 @@ const ImageVisualization = (props) => {
         setImgW(image.width);
         setImgH(image.height);
         feedDoorToEngine();
+        fitDoorImage();
       };
       image.src = imagePath;
       setImage(image);
@@ -329,6 +341,9 @@ const ImageVisualization = (props) => {
         var imgData = renderer.domElement.toDataURL("image/png");
         doorImage.src = imgData;
       };
+      const fitDoorImage = () => {
+        doorFitImage.src = doorCanvasImage;
+      };
 
       const toScreenXY = (pos, canvas) => {
       var width = canvas.width,
@@ -392,6 +407,17 @@ const ImageVisualization = (props) => {
             lightimg.src = flip == "0" ? shadows[0] : shadows[4];
           else lightimg.src = shadows[2];
       });
+      
+      doorFitImage.addEventListener("load", () => {
+        // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
+        ctxCanvasThree?.drawImage(
+          doorFitImage,
+          0,
+          0,
+          calcImgWidth(doorFitImage.width, doorFitImage.height),
+          heightCalculate
+        );
+      });
 
         // door.children[0].geometry.verticesNeedUpdate = true;
         // const door_vert = door.children[0].geometry.vertices;
@@ -439,6 +465,7 @@ const ImageVisualization = (props) => {
             heightCalculate
           );
             var lighting_data_url = hiddenCanvas?.toDataURL("image/png");
+            setShadowImg(lighting_data_url);
             // downloadURI(lighting_data_url, 'door.png');
             const currFrame = [
               [
@@ -633,19 +660,19 @@ const ImageVisualization = (props) => {
                 {/* <Image
                   x={0}
                   y={0}
-                  image={doorImage}
-                  ref={imgRef}
+                  image={doorFitImage}
+                  ref={canvasRef}
                   width={imageWidth}
-                  height={450}
-                />
-                <Image
+                  height={heightCalculate}
+                />  */}
+                {/* <Image
                   x={200}
                   y={0}
                   image={lightimg}
                   ref={lightImgRef}
                   width={150}
                   height={450}
-                /> */}
+                />  */}
               </Layer>
             </Stage>
           </div>

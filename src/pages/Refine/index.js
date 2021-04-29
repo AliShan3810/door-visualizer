@@ -16,7 +16,7 @@ import arrow from "../../assets/images/backArrow.png";
 import doubleArrow from "../../assets/images/double_arrow.png";
 import BorderSelection from "../../components/BorderSelection";
 
-const Refine = (props) => {
+export default (props) => {
   const imagePath = props.location.state?.imageUrl
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
@@ -303,4 +303,3 @@ const Refine = (props) => {
       )
   );
 };
-export default Refine;

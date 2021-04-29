@@ -18,7 +18,7 @@ import door from "../../assets/images/door.png"
 import thumbnail from "../../assets/images/thumbnail.png"
 import qrcode from "../../assets/images/qrcode.png"
 
-const LandingPage = (props) => {
+export default (props) => {
 
   var key = props.match.params.key;
 
@@ -265,5 +265,3 @@ const LandingPage = (props) => {
 
   return null;
 };
-
-export default LandingPage;

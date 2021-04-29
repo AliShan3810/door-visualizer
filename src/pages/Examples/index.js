@@ -11,7 +11,7 @@ import logo from "../../assets/images/logo.png"
 import arrow from "../../assets/images/backArrow.png"
 
 
-const ExampleImages = (props) => {
+export default (props) => {
   var key = props.match.params.key;
   // const horizontalImagess = [
   //   { id: 1, image: door },
@@ -131,5 +131,3 @@ const ExampleImages = (props) => {
     </div>
   );
 };
-
-export default ExampleImages;
