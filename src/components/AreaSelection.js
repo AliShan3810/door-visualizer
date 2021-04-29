@@ -5,7 +5,7 @@ import { Image, Rect, Group } from 'react-konva';
 
 
 
-const AreaSelection = ({  centerRectangleX, centerRectangleY, setCenterRectangleX, setCenterRectangleY, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
+const AreaSelection = ({ height, centerRectangleX, centerRectangleY, setCenterRectangleX, setCenterRectangleY, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
 
   return (
     <Group
@@ -34,7 +34,7 @@ const AreaSelection = ({  centerRectangleX, centerRectangleY, setCenterRectangle
         x={0}
         y={0}
         width={-10000}
-        height={window.innerHeight}
+        height={height}
         fill="#E7E7E5"
 
         opacity={0.4}
@@ -44,13 +44,13 @@ const AreaSelection = ({  centerRectangleX, centerRectangleY, setCenterRectangle
           x={0}
           y={0}
           width={selectionWidth}
-          height={window.innerHeight}
+          height={height}
         />
         <Image
           image={doubleArrowPath}
           ref={doubleArrowImageRef}
           x={150}
-          y={window.innerHeight - 100}
+          y={height - 100}
           width={100}
           height={40}
 
@@ -62,7 +62,7 @@ const AreaSelection = ({  centerRectangleX, centerRectangleY, setCenterRectangle
         x={selectionWidth}
         y={0}
         width={10000}
-        height={window.innerHeight}
+        height={height}
         fill="#E7E7E5"
         opacity={0.4}
       />

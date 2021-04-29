@@ -32,6 +32,11 @@ const ImageVisualization = (props) => {
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH);
   };
+  var fixedWidth;
+  const calcImgHeight = (imageW, imageH) => {
+    fixedWidth = window.innerWidth * 0.75;
+    return (imageH / imageW) * fixedWidth
+  };
   const visualizedImageRef = useRef();
   const stageRef = useRef(null);
 
@@ -55,7 +60,7 @@ const ImageVisualization = (props) => {
   // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
   const imageWidth = calcImgWidth(imgW, imgH);
-
+  const imageHeight = calcImgHeight(imgW, imgH)
   useEffect(() => {
     if (!loading) {
       image.onload = () => {
@@ -117,7 +122,6 @@ const ImageVisualization = (props) => {
         console.log("data", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           var data = lighting_engine.getCurrentRender();
-          console.log("data", data);
           //Output format is
           // data = {
           // b_64: source, //base64encoded image
@@ -150,8 +154,6 @@ const ImageVisualization = (props) => {
       state: { uuid: uuid, imageUrl: imagePath, key: key },
     });
   };
-
-  var fixedWidth = window.innerWidth * 0.75;
 
   const handleOnSubmit = async () => {
     const response = await fetch(imagePath);
@@ -219,11 +221,11 @@ const ImageVisualization = (props) => {
     );
   return imageWidth > heightCalculate ? (
     <HorizontalView
-      imageWidth={imageWidth}
+      imageWidth={1300}
+      imageWidth={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth}
       imagePath={imagePath}
-      heightCalculate={heightCalculate}
+      heightCalculate={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}
       stageRef={stageRef}
-      fixedWidth={fixedWidth}
       visualizedImageRef={visualizedImageRef}
       image={image}
       onPress={onClick}

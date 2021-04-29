@@ -19,7 +19,7 @@ const HorizontalView = (props) => {
   }
 
   return (
-    <div style={{ flexDirection: "row", display: "flex", flex: 1 }}>
+    <div style={{ flexDirection: "row", display: "flex", flex: 1, alignItems: 'center' }}>
       <div style={{ position: "absolute", zIndex: 1, top: 15, left: 30 }}>
         <div
           onClick={props.onPress}
@@ -48,12 +48,9 @@ const HorizontalView = (props) => {
             ref={props.stageRef}
             x={0}
             y={0}
-            width={
-              props.imageWidth > props.fixedWidth
-                ? props.imageWidth * 0.75
-                : props.imageWidth
-            }
+            width={props.imageWidth}
             height={props.heightCalculate - 65}
+
           >
             <Layer>
               <Image
@@ -61,11 +58,7 @@ const HorizontalView = (props) => {
                 y={0}
                 image={props.image}
                 ref={props.visualizedImageRef}
-                width={
-                  props.imageWidth > props.fixedWidth
-                    ? props.imageWidth * 0.75
-                    : props.imageWidth
-                }
+                width={props.imageWidth}
                 height={props.heightCalculate - 65}
               />
             </Layer>
@@ -73,7 +66,7 @@ const HorizontalView = (props) => {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <div>
-            <div className="camera" style={{ marginLeft: 30, marginTop: 10 }}>
+            <div className="camera" style={{ marginLeft: 80, marginTop: 10 }}>
               <img
                 src={cameraImage}
                 style={{ width: 20, objectFit: "fill" }}
@@ -150,7 +143,7 @@ const HorizontalView = (props) => {
           marginRight: 150,
         }}
       >
-        <div style={{ marginLeft: 40, marginTop: 25 }}>
+        <div style={{ marginLeft: 40, marginTop: 100 }}>
           <div style={{ marginBottom: 30 }}>
             <label
               style={{
@@ -183,7 +176,6 @@ const HorizontalView = (props) => {
                 flexWrap: "wrap",
                 overflowY: "scroll",
                 height: "62vh",
-                width: 500
               }}
             >
               {images.map((item, index) => {

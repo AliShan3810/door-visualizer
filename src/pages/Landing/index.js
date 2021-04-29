@@ -54,6 +54,11 @@ export default (props) => {
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
+  var fixedWidth;
+  const calcImgHeight = (imageW, imageH) => {
+    fixedWidth = window.innerWidth * 0.75;
+    return (imageH / imageW) * fixedWidth
+  };
 
   useEffect(() => {
     if (uploadImage) {
@@ -70,7 +75,9 @@ export default (props) => {
   }, [uploadImage]);
 
   const imageWidth = calcImgWidth(imgW, imgH);
+  const imageHeight = calcImgHeight(imgW, imgH)
 
+console.log('data', fixedWidth, imageHeight, imageWidth);
   useEffect(() => {
 
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
@@ -194,7 +201,7 @@ export default (props) => {
 
   if (imageWidth > heightCalculate) {
     return (
-      <div className={styles.second_main_container}>
+      <div style={{height:window.innerHeight}} className={styles.second_main_container}>
         <div className={styles.second_logo_container}>
           <div
             onClick={(e) => {
@@ -210,21 +217,21 @@ export default (props) => {
             />
           </div>
         </div>
-        <div style={{ marginTop: 10, marginBottom: 30 }}>
-          <Stage x={0} y={0} width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth} height={heightCalculate}>
+        <div style={{ marginTop: 10,marginBottom:10 }}>
+          <Stage x={0} y={0} width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth} height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}>
             <Layer>
               <Image
                 x={0}
                 y={0}
                 image={image}
                 ref={imageRef}
-                width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
-                height={heightCalculate}
+                width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth}
+                height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}
                 fillEnabled={false}
                 opacity={1}
               />
 
-              <AreaSelection centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
 
             </Layer>
           </Stage>
