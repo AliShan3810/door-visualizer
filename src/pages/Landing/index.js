@@ -173,14 +173,13 @@ export default (props) => {
                 props.history.push({ pathname: `/${key}/examples` })
               }}
               className={styles.text3_main_container}>
-              <div class="row" className={styles.text3_container}>
+              <div className={styles.text3_container}>
                 <div style={{ marginTop: 5 }}>
                   <img style={{ width: 18, height: 18 }} src={thumbnail} />
                 </div>
                 <div
                   style={{ marginLeft: 10 }}>
                   <label
-                    class="step2-rbblabel"
                     className={styles.text3}>
                     or use one of our images
                   </label>

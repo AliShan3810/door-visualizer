@@ -1,105 +1,104 @@
-
-.container{ 
-  flex-direction: row; 
+.container {
+  flex-direction: row;
   display: flex;
   flex: 1;
-  justify-content: center;  }
-
-.error{ 
-  display: flex; 
-  flex: 1; 
   justify-content: center;
-  align-items: center; 
-  height: 100vh }
-
-.api_text{
-  width: 100; 
-  height: 100; 
-  font-size: 100px  
 }
-  
-.logo_style{
+
+.error {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.api_text {
+  width: 100;
+  height: 100;
+  font-size: 100px;
+}
+
+.logo_style {
   position: absolute;
   height: 70px;
   top: 20px;
-  right: 25px 
+  right: 25px;
 }
 
-
-.door_container{
+.door_container {
   display: flex;
-  flex: 0.4 
+  flex: 0.4;
 }
 
-.door_style{
+.door_style {
   height: 100vh;
-  object-fit: cover
-}  
+  object-fit: cover;
+}
 
-.text1{
-  font-family: 'Roboto', sans-serif;
+.text1 {
+  font-family: "Roboto", sans-serif;
   font-size: 60px;
   font-weight: 700;
 }
 
-
-.arrow_container{ width: 50;
+.arrow_container {
+  width: 50;
   cursor: pointer;
-  background-color: #219EBC;
+  background-color: #219ebc;
   width: 40px;
   border-radius: 40px;
   height: 40px;
   display: flex;
   justify-content: center;
-  align-items: center }
+  align-items: center;
+}
 
-.arrow{ 
+.arrow {
   width: 25px;
-  object-fit: fill 
+  object-fit: fill;
 }
 
-.heading{
-  font-family: 'Roboto', sans-serif;
+.heading {
+  font-family: "Roboto", sans-serif;
   margin-left: -4px;
-  color: #3A3A3A;
+  color: #3a3a3a;
   font-size: 70px;
-  font-weight: 700 
+  font-weight: 700;
 }
 
-.description{
-  font-family: 'Roboto', sans-serif;
-  color: #3A3A3A;
+.description {
+  font-family: "Roboto", sans-serif;
+  color: #3a3a3a;
   font-style: normal;
   font-size: 20px;
-  font-weight: 400 
+  font-weight: 400;
 }
 
-.button_container{
+.button_container {
   cursor: pointer;
-  background-color: #219EBC;
+  background-color: #219ebc;
   width: 200px;
   height: 40px;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 5px;
-  margin-top: 35px
+  margin-top: 35px;
 }
 
-
-
-.button_text{
+.button_text {
   cursor: pointer;
-  font-family: 'Roboto', sans-serif;
-  color: '#fff';
+  font-family: "Roboto", sans-serif;
+  color: "#fff";
   font-size: 20px;
   font-weight: 700;
   color: #fff;
 }
-.loading{
+.loading {
   cursor: pointer;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   color: #fff;
   font-size: 30px;
-  font-weight: 700
+  font-weight: 700;
 }

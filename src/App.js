@@ -39,7 +39,7 @@ const App = () => {
     <BrowserRouter>
       {/* <Route exact path="/" component={App} /> */}
 
-      <Route path="/:key" exact component={LandingPage} />
+      <Route path="/:key" exact component={Landing} />
       <Route path="/:key/examples" component={ExampleImages} />
       <Route path="/:key/:uuid/refine" component={Refine} />
       <Route path="/:key/:uuid/doors" component={ImageVisualization} />
