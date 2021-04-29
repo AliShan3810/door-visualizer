@@ -1,11 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Stage, Layer, Image } from "react-konva";
 import { Link } from "react-router-dom";
+
 import { useQuery, useMutation } from "@apollo/client";
-import "../../css/ImageVisualization.css";
+import { GET_USER_SCNERIO, GET_VISUAL_DOORS, GET_VISUALIZED_DOOR } from "../../graphQL/Queries";
+
+import "./ImageVisualization.css";
+import './style.css';
+
 import UserScenario from "../../components/lightingImage/UserScenario";
 import LightingEngine from "../../components/lightingImage/LightingEngine";
-import { GET_USER_SCNERIO, GET_VISUAL_DOORS, GET_VISUALIZED_DOOR } from "../../graphQL/Queries";
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
 import cameraImage from "../../assets/images/camera.png";
@@ -17,7 +21,6 @@ import door8 from "../../assets/images/door8.png";
 import door9 from "../../assets/images/door9.png";
 import door10 from "../../assets/images/door10.png";
 import door11 from "../../assets/images/door11.png";
-import './style.css';
 
 const ImageVisualization = (props) => {
 
@@ -107,7 +110,7 @@ const ImageVisualization = (props) => {
     }
   }, [loading, doorImg]);
 
-  var subWidth = window.innerWidth - imageWidth;
+  var fixedWidth = window.innerWidth * 0.75;
 
   const handleOnSubmit = async () => {
     const response = await fetch(imagePath);
@@ -163,7 +166,7 @@ const ImageVisualization = (props) => {
       { id: 17, image: door11 },
     ]
   };
-  
+
   if (loading && visualDoors.loading)
     return (
       <div
@@ -222,14 +225,14 @@ const ImageVisualization = (props) => {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ marginTop: 40 }}>
-            <Stage ref={stageRef} x={0} y={0} width={imgW > imageWidth ? imageWidth - subWidth : imageWidth} height={heightCalculate - 65}>
+            <Stage ref={stageRef} x={0} y={0} width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth} height={heightCalculate - 65}>
               <Layer>
                 <Image
                   x={0}
                   y={0}
                   image={image}
                   ref={canvasRef}
-                  width={imgW > imageWidth ? imageWidth - subWidth : imageWidth}
+                  width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
                   height={heightCalculate - 65}
                 />
               </Layer>
@@ -343,6 +346,7 @@ const ImageVisualization = (props) => {
                   flexWrap: "wrap",
                   overflowY: "scroll",
                   height: '62vh',
+                  marginRight: 50,
                 }}>
                 {images.map((item, index) => {
                   return (

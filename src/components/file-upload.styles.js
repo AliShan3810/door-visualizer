@@ -12,6 +12,7 @@ export const FileUploadContainer = styled.section`
   height: 100px;
   cursor: pointer;
   justify-content: center;
+  margin-right: 150px
   
 `;
 

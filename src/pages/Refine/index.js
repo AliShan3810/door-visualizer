@@ -4,15 +4,19 @@ import Konva from 'konva';
 
 import { useQuery, useMutation } from "@apollo/client";
 
-import logo from "../assets/images/logo.png";
-import arrow from "../assets/images/backArrow.png";
-import doubleArrow from "../assets/images/double_arrow.png";
-import BorderSelection from "../components/BorderSelection";
-import { GET_USER_SCNERIO } from "../graphQL/Queries";
-import { REFINE_CORNERS } from "../graphQL/Mutations";
 
+import { GET_USER_SCNERIO } from "../../graphQL/Queries";
+import { REFINE_CORNERS } from "../../graphQL/Mutations";
 
-const FrameSelection = (props) => {
+import styles from './styles.module.css';
+import commonStyles from '../../css/CommonStyles.module.css';
+
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/backArrow.png";
+import doubleArrow from "../../assets/images/double_arrow.png";
+import BorderSelection from "../../components/BorderSelection";
+
+const Refine = (props) => {
   const imagePath = props.location.state?.imageUrl
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
@@ -54,9 +58,11 @@ const FrameSelection = (props) => {
     img.crossOrigin = "";
     doubleArroww.crossOrigin = "";
     img.src = 'https://i.imgur.com/jILeB3K.jpeg'
+    // img.src = imagePath
     doubleArroww.src = doubleArrow
     setImage(img);
     setActualImageDimensions('https://i.imgur.com/jILeB3K.jpeg');
+    // setActualImageDimensions(imagePath);
   }, []);
 
   const imageWidth = calcImgWidth(imgW, imgH);
@@ -83,6 +89,8 @@ const FrameSelection = (props) => {
       sety3(0 + 400 * 1.65)
     }
   }, [userScenerio.loading])
+
+  var fixedWidth = window.innerWidth * 0.75;
 
   const MagnifiedTooltip = ({ height, image, width }) => {
     const clipSize = height / 2;
@@ -116,48 +124,39 @@ const FrameSelection = (props) => {
     }
   }
 
-  if (userScenerio.loading) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }}><p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p></div>;
-  if (userScenerio.error) return <div style={{ display: 'flex', flex: 1, justifyContent: 'center', alignItems: 'center', height: '100vh' }} ><p style={{ fontSize: 100 }}>Error &#x2620;</p></div>;
+  if (userScenerio.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (userScenerio.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
 
   return (
     imageWidth > heightCalculate ?
       (
-        <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
-          <div style={{ position: "absolute", zIndex: 1, top: 20, left: 120 }}>
+        <div className={commonStyles.container}>
+          <div className={styles.logo_container}>
             <div
               onClick={(e) => {
                 e.preventDefault();
                 props.history.push({ pathname: `/${key}` })
 
               }}
-              style={{
-                cursor: 'pointer',
-                backgroundColor: "#219EBC",
-                width: 35,
-                borderRadius: 40,
-                height: 35,
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
+              className={commonStyles.arrow_container}
             >
               <img
                 src={arrow}
-                style={{ width: 25, objectFit: "fill" }}
+                className={commonStyles.arrow}
                 alt="Door"
               />
             </div>
           </div>
           <div style={{ marginTop: 20, marginBottom: 30 }}>
-            <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
+            <Stage x={0} y={0} width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth} height={heightCalculate}>
               <Layer>
                 <Image
                   x={0}
                   y={0}
                   image={image}
                   ref={imageRef}
-                  width={imageWidth}
+                  width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
                   height={heightCalculate}
                   fillEnabled={false}
                   opacity={1}
@@ -168,10 +167,10 @@ const FrameSelection = (props) => {
             </Stage>
           </div>
 
-          <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
+          <img src={logo} className={commonStyles.logo_style} alt="Door" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight: 30, }}>
-            <div style={{ marginLeft: 50, width: 100, height: 80 }}>
+          <div className={styles.container}>
+            <div className={styles.magnify_container}>
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}
 
@@ -181,18 +180,18 @@ const FrameSelection = (props) => {
                     height={heightCalculate}
                     image={image}
                     // pointerPos={pointerPosition}
-                    width={imageWidth}
+                    width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
                   />
                 </Layer>
               </Stage>}
             </div>
             <div style={{ marginLeft: 40 }}>
-              <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+              <label className={commonStyles.heading}>
                 Got it!
             </label>
-              <div style={{ textAlign: 'justify', width: 345, marginTop: 20 }}>
+              <div className={styles.description_container}>
                 <label
-                  style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+                  className={commonStyles.description}
                 >
                   Let’s get down to final refinements. Pull these dots all the way to the
                   outermost edges of your wall opening
@@ -204,12 +203,12 @@ const FrameSelection = (props) => {
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, display: 'flex', justifyContent: 'center', alignItems: 'center', height: 40, borderRadius: 5, marginTop: 35 }}>
-                {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              }} className={commonStyles.button_container}>
+                {!loading && <label className={commonStyles.button_text}>
                   Done
               </label>}
 
-                {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 30, fontWeight: 700 }}>
+                {loading && <label className={commonStyles.loading}>
                   &#x25cc;
                 </label>}
               </div>
@@ -218,28 +217,19 @@ const FrameSelection = (props) => {
         </div>
       ) :
       (
-        <div style={{ flexDirection: 'row', display: 'flex', flex: 1, justifyContent: 'center' }}>
-          <div style={{ flex: 0.3, marginTop: 18, marginRight: 5, display: 'flex', justifyContent: 'flex-end' }}>
+        <div className={commonStyles.container}>
+          <div className={styles.logo_container}>
             <div
               onClick={(e) => {
                 e.preventDefault();
                 props.history.push({ pathname: `/${key}` })
 
               }}
-              style={{
-                cursor: 'pointer',
-                backgroundColor: "#219EBC",
-                width: 35,
-                borderRadius: 40,
-                height: 35,
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
+              className={commonStyles.arrow_container}
             >
               <img
                 src={arrow}
-                style={{ width: 25, objectFit: "fill" }}
+                className={commonStyles.arrow}
                 alt="Door"
               />
             </div>
@@ -265,8 +255,8 @@ const FrameSelection = (props) => {
 
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', marginTop: 80, marginRight: 30 }}>
-            <div style={{ marginLeft: 50, width: 100, height: 80 }}>
+          <div className={styles.container}>
+            <div className={styles.magnify_container}>
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}
 
@@ -281,12 +271,12 @@ const FrameSelection = (props) => {
               </Stage>}
             </div>
             <div style={{ marginLeft: 40 }}>
-              <label style={{ fontFamiy: "Roboto", marginLeft: -4, color: '#3A3A3A', fontSize: 70, fontWeight: 700 }}>
+              <label className={commonStyles.heading}>
                 Nice!
             </label>
-              <div style={{ textAlign: "justify", width: 280, marginTop: 20 }}>
+              <div className={styles.description_container}>
                 <label
-                  style={{ fontFamily: "Roboto", color: '#3A3A3A', fontStyle: 'normal', fontSize: 20, fontWeight: 400 }}
+                  className={commonStyles.description}
                 >
                   Now please help us place your door properly.
                   Pull these dots all the way to the outermost
@@ -298,12 +288,12 @@ const FrameSelection = (props) => {
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
                 props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
-              }} style={{ cursor: 'pointer', backgroundColor: '#219EBC', width: 200, height: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', borderRadius: 5, marginTop: 25 }}>
-                {!loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 20, fontWeight: 700 }}>
+              }} className={commonStyles.button_container}>
+                {!loading && <label className={commonStyles.button_text}>
                   Done
               </label>}
 
-                {loading && <label style={{ cursor: 'pointer', fontFamily: 'Roboto', color: '#fff', fontSize: 30, fontWeight: 700 }}>
+                {loading && <label className={commonStyles.loading}>
                   &#x25cc;
                 </label>}
               </div>
@@ -313,4 +303,4 @@ const FrameSelection = (props) => {
       )
   );
 };
-export default FrameSelection;
+export default Refine;

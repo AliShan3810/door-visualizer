@@ -5,9 +5,9 @@ import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from, useQuery }
 import { onError } from "@apollo/client/link/error";
 import { GET_CUSTOMER_KEY, GET_USER_SCENERIO_ID } from "./graphQL/Queries";
 
-import LandingPage from './pages/LandingPage/index';
+import LandingPage from './pages/Landing/index';
 import ExampleImages from './pages/Examples/index';
-import FrameSelection from './pages/FrameSelection';
+import Refine from './pages/Refine/index';
 import ImageVisualization from './pages/ImageVisualization/ImageVisualization';
 
 
@@ -41,7 +41,7 @@ const App = () => {
 
       <Route path="/:key" exact component={LandingPage} />
       <Route path="/:key/examples" component={ExampleImages} />
-      <Route path="/:key/:uuid/refine" component={FrameSelection} />
+      <Route path="/:key/:uuid/refine" component={Refine} />
       <Route path="/:key/:uuid/doors" component={ImageVisualization} />
     </ BrowserRouter >
   )

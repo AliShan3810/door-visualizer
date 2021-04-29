@@ -102,7 +102,7 @@ const LandingPage = (props) => {
     }
   }, [imageWidth])
 
-  var subWidth = window.innerWidth - imageWidth;
+  var fixedWidth = window.innerWidth * 0.75;
 
   const setActualImageDimensions = (path) => {
     const img = new window.Image();
@@ -130,12 +130,12 @@ const LandingPage = (props) => {
   if (keyValue && !uploadImage) {
     return (
       <div className={styles.container}>
-        <div style={{ display: 'flex', flex: 0.4 }}>
-          <img src={door} className={commonStyles.logo} alt="Door" />
+        <div className={commonStyles.door_container}>
+          <img src={door} className={commonStyles.door_style} alt="Door" />
         </div>
 
         <div className={styles.logo_container}>
-          <img src={logo} className={styles.logo} alt="Door" />
+          <img src={logo} className={commonStyles.logo_style} alt="Door" />
 
           <div className={styles.text1_container}>
             <div style={{}}>
@@ -158,7 +158,7 @@ const LandingPage = (props) => {
             />
 
             <div className={styles.text2_main_container}>
-              <img src={qrcode} style={{ width: 94, height: 94 }} />
+              <img src={qrcode} style={{ width: 94, height: 94, marginRight: 20 }} />
               <div className={styles.text2_container}>
                 <label className={styles.text2}>
                   Don’t have pictures on your pc? {'\n'} Scan to proceed on your mobile.
@@ -212,14 +212,14 @@ const LandingPage = (props) => {
           </div>
         </div>
         <div style={{ marginTop: 10, marginBottom: 30 }}>
-          <Stage x={0} y={0} width={imgW > imageWidth ? imageWidth - subWidth : imageWidth} height={heightCalculate}>
+          <Stage x={0} y={0} width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth} height={heightCalculate}>
             <Layer>
               <Image
                 x={0}
                 y={0}
                 image={image}
                 ref={imageRef}
-                width={imgW > imageWidth ? imageWidth - subWidth : imageWidth}
+                width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
                 height={heightCalculate}
                 fillEnabled={false}
                 opacity={1}
@@ -234,12 +234,12 @@ const LandingPage = (props) => {
 
         <div className={styles.text4_container}>
           <div style={{ marginLeft: 40 }}>
-            <label className={styles.text4}>
+            <label className={commonStyles.heading}>
               Nice!
             </label>
             <div className={styles.text5_container}>
               <label
-                className={styles.text5}
+                className={commonStyles.description}
               >
                 Now please help us place your door properly.
                 Drag this window to the center of your existing door or wall opening.
@@ -249,11 +249,11 @@ const LandingPage = (props) => {
               e.preventDefault();
               await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
 
-            }} className={styles.button_container}>
-              {!loading && <label className={styles.text6}>
+            }} className={commonStyles.button_container}>
+              {!loading && <label className={commonStyles.button_text}>
                 Done
                 </label>}
-              {loading && <label className={styles.text7}>
+              {loading && <label className={commonStyles.loading}>
                 &#x25cc;
                 </label>}
             </div>

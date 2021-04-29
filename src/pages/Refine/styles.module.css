@@ -1,0 +1,27 @@
+.logo_container{
+position: absolute;
+z-index:  1;
+top: 20px;
+left: 120px 
+}
+
+.container{
+display: flex;
+flex-direction: column;
+justify-content: center;
+margin-top: 80px;
+margin-right: 30px; 
+}
+
+.description_container{
+text-align: justify;
+width: 345px;
+margin-top: 20px
+}
+
+.magnify_container{
+margin-top: 50px;
+width: 100px; 
+height: 80px;
+margin-left: 35px; 
+}
