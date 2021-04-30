@@ -7,13 +7,16 @@ import {
   GET_VISUALIZED_DOOR,
 } from "../../graphQL/Queries";
 
-import commonStyles from '../../css/global.module.css';
+import commonStyles from "../../css/global.module.css";
+import doorCanvasImage from "../../assets/images/canvasImage.png";
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
 import UserScenario from "../../components/lightingImage/UserScenario";
 import DoorParameters from "../../components/lightingImage/DoorParameters";
 import LightingEngine from "../../components/lightingImage/LightingEngine";
+import LightSources from "../../components/lightingImage/LightSources";
+import LightingParameters from "../../components/lightingImage/LightingParameters";
 
 import dummyData from "./dummyData";
 
@@ -33,8 +36,8 @@ const ImageVisualization = (props) => {
   };
   var fixedWidth;
   const calcImgHeight = (imageW, imageH) => {
-    fixedWidth = window.innerWidth * 0.70;
-    return (imageH / imageW) * fixedWidth
+    fixedWidth = window.innerWidth * 0.7;
+    return (imageH / imageW) * fixedWidth;
   };
   const visualizedImageRef = useRef();
   const stageRef = useRef(null);
@@ -49,15 +52,13 @@ const ImageVisualization = (props) => {
   var visualDoors = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
-
-TODO: //Dummy response
-  var dummyVisualDoors = {
+  //Dummy response
+  TODO: var dummyVisualDoors = {
     id: visualDoors?.data?.getVisualDoors[0]?.id,
     name: visualDoors?.data?.getVisualDoors[0]?.name,
     thumbnail: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
     shadowImage: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
-  }
-
+  };
   // const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
   //   variables: {
   //     uuid: uuid,
@@ -68,40 +69,43 @@ TODO: //Dummy response
   // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
   const imageWidth = calcImgWidth(imgW, imgH);
-  const imageHeight = calcImgHeight(imgW, imgH)
+  const imageHeight = calcImgHeight(imgW, imgH);
   useEffect(() => {
     if (!loading) {
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
         // feedDoorToEngine();
-        // fitDoorImage();
+        if (visualDoors) {
+          fitDoorImage();
+        }
       };
       image.src = imagePath;
       setImage(image);
 
-      // const fitDoorImage = () => {
-      //   doorFitImage.src = doorCanvasImage;
-      // };
+      const fitDoorImage = () => {
+        doorFitImage.src = doorCanvasImage;
+      };
 
-      // doorFitImage.addEventListener("load", () => {
-      //   // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
-      //   const ctxCanvasThree = canvasThree.getContext("2d");
+      doorFitImage.addEventListener("load", () => {
+        // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
 
-      //   ctxCanvasThree?.drawImage(
-      //     doorFitImage,
-      //     0,
-      //     0,
-      //     calcImgWidth(doorFitImage.width, doorFitImage.height),
-      //     heightCalculate
-      //   );
-      // });
+        const canvasThree = visualizedImageRef.current;
+        const ctxCanvasThree = canvasThree?.getContext("2d");
+
+        ctxCanvasThree?.drawImage(
+          doorFitImage,
+          0,
+          0,
+          calcImgWidth(doorFitImage.width, doorFitImage.height),
+          heightCalculate
+        );
+      });
     }
   }, [loading]);
 
   useEffect(() => {
     const canvasThree = visualizedImageRef.current;
-
     if (canvasThree) {
       // const scenario = new UserScenario(
       //   image,
@@ -109,20 +113,22 @@ TODO: //Dummy response
       //   dummyData.lightSources,
       //   dummyData.lightSources
       // );
+      const lightSources = new LightSources([587, 545, 0.803285962703124, 26114], 1);
+      const lightParameters = new LightingParameters(0.0,0.0,0.0)
       const scenario = new UserScenario(
         data.getUserScenario.image.url,
         dummyData.points,
-        dummyData.lightSources,
-        dummyData.lightParameters
+        lightSources,
+        lightParameters
       );
 
       const lighting_engine = new LightingEngine(canvasThree, scenario);
 
       const doorParameters = new DoorParameters(
-        'https://christianwerner.pythonanywhere.com/static/doors_final/admin/1-innentueren-glatt-la-1-b-nu736-121049-front.png', //URL
+        "https://christianwerner.pythonanywhere.com/static/doors_final/admin/1-innentueren-glatt-la-1-b-nu736-121049-front.png", //URL
         "single", //String
         false, //Bool
-        "https://christianwerner.pythonanywhere.com/static/shadows_final/_schattenprofil-massivholz-typ-02-la-b-einfluegelig_shadow-right_2" //(Explained below)
+        dummyVisualDoors.shadowImage
       );
 
       const feedDoorToEngine = () => {
@@ -207,27 +213,26 @@ TODO: //Dummy response
 
   if (loading && visualDoors.loading)
     return (
-      <div
-        className={commonStyles.error}
-
-      >
+      <div className={commonStyles.error}>
         <p className={commonStyles.api_text}>&#x25cc;</p>
       </div>
     );
   if (error)
     return (
-      <div
-        className={commonStyles.loading}
-      >
+      <div className={commonStyles.loading}>
         <p className={commonStyles.api_text}>Error &#x2620;</p>
       </div>
     );
   return imageWidth > heightCalculate ? (
     <HorizontalView
       imageWidth={1300}
-      imageWidth={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth}
+      imageWidth={
+        imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
+      }
       imagePath={imagePath}
-      heightCalculate={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}
+      heightCalculate={
+        imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
+      }
       stageRef={stageRef}
       visualizedImageRef={visualizedImageRef}
       image={image}
