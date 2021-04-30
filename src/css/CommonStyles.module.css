@@ -84,7 +84,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 5px;
-  margin-top: 35px;
+  margin-top: 40px;
 }
 
 .button_text {
@@ -102,3 +102,120 @@
   font-size: 30px;
   font-weight: 700;
 }
+
+
+.icon1{
+  background-color: #219EBC;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+.icon1:hover {
+  cursor: pointer;
+  width: 200px;
+  background-color: #219EBC;
+  padding: 0px 10px 0px 10px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+}
+.icon1:hover:before {content:"more about this door";
+  white-space: nowrap;
+
+}
+.icon1:hover:before {color: white; margin-right: 10px;
+
+  white-space: nowrap;
+}
+
+.icon2{
+  background-color: #219EBC;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  white-space: nowrap;
+
+}
+.icon2:hover {
+  cursor: pointer;
+  width: 200px;
+  background-color: #219EBC;
+  padding: 0px 5px 0px 5px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+
+}
+.icon2:hover:before {content:"download this image"}
+.icon2:hover:before {color: white; margin-right: 10px;
+
+  white-space: nowrap;
+}
+
+.icon3{
+  background-color: #219EBC;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  white-space: nowrap;
+
+}
+.icon3:hover {
+  cursor: pointer;
+  width: 200px;
+  background-color: #219EBC;
+  padding: 0px 5px 0px 5px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+
+}
+.icon3:hover:before {content:"share via WhatsApp"}
+.icon3:hover:before {color: white; margin-right: 10px;}
+
+.camera {
+  background-color: #219ebc;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  margin-top: 10px;
+
+}
+.camera:hover {
+  cursor: pointer;
+  width: 200px;
+  background-color: #219EBC;
+  padding: 0px 5px 0px 5px;
+  transition-duration: 0.5s;
+  white-space: nowrap;
+
+}
+.camera:hover:before {content:"same door, new picture"}
+.camera:hover:before {color: white; margin-right: 10px;}
+
+.down_share_arrow{
+  width: 18px;
+  object-fit: fill
+}
+
+.visual_doors{
+  cursor: pointer;
+  width: 100px;
+  height: 180px;
+  margin-right: 15px;
+  object-fit: fill;
+}
+

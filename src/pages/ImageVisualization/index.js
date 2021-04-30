@@ -7,16 +7,15 @@ import {
   GET_VISUALIZED_DOOR,
 } from "../../graphQL/Queries";
 
-import HorizontalView from "../../components/HorizontalView";
-import "./ImageVisualization.css";
-import "./style.css";
+import commonStyles from '../../css/commonStyles.module.css';
 
+import HorizontalView from "../../components/HorizontalView/HorizontalView";
+import VerticalView from "../../components/VerticalView/VerticalView";
 import UserScenario from "../../components/lightingImage/UserScenario";
 import DoorParameters from "../../components/lightingImage/DoorParameters";
 import LightingEngine from "../../components/lightingImage/LightingEngine";
 
 import dummyData from "./dummyData";
-import VerticalView from "../../components/VerticalView";
 
 const ImageVisualization = (props) => {
   const [imgW, setImgW] = useState(1);
@@ -194,29 +193,18 @@ const ImageVisualization = (props) => {
   if (loading && visualDoors.loading)
     return (
       <div
-        style={{
-          display: "flex",
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
+        className={commonStyles.error}
+
       >
-        <p style={{ width: 100, height: 100, fontSize: 100 }}>&#x25cc;</p>
+        <p className={commonStyles.api_text}>&#x25cc;</p>
       </div>
     );
   if (error)
     return (
       <div
-        style={{
-          display: "flex",
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
+        className={commonStyles.loading}
       >
-        <p style={{ fontSize: 100 }}>Error &#x2620;</p>
+        <p className={commonStyles.api_text}>Error &#x2620;</p>
       </div>
     );
   return imageWidth > heightCalculate ? (

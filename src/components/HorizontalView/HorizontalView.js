@@ -1,0 +1,172 @@
+import React from "react";
+import { Stage, Layer, Image } from "react-konva";
+
+import styles from './styles.module.css';
+import commonStyles from '../../css/commonStyles.module.css';
+
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/backArrow.png";
+import cameraImage from "../../assets/images/camera.png";
+import share from "../../assets/images/share.png";
+import rightArrow from "../../assets/images/rightArrow.png";
+import downArrow from "../../assets/images/downArrow.png";
+
+import dummyData from "../../pages/ImageVisualization/dummyData";
+
+const HorizontalView = (props) => {
+  let images = [];
+  if (!props.visualDoors.loading && props.visualDoors) {
+    images = dummyData.images;
+  }
+
+  return (
+    <div className={commonStyles.container}>
+      <div className={styles.back_arrow_container}>
+        <div
+          onClick={props.onPress}
+          className={commonStyles.arrow_container}
+        >
+          <img
+            src={arrow}
+            className={commonStyles.arrow}
+            alt="Door"
+          />
+        </div>
+      </div>
+
+      <div className={styles.stage_container}>
+        <div style={{ marginTop: 40 }}>
+          <Stage
+            ref={props.stageRef}
+            x={0}
+            y={0}
+            width={props.imageWidth}
+            height={props.heightCalculate - 65}
+
+          >
+            <Layer>
+              <Image
+                x={0}
+                y={0}
+                image={props.image}
+                ref={props.visualizedImageRef}
+                width={props.imageWidth}
+                height={props.heightCalculate - 65}
+              />
+            </Layer>
+          </Stage>
+        </div>
+        <div className={styles.icons_container}>
+          <div>
+            <div className={commonStyles.camera}>
+              <img
+                src={cameraImage}
+                className={commonStyles.down_share_arrow}
+                alt="Door"
+              />
+            </div>
+          </div>
+          <div style={{ display: "flex" }}>
+            <div className={commonStyles.icon1}>
+              <img
+                src={rightArrow}
+                className={commonStyles.arrow}
+                alt="Door"
+              />
+            </div>
+            <div
+              onClick={() => {
+                var dataURL = props.stageRef.current?.toDataURL({
+                  pixelRatio: 3,
+                });
+                props.downloadURI(dataURL, "stage.png");
+              }}
+              className={commonStyles.icon2}
+              style={{ marginLeft: 20, marginRight:20 }}
+            >
+              <img
+                src={downArrow}
+                className={commonStyles.down_share_arrow}
+                alt="Door"
+              />
+            </div>
+            <a
+              style={{ textDecoration: "none" }}
+              target="blank"
+              href={`whatsapp://send?text=${props.imagePath}`}
+              data-original-title="whatsapp"
+              rel="tooltip"
+              data-placement="left"
+              data-action="share/whatsapp/share"
+            >
+              <div
+                onClick={(e) => {
+                  // e.preventDefault();
+                  // handleOnSubmit()
+                }}
+                className={commonStyles.icon3}
+              >
+                <img
+                  src={share}
+                  className={commonStyles.down_share_arrow}
+                  alt="Door"
+                />
+              </div>
+            </a>
+          </div>
+        </div>
+        {/* <div style={{ flex: 0.4, marginTop: 15}}> */}
+        {/* <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" /> */}
+        {/* <canvas ref={visualizedImageRef} /> */}
+        {/* </div> */}
+      </div>
+      <img
+        src={logo}
+        className={commonStyles.logo_style}
+        alt="Door"
+      />
+      <div
+        className={styles.second_container}
+      >
+        <div style={{ marginLeft: 40, marginTop: 100 }}>
+          <div style={{ marginBottom: 30 }}>
+            <label
+              className={commonStyles.heading}
+            >
+              VISUALIZE
+            </label>
+            <div>
+              <label
+                className={commonStyles.description}>
+                Scroll through our range of doors and pick one you like.
+              </label>
+            </div>
+          </div>
+          <div>
+            <div
+              id="scrollBar"
+              className={styles.visual_doors_contianer}
+            >
+              {images.map((item, index) => {
+                return (
+                  <div key={index}>
+                    <img
+                      onClick={() => {
+                        // setSelectedDoorId(item.id);
+                      }}
+                      src={item.image}
+                      className={commonStyles.visual_doors}
+                      alt="Door"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HorizontalView;

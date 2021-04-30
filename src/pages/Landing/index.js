@@ -77,7 +77,7 @@ export default (props) => {
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH)
 
-console.log('data', fixedWidth, imageHeight, imageWidth);
+  console.log('data', fixedWidth, imageHeight, imageWidth);
   useEffect(() => {
 
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
@@ -201,7 +201,7 @@ console.log('data', fixedWidth, imageHeight, imageWidth);
 
   if (imageWidth > heightCalculate) {
     return (
-      <div style={{height:window.innerHeight}} className={styles.second_main_container}>
+      <div style={{ height: window.innerHeight }} className={styles.second_main_container}>
         <div className={styles.second_logo_container}>
           <div
             onClick={(e) => {
@@ -217,7 +217,7 @@ console.log('data', fixedWidth, imageHeight, imageWidth);
             />
           </div>
         </div>
-        <div style={{ marginTop: 10,marginBottom:10 }}>
+        <div style={{ marginTop: 10, marginBottom: 10 }}>
           <Stage x={0} y={0} width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth} height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}>
             <Layer>
               <Image

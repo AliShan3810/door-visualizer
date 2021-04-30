@@ -1,16 +1,17 @@
 import React from "react";
 import { Stage, Layer, Image } from "react-konva";
 
-import "../pages/ImageVisualization/ImageVisualization.css";
-import "../pages/ImageVisualization/style.css";
-import logo from "../assets/images/logo.png";
-import arrow from "../assets/images/backArrow.png";
-import cameraImage from "../assets/images/camera.png";
-import share from "..//assets/images/share.png";
-import rightArrow from "../assets/images/rightArrow.png";
-import downArrow from "../assets/images/downArrow.png";
+import styles from './styles.module.css';
+import commonStyles from '../../css/commonStyles.module.css';
 
-import dummyData from "../pages/ImageVisualization/dummyData";
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/backArrow.png";
+import cameraImage from "../../assets/images/camera.png";
+import share from "../../assets/images/share.png";
+import rightArrow from "../../assets/images/rightArrow.png";
+import downArrow from "../../assets/images/downArrow.png";
+
+import dummyData from "../../pages/ImageVisualization/dummyData";
 
 const VerticalView = (props) => {
   let images = [];
@@ -19,52 +20,30 @@ const VerticalView = (props) => {
   }
 
   return (
-    <div style={{ flexDirection: "row", display: "flex", flex: 1 }}>
+    <div className={commonStyles.container}>
       <div
-        style={{
-          marginTop: 15,
-          marginBottom: 15,
-          display: "flex",
-          flexDirection: "row",
-        }}
+        className={styles.icons_container}
       >
         <div
-          style={{
-            flex: 0.15,
-            marginRight: 10,
-            display: "flex",
-            flexDirection: "column",
-            zIndex: 200,
-            marginRight: 10,
-            marginLeft: 80,
-          }}
+          className={styles.camera_arrow_icon_container}
         >
           <div
             onClick={props.onPress}
-            style={{
-              cursor: "pointer",
-              backgroundColor: "#219EBC",
-              width: 35,
-              borderRadius: 40,
-              height: 35,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
+            className={commonStyles.arrow_container}
           >
             <img
               src={arrow}
-              style={{ width: 22, objectFit: "fill" }}
+              className={commonStyles.arrow}
               alt="Door"
             />
           </div>
           <div
-            className="camera"
-            style={{ position: "absolute", marginTop: 50 }}
+            className={commonStyles.camera}
+            style={{ position: 'absolute', zIndex: 200, top: 60 }}
           >
             <img
               src={cameraImage}
-              style={{ width: 20, objectFit: "fill" }}
+              className={commonStyles.down_share_arrow}
               alt="Door"
             />
           </div>
@@ -94,38 +73,22 @@ const VerticalView = (props) => {
       {/* </div> */}
       <img
         src={logo}
-        style={{ position: "absolute", height: 70, top: 20, right: 20 }}
+        className={commonStyles.logo_style}
         alt="Door"
       />
       <div
-        style={{
-          flex: 0.8,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
+        className={styles.second_container}
       >
-        <div style={{ marginLeft: 10 }}>
+        <div style={{ marginLeft: 10, marginTop: 50 }}>
           <div style={{ marginLeft: 35, marginBottom: 30 }}>
             <label
-              style={{
-                fontFamily: "Roboto",
-                color: "#3A3A3A",
-                fontSize: 60,
-                fontWeight: 700,
-              }}
+              className={commonStyles.heading}
             >
               VISUALIZE
             </label>
             <div style={{ textAlign: "justify", width: 300 }}>
               <label
-                style={{
-                  fontFamily: "Roboto",
-                  color: "#3A3A3A",
-                  fontSize: 20,
-                  fontWeight: 400,
-                }}
-              >
+                className={commonStyles.description}>
                 Scroll through our range of doors and pick one you like.
               </label>
             </div>
@@ -139,10 +102,10 @@ const VerticalView = (props) => {
                 marginTop: 40,
               }}
             >
-              <div className="icon1">
+              <div className={commonStyles.icon1}>
                 <img
                   src={rightArrow}
-                  style={{ width: 20, objectFit: "fill" }}
+                  className={commonStyles.arrow}
                   alt="Door"
                 />
               </div>
@@ -154,11 +117,11 @@ const VerticalView = (props) => {
                   });
                   props.downloadURI(dataURL, "stage.png");
                 }}
-                className="icon2"
+                className={commonStyles.icon2}
               >
                 <img
                   src={downArrow}
-                  style={{ width: 13, objectFit: "fill" }}
+                  className={commonStyles.down_share_arrow}
                   alt="Door"
                 />
               </div>
@@ -171,10 +134,10 @@ const VerticalView = (props) => {
                 data-placement="left"
                 data-action="share/whatsapp/share"
               >
-                <div className="icon3">
+                <div className={commonStyles.icon3}>
                   <img
                     src={share}
-                    style={{ width: 15, objectFit: "fill" }}
+                    className={commonStyles.down_share_arrow}
                     alt="Door"
                   />
                 </div>
@@ -183,14 +146,7 @@ const VerticalView = (props) => {
             <div>
               <div
                 id="scrollBar"
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  marginRight: 50,
-                  marginLeft: 170,
-                  overflowY: "scroll",
-                  height: "74vh",
-                }}
+                className={styles.visual_doors_contianer}
               >
                 {images.map((item, index) => {
                   return (
@@ -201,13 +157,8 @@ const VerticalView = (props) => {
                           //   setDoorImg(item.image);
                           //   setSelectedDoorId(item.id);
                         }}
-                        style={{
-                          cursor: "pointer",
-                          width: 100,
-                          height: 180,
-                          marginRight: 15,
-                          objectFit: "fill",
-                        }}
+                        className={commonStyles.visual_doors}
+
                         alt="Door"
                       />
                     </div>
