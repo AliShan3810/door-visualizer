@@ -88,28 +88,35 @@ const ImageVisualization = (props) => {
       //   );
       // });
     }
-  }, [loading, doorImg]);
+  }, [loading]);
 
   useEffect(() => {
     const canvasThree = visualizedImageRef.current;
 
     if (canvasThree) {
+      // const scenario = new UserScenario(
+      //   image,
+      //   dummyData.points,
+      //   dummyData.lightSources,
+      //   dummyData.lightSources
+      // );
       const scenario = new UserScenario(
-        image,
+        data.getUserScenario.image.url,
         dummyData.points,
         dummyData.lightSources,
-        dummyData.lightSources
+        dummyData.lightParameters
       );
+
       const lighting_engine = new LightingEngine(canvasThree, scenario);
+
       const doorParameters = new DoorParameters(
-        "srcassetsimagesown_flat_ahorn_01eiche_vintage_cross_01.png", //URL
+        'https://christianwerner.pythonanywhere.com/static/doors_final/admin/1-innentueren-glatt-la-1-b-nu736-121049-front.png', //URL
         "single", //String
         false, //Bool
-        "srcassetsshadows_newown_flat_shadow-left1.png" //(Explained below)
+        "https://christianwerner.pythonanywhere.com/static/shadows_final/_schattenprofil-massivholz-typ-02-la-b-einfluegelig_shadow-right_2" //(Explained below)
       );
 
       const feedDoorToEngine = () => {
-        console.log("ligting data", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           lighting_engine.updateDoor(doorParameters);
           setTimeout(outputHandler, 5000);
@@ -118,7 +125,6 @@ const ImageVisualization = (props) => {
         }
       };
       const outputHandler = () => {
-        console.log("data", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           var data = lighting_engine.getCurrentRender();
           //Output format is
