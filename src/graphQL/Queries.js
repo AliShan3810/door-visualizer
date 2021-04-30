@@ -75,11 +75,15 @@ query  getVisualDoors($key: String!)
     whiteSurface: true
     glassCutouts:true
   }){
+    getShadowImage{
+      url
+    }
     id
     name
     slug
     thumbnail{
       id
+      url
     }
   }
 }`;

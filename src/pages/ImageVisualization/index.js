@@ -49,6 +49,15 @@ const ImageVisualization = (props) => {
   var visualDoors = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
+
+TODO: //Dummy response
+  var dummyVisualDoors = {
+    id: visualDoors?.data?.getVisualDoors[0]?.id,
+    name: visualDoors?.data?.getVisualDoors[0]?.name,
+    thumbnail: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
+    shadowImage: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
+  }
+
   // const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
   //   variables: {
   //     uuid: uuid,
