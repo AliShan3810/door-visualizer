@@ -5,10 +5,10 @@ import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from, useQuery }
 import './index.css';
 import App from './App';
 
-const { REACT_APP_GRAPH_API } = process.env
+const { REACT_APP_GRAPH_API_END_POINT } = process.env
 
 const client = new ApolloClient({
-  uri: REACT_APP_GRAPH_API,
+  uri: REACT_APP_GRAPH_API_END_POINT,
   cache: new InMemoryCache(),
 })
 

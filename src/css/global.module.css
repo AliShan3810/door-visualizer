@@ -52,6 +52,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-shadow: 0.5px 0.5px 6px #888888;
 }
 
 .arrow {
@@ -113,6 +114,9 @@
   justify-content: center;
   align-items: center;
   margin-top: 10px;
+  box-shadow: 0.5px 0.5px 6px #888888;
+  font-weight:300;
+
 }
 .icon1:hover {
   cursor: pointer;
@@ -124,6 +128,9 @@
 }
 .icon1:hover:before {content:"more about this door";
   white-space: nowrap;
+  float: left;
+  text-align: center;
+  overflow: hidden;
 
 }
 .icon1:hover:before {color: white; margin-right: 10px;
@@ -141,6 +148,8 @@
   align-items: center;
   margin-top: 10px;
   white-space: nowrap;
+  box-shadow: 0.5px 0.5px 6px #888888;
+  font-weight:300;
 
 }
 .icon2:hover {
@@ -152,7 +161,9 @@
   white-space: nowrap;
 
 }
-.icon2:hover:before {content:"download this image"}
+.icon2:hover:before {content:"download this image";text-align: center;
+    overflow: hidden;
+}
 .icon2:hover:before {color: white; margin-right: 10px;
 
   white-space: nowrap;
@@ -168,18 +179,24 @@
   align-items: center;
   margin-top: 10px;
   white-space: nowrap;
+  box-shadow: 0.5px 0.5px 6px #888888;
+  font-weight:300;
 
 }
 .icon3:hover {
   cursor: pointer;
   width: 200px;
   background-color: #219EBC;
-  padding: 0px 5px 0px 5px;
+  padding: 0px 10px 0px 10px;
   transition-duration: 0.5s;
   white-space: nowrap;
+  
 
 }
-.icon3:hover:before {content:"share via WhatsApp"}
+.icon3:hover:before {content:"share via WhatsApp";
+  text-align: center;
+    overflow: hidden;
+}
 .icon3:hover:before {color: white; margin-right: 10px;}
 
 .camera {
@@ -192,18 +209,21 @@
   align-items: center;
   white-space: nowrap;
   margin-top: 10px;
+  box-shadow: 0.5px 0.5px 6px #888888;
 
 }
 .camera:hover {
   cursor: pointer;
   width: 200px;
   background-color: #219EBC;
-  padding: 0px 5px 0px 5px;
+  padding: 0px 10px 0px 10px;
   transition-duration: 0.5s;
   white-space: nowrap;
 
 }
-.camera:hover:before {content:"same door, new picture"}
+.camera:hover:before {content:"same door, new picture"; font-weight: 300;
+  overflow: hidden;
+}
 .camera:hover:before {color: white; margin-right: 10px;}
 
 .down_share_arrow{
@@ -217,5 +237,10 @@
   height: 180px;
   margin-right: 15px;
   object-fit: fill;
+  border-width: 10px;
+  border-color:#E0E0E0;
+  border-style: solid;
+  border-radius: 4px;
+  margin-bottom: 10px;
 }
 

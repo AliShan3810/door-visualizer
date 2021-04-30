@@ -9,7 +9,7 @@ import { GET_USER_SCNERIO } from "../../graphQL/Queries";
 import { REFINE_CORNERS } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/commonStyles.module.css';
+import commonStyles from '../../css/global.module.css';
 
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
@@ -94,20 +94,23 @@ export default (props) => {
 
   const MagnifiedTooltip = ({ height, image, width }) => {
     const clipSize = height / 2;
-    const offset = height / 30;
+    const offsetx = height / 11;
+    const offsety = height / 10;
     const scale = 2;
 
     return (
       <Group
         clipFunc={ctx => {
-          ctx.arc(30, 30, 30, 0, Math.PI * 2);
+          ctx.arc(60, 60, 60, 0, Math.PI * 2);
         }}
       >
         <Image
           image={image}
           height={height}
-          offsetX={pointePositionX - offset}
-          offsetY={pointePositionY - offset}
+          scaleX={3}
+          scaleY={3}
+          offsetX={pointePositionX - offsetx / 3}
+          offsetY={pointePositionY - offsety / 3}
           // offsetX={pointePositionX - offset + 35}
           // offsetY={pointePositionY - offset + 40}
           width={width}
@@ -260,27 +263,32 @@ export default (props) => {
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}
 
-                width={80} height={80}>
-                <Layer ref={layerRef}>
+                width={200} height={200}>
+                <Layer width={200} height={200} ref={layerRef}>
                   <MagnifiedTooltip
                     height={heightCalculate}
                     image={image}
                     width={imageWidth}
+                  />
+                  <Circle
+                    x={60}
+                    y={65}
+                    fill={'#219EBC'}
+                    width={10}
+                    height={10}
                   />
                 </Layer>
               </Stage>}
             </div>
             <div style={{ marginLeft: 40 }}>
               <label className={commonStyles.heading}>
-                Nice!
+                Got it!
             </label>
               <div className={styles.description_container}>
                 <label
                   className={commonStyles.description}
                 >
-                  Now please help us place your door properly.
-                  Pull these dots all the way to the outermost
-                  edges of your wall opening or existing door frame.
+                  Let’s get down to final refinements. Pull these dots all the way to the outermost edges of your wall opening or existing door frame.
               </label>
               </div>
               <div onClick={async (e) => {

@@ -7,7 +7,7 @@ import {
   GET_VISUALIZED_DOOR,
 } from "../../graphQL/Queries";
 
-import commonStyles from '../../css/commonStyles.module.css';
+import commonStyles from '../../css/global.module.css';
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
@@ -33,7 +33,7 @@ const ImageVisualization = (props) => {
   };
   var fixedWidth;
   const calcImgHeight = (imageW, imageH) => {
-    fixedWidth = window.innerWidth * 0.75;
+    fixedWidth = window.innerWidth * 0.70;
     return (imageH / imageW) * fixedWidth
   };
   const visualizedImageRef = useRef();

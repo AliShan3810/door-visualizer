@@ -22,3 +22,16 @@
   overflow-y: scroll;
   height: 62vh;
   }
+  .visual_doors_contianer::-webkit-scrollbar {
+    width: 13px;
+  }
+.visual_doors_contianer::-webkit-scrollbar-track {
+    border: 5px solid white;
+    box-shadow: inset 0 0 10px #C4C4C4 ;
+  }
+.visual_doors_contianer::-webkit-scrollbar-thumb {
+    background: #C4C4C4; 
+    border-radius: 50px;
+    min-height: 10px;
+  }
+  

@@ -2,7 +2,7 @@ import React from "react";
 import { Stage, Layer, Image } from "react-konva";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/commonStyles.module.css';
+import commonStyles from '../../css/global.module.css';
 
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
@@ -82,7 +82,7 @@ const HorizontalView = (props) => {
                 props.downloadURI(dataURL, "stage.png");
               }}
               className={commonStyles.icon2}
-              style={{ marginLeft: 20, marginRight:20 }}
+              style={{ marginLeft: 20, marginRight: 20 }}
             >
               <img
                 src={downArrow}
@@ -144,7 +144,7 @@ const HorizontalView = (props) => {
           </div>
           <div>
             <div
-              id="scrollBar"
+              // id="scrollBar"
               className={styles.visual_doors_contianer}
             >
               {images.map((item, index) => {

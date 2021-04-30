@@ -2,7 +2,7 @@ import React from "react";
 import { Stage, Layer, Image } from "react-konva";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/commonStyles.module.css';
+import commonStyles from '../../css/global.module.css';
 
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";

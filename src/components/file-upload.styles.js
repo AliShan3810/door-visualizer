@@ -6,13 +6,13 @@ export const FileUploadContainer = styled.section`
   border-radius: 10px;
   margin-top: 19px;
   align-items: center;
-  max-width: 580px;
+  max-width: 700px;
   display: flex;
   flex-direction: column;
   height: 100px;
   cursor: pointer;
   justify-content: center;
-  margin-right: 150px
+  margin-right: 50px
   
 `;
 

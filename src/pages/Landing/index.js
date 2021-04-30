@@ -6,7 +6,7 @@ import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
-import commonStyles from '../../css/commonStyles.module.css';
+import commonStyles from '../../css/global.module.css';
 
 import FileUpload from "../../components/file-upload.component";
 
@@ -152,18 +152,16 @@ export default (props) => {
             </div>
             <div className={styles.text2_container}>
               <label className={styles.text2}>
-                Visualize doors at your place.Simply share a picture of a
+                Visualize doors at your place. Simply share a picture of a
                 wall opening or an existing door and we’ll do the rest.
             </label>
             </div>
-
             <FileUpload
               accept=".jpg,.png,.jpeg"
               label="Profile Image(s)"
               multiple
               updateFilesCb={updateUploadedFiles}
             />
-
             <div className={styles.text2_main_container}>
               <img src={qrcode} style={{ width: 94, height: 94, marginRight: 20 }} />
               <div className={styles.text2_container}>
