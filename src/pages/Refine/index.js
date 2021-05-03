@@ -18,12 +18,13 @@ import BorderSelection from "../../components/BorderSelection";
 
 export default (props) => {
   const imagePath = props.location.state?.imageUrl
+  const exampleImage = props.location.state?.example
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
   const layerRef = useRef(null)
   const stageRef = useRef(null)
 
-
+  var fixedWidth = window.innerWidth * 0.75;
 
 
   const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
@@ -52,20 +53,24 @@ export default (props) => {
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
+  const calcImgHeight = (imageW, imageH) => {
+    fixedWidth = window.innerWidth * 0.75;
+    return (imageH / imageW) * fixedWidth
+  };
+
   useEffect(() => {
     const img = new window.Image();
     const doubleArroww = new window.Image();
     img.crossOrigin = "";
     doubleArroww.crossOrigin = "";
-    img.src = 'https://i.imgur.com/jILeB3K.jpeg'
-    // img.src = imagePath
+    img.src = exampleImage ? 'https://i.imgur.com/jILeB3K.jpeg' : imagePath
     doubleArroww.src = doubleArrow
     setImage(img);
-    setActualImageDimensions('https://i.imgur.com/jILeB3K.jpeg');
-    // setActualImageDimensions(imagePath);
+    setActualImageDimensions(exampleImage ? 'https://i.imgur.com/jILeB3K.jpeg' : imagePath);
   }, []);
 
   const imageWidth = calcImgWidth(imgW, imgH);
+  const imageHeight = calcImgHeight(imgW, imgH)
 
   useEffect(() => {
     if (!userScenerio.loading && userScenerio.data) {
@@ -94,8 +99,8 @@ export default (props) => {
 
   const MagnifiedTooltip = ({ height, image, width }) => {
     const clipSize = height / 2;
-    const offsetx = height / 11;
-    const offsety = height / 10;
+    const offsetx = imageWidth > window.innerWidth ? height / 6 : height / 11;
+    const offsety = imageWidth > window.innerWidth ? height / 7 :height / 10;
     const scale = 2;
 
     return (
@@ -151,16 +156,16 @@ export default (props) => {
               />
             </div>
           </div>
-          <div style={{ marginTop: 20, marginBottom: 30 }}>
-            <Stage x={0} y={0} width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth} height={heightCalculate}>
+          <div style={{ height: window.innerHeight }} className={styles.stage_container}>
+            <Stage x={0} y={0} width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth} height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}>
               <Layer>
                 <Image
                   x={0}
                   y={0}
                   image={image}
                   ref={imageRef}
-                  width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
-                  height={heightCalculate}
+                  width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth}
+                  height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}
                   fillEnabled={false}
                   opacity={1}
                 />
@@ -177,18 +182,24 @@ export default (props) => {
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}
 
-                width={80} height={80}>
-                <Layer ref={layerRef}>
+                width={200} height={200}>
+                <Layer width={200} height={200} ref={layerRef}>
                   <MagnifiedTooltip
-                    height={heightCalculate}
                     image={image}
-                    // pointerPos={pointerPosition}
-                    width={imageWidth > fixedWidth ? imageWidth - window.innerWidth * 0.25 : imageWidth}
+                    width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth}
+                    height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}
+                  />
+                  <Circle
+                    x={60}
+                    y={65}
+                    fill={'#219EBC'}
+                    width={10}
+                    height={10}
                   />
                 </Layer>
               </Stage>}
             </div>
-            <div style={{ marginLeft: 40 }}>
+            <div style={{ marginLeft: 40, marginRight: 20 }}>
               <label className={commonStyles.heading}>
                 Got it!
             </label>
@@ -245,7 +256,7 @@ export default (props) => {
                   y={0}
                   image={image}
                   ref={imageRef}
-                  width={imageWidth}
+                  width={imageWidth} height={heightCalculate}
                   height={heightCalculate}
                   fillEnabled={false}
                   opacity={1}

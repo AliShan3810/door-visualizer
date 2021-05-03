@@ -23,6 +23,7 @@ export default (props) => {
   var key = props.match.params.key;
 
   const [uploadImage, setUploadImage] = useState(null);
+  const [url, setUrl] = useState(null);
   const [keyValue, setKeyValue] = useState(null);
   const [selectionArea, setSelectionArea] = useState(false);
 
@@ -33,7 +34,7 @@ export default (props) => {
 
   useEffect(() => {
     if (!loading && uuid) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
   }, [loading])
 
@@ -66,18 +67,19 @@ export default (props) => {
       const doubleArroww = new window.Image();
       img.crossOrigin = "Anonymous";
       doubleArroww.crossOrigin = "Anonymous";
-      img.src = uploadImage
+      var url = URL.createObjectURL(uploadImage);
+      setUrl(url)
+      img.src = url
       doubleArroww.src = doubleArrow
       setImage(img);
       setDoubleArrowPath(doubleArroww)
-      setActualImageDimensions(uploadImage);
+      setActualImageDimensions(url);
     }
   }, [uploadImage]);
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH)
 
-  console.log('data', fixedWidth, imageHeight, imageWidth);
   useEffect(() => {
 
     setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
@@ -95,16 +97,16 @@ export default (props) => {
 
   useEffect(() => {
     if (!loading && uuid) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
   }, [loading])
 
   if (selectionArea) {
-    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
   }
   useEffect(() => {
     if (imageWidth < heightCalculate) {
-      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
       setSelectionArea(true)
     }
   }, [imageWidth])
@@ -125,7 +127,7 @@ export default (props) => {
   if (userKey.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
-    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: uploadImage } })
+    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
   }
 
   const updateUploadedFiles = (file) => {
@@ -251,7 +253,7 @@ export default (props) => {
             </div>
             <div onClick={async (e) => {
               e.preventDefault();
-              await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY) } });
+              await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
 
             }} className={commonStyles.button_container}>
               {!loading && <label className={commonStyles.button_text}>

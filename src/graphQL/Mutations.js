@@ -1,12 +1,13 @@
 import { gql } from "@apollo/client";
 
 export const CREATE_USER_SCENERIO = gql`
-  mutation uploadData($customerKey: String! $doorLocationStart: Int! $doorLocationEnd: Int!) {
+  mutation uploadData($customerKey: String! $doorLocationStart: Int! $doorLocationEnd: Int! $fileUpload: Upload!) {
     createUserScenario(parameters: {
       exampleImageId: 12
       customerKey: $customerKey
       doorLocationStart: $doorLocationStart
       doorLocationEnd: $doorLocationEnd
+      fileUpload: $fileUpload
     }) 
     {
       id

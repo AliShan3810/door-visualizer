@@ -50,7 +50,7 @@ export default (props) => {
   useEffect(() => {
 
     if (!loading && uuid) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: selectedImage } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: selectedImage, example:true } })
     }
   }, [loading])
 

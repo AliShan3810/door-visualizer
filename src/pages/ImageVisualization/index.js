@@ -225,7 +225,6 @@ const ImageVisualization = (props) => {
     );
   return imageWidth > heightCalculate ? (
     <HorizontalView
-      imageWidth={1300}
       imageWidth={
         imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
       }
