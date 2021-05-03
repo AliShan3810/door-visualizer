@@ -40,10 +40,9 @@ export default class LightingEngine {
   // #doorParameters;
   // #output;
 
-
   /**
    * Create the lighting engine
-   * @param {HTMLCanvas} displayCanvasDOMObj The Canvas object currently used to display the final result in the WebApp 
+   * @param {HTMLCanvas} displayCanvasDOMObj The Canvas object currently used to display the final result in the WebApp
    * @param {UserScenario} userScenario The user scenario generated using the uploaded background image of the user
    */
   constructor(displayCanvasDOMObj, userScenario) {
@@ -64,7 +63,13 @@ export default class LightingEngine {
     // par.style.display = "none";
 
     this.lightimg = new Image();
+    this.lightimg.addEventListener("error", this.LImgOnError.bind(this));
+    this.lightimg.addEventListener("load", this.LImgOnLoad.bind(this));
     this.doorImage = new Image();
+    this.doorImage.addEventListener(
+      "load",
+      this.doorImageLoadHandler.bind(this)
+    );
 
     //For ThreeJS Rendering
     this.door = new Object3D();
@@ -86,11 +91,12 @@ export default class LightingEngine {
   }
   /**
    * Update door parameters and kick off the visualization process for the door
-   * @param {DoorParameters} doorParameters 
+   * @param {DoorParameters} doorParameters
    */
   updateDoor(doorParameters) {
     this.setBusy();
     this.doorParameters = doorParameters;
+    console.log("New Parameters", this.doorParameters);
     this.doorTexture.load(
       this.doorParameters.fileUrl,
       this.handleTextureLoad.bind(this),
@@ -105,11 +111,12 @@ export default class LightingEngine {
   getCurrentRender() {
     return this.output;
   }
-  //Following are the internal working functions and are not needed by frontend. 
+  //Following are the internal working functions and are not needed by frontend.
   setBusy() {
     this.isBusy = true;
   }
   setReady() {
+    console.log("I am ready");
     this.isBusy = false;
   }
   render() {
@@ -136,11 +143,11 @@ export default class LightingEngine {
     this.camera.position.z = 100 / Math.tan(Math.PI * ((0.5 * 75) / 180));
   }
   setupDoorObject() {
-      var width = 100;
-      var height = 200;
-      if (this.doorParameters.type == "double") {
-          width=190;
-      }
+    var width = 100;
+    var height = 200;
+    if (this.doorParameters.type == "double") {
+      width = 190;
+    }
     var d_plane = new Mesh(new PlaneGeometry(width, height), this.d_img);
     d_plane.overdraw = true;
     // scene.add(d_plane);
@@ -153,6 +160,7 @@ export default class LightingEngine {
     this.scene.add(this.door);
     this.render();
     this.isDoorReady = true;
+    console.log("Ready", this.isDoorReady);
   }
   handleTextureLoad(texture) {
     if (this.isDoorReady) {
@@ -166,6 +174,7 @@ export default class LightingEngine {
       this.setupDoorObject();
     }
     this.render();
+    console.log("Rendered");
     if (this.userScenario.lightingParameters.valid) this.applyLights();
   }
   removeAllLights() {
@@ -204,7 +213,12 @@ export default class LightingEngine {
         (source.location[1] * this.displayCanvas.height) /
         backgroundImage.height;
       flag = true;
-      const intensity = (1 + boost) * source.intensity;
+      var multiplier = 1;
+      if (!this.doorParameters.isWhite) {
+        multiplier = 1;
+        console.log("non white door!");
+      }
+      const intensity = (1 + boost) * source.intensity * multiplier;
       var xR = (xx - doorCenter[0]) / this.displayCanvas.width;
       var yR = (-yy + doorCenter[1]) / this.displayCanvas.height;
       var zR = 2;
@@ -216,7 +230,11 @@ export default class LightingEngine {
       const spotlight = new PointLight(0xffffff, intensity);
       this.scene.add(spotlight);
       this.render();
-      spotlight.position.set(100 * xR * 3, 0 + 200 * yR * 3, 110 * zR * 2);
+      spotlight.position.set(
+        100 * xR * 3.3,
+        0 + 200 * yR * 3.3,
+        110 * zR * 1.8
+      );
       spotlight.decay = 2;
       spotlight.penumbra = 0.5;
       spotlight.target = this.door;
@@ -235,9 +253,14 @@ export default class LightingEngine {
   }
   drawScene() {
     var imgData = this.renderer.domElement.toDataURL("image/png");
-    var doorImage = new Image();
-    doorImage.addEventListener("load", this.doorImageLoadHandler.bind(this));
-    doorImage.src = imgData;
+    // this.doorImage.removeAttribute("src");
+    // this.doorImage.src = imgData;
+    this.doorImage = new Image();
+    this.doorImage.addEventListener(
+      "load",
+      this.doorImageLoadHandler.bind(this)
+    );
+    this.doorImage.src = imgData;
   }
   toScreenXY(pos, canvas) {
     var width = canvas.width,
@@ -254,19 +277,30 @@ export default class LightingEngine {
   doorImageLoadHandler(event) {
     this.baseCtx.clearRect(0, 0, this.baseCanvas.width, this.baseCanvas.height);
     this.baseCtx.drawImage(
-      event.target,
+      this.doorImage,
       0,
       0,
-      event.target.width,
-      event.target.height,
+      this.doorImage.width,
+      this.doorImage.height,
       0,
       0,
       this.baseCtx.canvas.width,
       this.baseCtx.canvas.height
     );
     this.door.children[0].geometry.verticesNeedUpdate = true;
-    var door_vert = this.door.children[0].geometry.vertices;
+    var door_vert = [];
+    const positon = this.door.children[0].geometry.attributes.position;
+    console.log(positon.array);
+    for (var i = 0; i < positon.count; i++) {
+      const vector = new Vector3(
+        positon.array[3 * i],
+        positon.array[3 * i + 1],
+        positon.array[3 * i + 2]
+      );
+      door_vert.push(vector);
+    }
     var canvas = this.renderer.domElement;
+    console.log(this.door);
     var p1 = this.toScreenXY(door_vert[0], canvas);
     var p2 = this.toScreenXY(door_vert[1], canvas);
     this.baseCtx.clearRect(0, 0, p1.x, this.baseCanvas.height);
@@ -327,9 +361,9 @@ export default class LightingEngine {
     var angle =
       Math.atan2(Math.abs(centroid[1]), centroid[0]) * (180 / Math.PI);
     var index = Math.ceil(angle / ANGLE_DIV) - 1;
-    this.lightimg.addEventListener("error", this.LImgOnError.bind(this));
-    this.lightimg.addEventListener("load", this.LImgOnLoad.bind(this));
-      if (SHADOW_SUFFIXS[index] == undefined) index = 2;
+    if (SHADOW_SUFFIXS[index] == undefined) index = 2;
+    if (this.doorParameters.flipped && index < 2) index += 3;
+    else if (this.doorParameters.flipped && index > 2) index -= 3;
     this.lightimg.src =
       "" + this.doorParameters.shadowKeyword + SHADOW_SUFFIXS[index];
   }
@@ -338,7 +372,8 @@ export default class LightingEngine {
     this.GetRenderedDoor(lighting_data_url);
   }
   LImgOnLoad() {
-    this.hiddenCtx.globalAlpha = 0.5;
+    this.hiddenCtx.globalAlpha = 0.6;
+    console.log(this.lightimg);
     this.hiddenCtx.drawImage(
       this.lightimg,
       0,
@@ -346,7 +381,7 @@ export default class LightingEngine {
       this.hiddenCanvas.width,
       this.hiddenCanvas.height
     );
-    this.hiddenCanvas.globalAlpha = 1;
+    this.hiddenCtx.globalAlpha = 1;
     var lighting_data_url = this.hiddenCanvas.toDataURL("image/png");
     this.GetRenderedDoor(lighting_data_url);
   }
@@ -428,6 +463,7 @@ export default class LightingEngine {
       [c3.x, c3.y],
       [c4.x, c4.y],
     ];
+    console.log("Door data ready", this.doorParameters);
     var data = {
       b_64: source,
       c_w: this.displayCanvas.width,
@@ -437,6 +473,7 @@ export default class LightingEngine {
       flip: this.doorParameters.flipped ? "1" : "0",
       variant: this.doorParameters.type,
     };
+
     this.output = data;
     this.setReady();
   }

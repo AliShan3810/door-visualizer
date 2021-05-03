@@ -14,9 +14,14 @@ import downArrow from "../../assets/images/downArrow.png";
 import dummyData from "../../pages/ImageVisualization/dummyData";
 
 const VerticalView = (props) => {
+
   let images = [];
   if (!props.visualDoors.loading && props.visualDoors) {
     images = dummyData.images;
+  }
+
+  const sendDoorId = (selectedDoorId) => {
+    props.getDoorId(selectedDoorId);
   }
 
   return (
@@ -154,8 +159,7 @@ const VerticalView = (props) => {
                       <img
                         src={item.image}
                         onClick={() => {
-                          //   setDoorImg(item.image);
-                          //   setSelectedDoorId(item.id);
+                          sendDoorId(item.id);
                         }}
                         className={commonStyles.visual_doors}
 

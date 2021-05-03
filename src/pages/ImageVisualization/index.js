@@ -26,6 +26,7 @@ const ImageVisualization = (props) => {
 
   const [image, setImage] = useState(new window.Image());
   const [doorImg, setDoorImg] = useState();
+  const [selectedDoorId, setSelectedDoorId] = useState();
 
   const heightCalculate = window.innerHeight - 30;
 
@@ -42,6 +43,7 @@ const ImageVisualization = (props) => {
   const visualizedImageRef = useRef();
   const stageRef = useRef(null);
 
+  const canvasThree = visualizedImageRef.current;
   const imagePath = props.location.state.imageUrl;
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
@@ -59,26 +61,24 @@ const ImageVisualization = (props) => {
     thumbnail: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
     shadowImage: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
   };
-  // const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
-  //   variables: {
-  //     uuid: uuid,
-  //     visualDoorId: selectedDoorId,
-  //     shadowImage: shadowImg,
-  //   }
-  // })
-  // var visualizedDoors = useQuery(GET_VISUALIZED_DOOR, { variables: { uuid: uuid, doorId: selectedDoorId } });
 
+  const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
+    variables: {
+      uuid: uuid,
+      visualDoorId: selectedDoorId,
+      shadowImage: doorImg,
+    },
+  });
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
+
   useEffect(() => {
     if (!loading) {
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
-        // feedDoorToEngine();
-        if (visualDoors) {
-          fitDoorImage();
-        }
+        // applyLights();
+        // fitDoorImage();
       };
       image.src = imagePath;
       setImage(image);
@@ -89,10 +89,7 @@ const ImageVisualization = (props) => {
 
       doorFitImage.addEventListener("load", () => {
         // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
-
-        const canvasThree = visualizedImageRef.current;
         const ctxCanvasThree = canvasThree?.getContext("2d");
-
         ctxCanvasThree?.drawImage(
           doorFitImage,
           0,
@@ -101,20 +98,24 @@ const ImageVisualization = (props) => {
           heightCalculate
         );
       });
+      
+      if (selectedDoorId) {
+        applyLights();
+      }
     }
-  }, [loading]);
+  }, [loading,selectedDoorId]);
 
-  useEffect(() => {
-    const canvasThree = visualizedImageRef.current;
+  const getDoorId = (doorId) => {
+    setSelectedDoorId(doorId);
+  };
+
+  const applyLights = () => {
     if (canvasThree) {
-      // const scenario = new UserScenario(
-      //   image,
-      //   dummyData.points,
-      //   dummyData.lightSources,
-      //   dummyData.lightSources
-      // );
-      const lightSources = new LightSources([587, 545, 0.803285962703124, 26114], 1);
-      const lightParameters = new LightingParameters(0.0,0.0,0.0)
+      const lightSources = new LightSources(
+        [587, 545, 0.803285962703124, 26114],
+        1
+      );
+      const lightParameters = new LightingParameters(0.0, 0.0, 0.0);
       const scenario = new UserScenario(
         data.getUserScenario.image.url,
         dummyData.points,
@@ -125,13 +126,16 @@ const ImageVisualization = (props) => {
       const lighting_engine = new LightingEngine(canvasThree, scenario);
 
       const doorParameters = new DoorParameters(
+        // dummyVisualDoors.image,
         "https://christianwerner.pythonanywhere.com/static/doors_final/admin/1-innentueren-glatt-la-1-b-nu736-121049-front.png", //URL
-        "single", //String
-        false, //Bool
+        "single",
+        true,
+        false,
         dummyVisualDoors.shadowImage
       );
 
       const feedDoorToEngine = () => {
+        console.log("lighting_engine.isReady()", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           lighting_engine.updateDoor(doorParameters);
           setTimeout(outputHandler, 5000);
@@ -140,8 +144,11 @@ const ImageVisualization = (props) => {
         }
       };
       const outputHandler = () => {
+        console.log("lighting ouput", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           var data = lighting_engine.getCurrentRender();
+          setDoorImg(data.b_64);
+          console.log("output handler data", data);
           //Output format is
           // data = {
           // b_64: source, //base64encoded image
@@ -164,8 +171,9 @@ const ImageVisualization = (props) => {
           setTimeout(outputHandler, 1000);
         }
       };
+      // feedDoorToEngine();
     }
-  }, [visualizedImageRef]);
+  };
 
   const onClick = (e) => {
     e.preventDefault();
@@ -239,6 +247,7 @@ const ImageVisualization = (props) => {
       visualDoors={visualDoors}
       imgW={imgW}
       downloadURI={downloadURI}
+      getDoorId={getDoorId}
     />
   ) : (
     <VerticalView
@@ -250,6 +259,7 @@ const ImageVisualization = (props) => {
       onPress={onClick}
       visualDoors={visualDoors}
       downloadURI={downloadURI}
+      getDoorId={getDoorId}
     />
   );
 };
