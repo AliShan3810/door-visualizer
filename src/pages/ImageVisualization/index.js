@@ -61,11 +61,10 @@ const ImageVisualization = (props) => {
     thumbnail: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
     shadowImage: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
   };
-
   const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
     variables: {
       uuid: uuid,
-      visualDoorId: selectedDoorId,
+      visualDoorId: `${selectedDoorId}`,
       shadowImage: doorImg,
     },
   });
@@ -143,12 +142,14 @@ const ImageVisualization = (props) => {
           setTimeout(feedDoorToEngine, 1000);
         }
       };
-      const outputHandler = () => {
+      const outputHandler = async () => {
         console.log("lighting ouput", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           var data = lighting_engine.getCurrentRender();
-          setDoorImg(data.b_64);
-          console.log("output handler data", data);
+          const res: Response = await fetch(data.b_64);
+          const blob: Blob = await res.blob();
+          const newFile = new File([blob], 'image', { type: 'image/png' });
+          setDoorImg(newFile);
           //Output format is
           // data = {
           // b_64: source, //base64encoded image
@@ -171,10 +172,10 @@ const ImageVisualization = (props) => {
           setTimeout(outputHandler, 1000);
         }
       };
-      // feedDoorToEngine();
+      feedDoorToEngine();
     }
   };
-
+  console.log('fata', uploadImage.data);
   const onClick = (e) => {
     e.preventDefault();
     props.history.push({

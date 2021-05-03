@@ -89,15 +89,18 @@ query  getVisualDoors($key: String!)
 }`;
 
 export const GET_VISUALIZED_DOOR = gql`
-query getVisualizedUserScenerio($uuid: String! $doorId: String! )
+query getVisualizedUserScenerio($uuid: String! $visualDoorId: String! $shadowImage: Upload! )
 {  
   getVisualizedUserScenario(parameter: {
     userScenarioDoorId: $uuid
-    visualDoorId: $doorId
-    image: "file://asdasdasd"
+    visualDoorId: $visualDoorId
+    image: $shadowImage
   }) {
     visualDoor {
       id
+    }
+    fittedImage{
+      url
     }
   }
 }`;
