@@ -69,6 +69,14 @@ const VerticalView = (props) => {
               width={props.imageWidth}
               height={props.heightCalculate}
             />
+            <Image
+              x={0}
+              y={0}
+              image={props.image}
+              ref={props.doorFitImage}
+              width={props.imageWidth}
+              height={props.heightCalculate}
+            />
           </Layer>
         </Stage>
       </div>

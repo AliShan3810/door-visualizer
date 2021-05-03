@@ -101,14 +101,12 @@ const ImageVisualization = (props) => {
   });
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
-
+  const fittedImage = uploadImage?.data?.getVisualizedUserScenario?.fittedImage?.url
   useEffect(() => {
     if (!loading) {
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
-        // applyLights();
-        // fitDoorImage();
       };
       image.src = getUserScenario.image.url;
       setImage(image);
@@ -132,8 +130,13 @@ const ImageVisualization = (props) => {
       if (selectedDoorId) {
         applyLights();
       }
+      
+      if (fittedImage) {
+        fitDoorImage();
+      }
+      
     }
-  }, [loading, selectedDoorId]);
+  }, [loading, selectedDoorId, fittedImage]);
 
   const getDoorId = (doorId) => {
     setSelectedDoorId(doorId);
@@ -165,7 +168,6 @@ const ImageVisualization = (props) => {
       );
 
       const feedDoorToEngine = () => {
-        console.log("lighting_engine.isReady()", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           lighting_engine.updateDoor(doorParameters);
           setTimeout(outputHandler, 5000);
@@ -174,12 +176,11 @@ const ImageVisualization = (props) => {
         }
       };
       const outputHandler = async () => {
-        console.log("lighting ouput", lighting_engine.isReady());
         if (lighting_engine.isReady()) {
           var data = lighting_engine.getCurrentRender();
           const res: Response = await fetch(data.b_64);
           const blob: Blob = await res.blob();
-          const newFile = new File([blob], 'image', { type: 'image/png' });
+          const newFile = new File([blob], "image", { type: "image/png" });
           setDoorImg(newFile);
           //Output format is
           // data = {
@@ -279,6 +280,7 @@ const ImageVisualization = (props) => {
       imgW={imgW}
       downloadURI={downloadURI}
       getDoorId={getDoorId}
+      doorFitImage={doorFitImage}
     />
   ) : (
     <VerticalView
@@ -291,6 +293,7 @@ const ImageVisualization = (props) => {
       visualDoors={visualDoors}
       downloadURI={downloadURI}
       getDoorId={getDoorId}
+      doorFitImage={doorFitImage}
     />
   );
 };

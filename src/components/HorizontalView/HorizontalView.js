@@ -58,6 +58,14 @@ const HorizontalView = (props) => {
                 width={props.imageWidth}
                 height={props.heightCalculate - 65}
               />
+              <Image
+                x={0}
+                y={0}
+                image={props.doorFitImage}
+                ref={props.visualizedImageRef}
+                width={props.imageWidth}
+                height={props.heightCalculate - 65}
+              />
             </Layer>
           </Stage>
         </div>
