@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import { useQuery, useMutation } from "@apollo/client";
 import {
-  GET_USER_SCNERIO,
+  GET_USER_SCENERIO,
   GET_VISUAL_DOORS,
   GET_VISUALIZED_DOOR,
 } from "../../graphQL/Queries";
@@ -48,18 +48,49 @@ const ImageVisualization = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
 
-  const { data, loading, error } = useQuery(GET_USER_SCNERIO, {
+  const { data, loading, error } = useQuery(GET_USER_SCENERIO, {
     variables: { uuid: uuid },
   });
+
+  //Dummy response
+  TODO: var getUserScenario = {
+    image: {
+      url: data?.getUserScenario?.image?.url
+    },
+    corner: {
+      topLeft: {
+        x: data?.getUserScenario?.corners?.topLeft.x,
+        y: data?.getUserScenario?.corners?.topLeft.y,
+      },
+      topRight: {
+        x: data?.getUserScenario?.corners?.topRight.x,
+        y: data?.getUserScenario?.corners?.topRight.y,
+      },
+      bottomLeft: {
+        x: data?.getUserScenario?.corners?.bottomLeft.x,
+        y: data?.getUserScenario?.corners?.bottomLeft.y,
+      },
+      bottomRight: {
+        x: data?.getUserScenario?.corners?.bottomRight.x,
+        y: data?.getUserScenario?.corners?.bottomRight.y,
+      }
+    }
+  };
   var visualDoors = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
   //Dummy response
-  TODO: var dummyVisualDoors = {
+  TODO: var getVisualDoors = {
     id: visualDoors?.data?.getVisualDoors[0]?.id,
     name: visualDoors?.data?.getVisualDoors[0]?.name,
-    thumbnail: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
-    shadowImage: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
+    slug: visualDoors?.data?.getVisualDoors[0]?.slug,
+    thumbnail: {
+      url: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
+      id: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.id
+    },
+    getShadowImage: {
+      url: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
+    }
   };
   const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
     variables: {
@@ -79,7 +110,7 @@ const ImageVisualization = (props) => {
         // applyLights();
         // fitDoorImage();
       };
-      image.src = imagePath;
+      image.src = getUserScenario.image.url;
       setImage(image);
 
       const fitDoorImage = () => {
@@ -97,12 +128,12 @@ const ImageVisualization = (props) => {
           heightCalculate
         );
       });
-      
+
       if (selectedDoorId) {
         applyLights();
       }
     }
-  }, [loading,selectedDoorId]);
+  }, [loading, selectedDoorId]);
 
   const getDoorId = (doorId) => {
     setSelectedDoorId(doorId);
@@ -130,7 +161,7 @@ const ImageVisualization = (props) => {
         "single",
         true,
         false,
-        dummyVisualDoors.shadowImage
+        getVisualDoors.getShadowImage.url
       );
 
       const feedDoorToEngine = () => {
@@ -175,17 +206,16 @@ const ImageVisualization = (props) => {
       feedDoorToEngine();
     }
   };
-  console.log('fata', uploadImage.data);
   const onClick = (e) => {
     e.preventDefault();
     props.history.push({
       pathname: `/${key}/${uuid}/refine`,
-      state: { uuid: uuid, imageUrl: imagePath, key: key },
+      state: { uuid: uuid, imageUrl: getUserScenario.image.url, key: key },
     });
   };
 
   const handleOnSubmit = async () => {
-    const response = await fetch(imagePath);
+    const response = await fetch(getUserScenario.image.url);
     // here image is url/location of image
     const blob = await response.blob();
     const file = new File([blob], "share.jpg", { type: blob.type });
@@ -237,7 +267,7 @@ const ImageVisualization = (props) => {
       imageWidth={
         imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
       }
-      imagePath={imagePath}
+      image={getUserScenario.image.url}
       heightCalculate={
         imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
       }

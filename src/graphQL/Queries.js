@@ -32,7 +32,7 @@ query getCustomerKey($key: String!)
   
 }`;
 
-export const GET_USER_SCNERIO = gql`
+export const GET_USER_SCENERIO = gql`
 query getUserScenario($uuid:String!)
 {  
   getUserScenario(id:$uuid){ 

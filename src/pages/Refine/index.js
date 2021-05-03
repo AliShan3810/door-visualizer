@@ -5,7 +5,7 @@ import Konva from 'konva';
 import { useQuery, useMutation } from "@apollo/client";
 
 
-import { GET_USER_SCNERIO } from "../../graphQL/Queries";
+import { GET_USER_SCENERIO } from "../../graphQL/Queries";
 import { REFINE_CORNERS } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
@@ -18,7 +18,6 @@ import BorderSelection from "../../components/BorderSelection";
 
 export default (props) => {
   const imagePath = props.location.state?.imageUrl
-  const exampleImage = props.location.state?.example
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
   const layerRef = useRef(null)
@@ -31,7 +30,8 @@ export default (props) => {
   stageRef.current?.clear();
   stageRef.current?.add(x5);
 
-  var userScenerio = useQuery(GET_USER_SCNERIO, { variables: { uuid: uuid } });
+  var userScenerio = useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
+  console.log('data', userScenerio?.data?.getUserScenario?.image?.url);
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -58,30 +58,55 @@ export default (props) => {
     return (imageH / imageW) * fixedWidth
   };
 
-  useEffect(() => {
-    const img = new window.Image();
-    const doubleArroww = new window.Image();
-    img.crossOrigin = "";
-    doubleArroww.crossOrigin = "";
-    img.src = exampleImage ? 'https://i.imgur.com/jILeB3K.jpeg' : imagePath
-    doubleArroww.src = doubleArrow
-    setImage(img);
-    setActualImageDimensions(exampleImage ? 'https://i.imgur.com/jILeB3K.jpeg' : imagePath);
-  }, []);
+  //Dummy response
+  TODO: var getUserScenario = {
+    image: {
+      url: userScenerio?.data?.getUserScenario?.image?.url
+    },
+    corner: {
+      topLeft: {
+        x: userScenerio?.data?.getUserScenario?.corners?.topLeft.x,
+        y: userScenerio?.data?.getUserScenario?.corners?.topLeft.y,
+      },
+      topRight: {
+        x: userScenerio?.data?.getUserScenario?.corners?.topRight.x,
+        y: userScenerio?.data?.getUserScenario?.corners?.topRight.y,
+      },
+      bottomLeft: {
+        x: userScenerio?.data?.getUserScenario?.corners?.bottomLeft.x,
+        y: userScenerio?.data?.getUserScenario?.corners?.bottomLeft.y,
+      },
+      bottomRight: {
+        x: userScenerio?.data?.getUserScenario?.corners?.bottomRight.x,
+        y: userScenerio?.data?.getUserScenario?.corners?.bottomRight.y,
+      }
+    }
+  };
+
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH)
 
   useEffect(() => {
     if (!userScenerio.loading && userScenerio.data) {
-      setx(userScenerio.data.getUserScenario.corners.topLeft.x)
-      sety(userScenerio.data.getUserScenario.corners.topLeft.y)
-      setx2(userScenerio.data.getUserScenario.corners.bottomLeft.x)
-      sety2(userScenerio.data.getUserScenario.corners.bottomLeft.y)
-      setx4(userScenerio.data.getUserScenario.corners.topRight.x)
-      sety4(userScenerio.data.getUserScenario.corners.topRight.y)
-      setx3(userScenerio.data.getUserScenario.corners.bottomRight.x)
-      sety3(userScenerio.data.getUserScenario.corners.bottomRight.y)
+      setx(getUserScenario.corner.topLeft.x)
+      sety(getUserScenario.corner.topLeft.y)
+      setx2(getUserScenario.corner.topRight.x)
+      sety2(getUserScenario.corner.topRight.y)
+      setx4(getUserScenario.corner.bottomRight.x)
+      sety4(getUserScenario.corner.bottomRight.y)
+      setx3(getUserScenario.corner.bottomLeft.x)
+      sety3(getUserScenario.corner.bottomLeft.y)
+
+      const img = new window.Image();
+      const doubleArroww = new window.Image();
+      img.crossOrigin = "";
+      doubleArroww.crossOrigin = "";
+      img.src = getUserScenario?.image?.url
+      doubleArroww.src = doubleArrow
+      setImage(img);
+      setActualImageDimensions(getUserScenario.image.url);
+    
     }
     else {
       setx(400 * 0.2)
@@ -97,10 +122,12 @@ export default (props) => {
 
   var fixedWidth = window.innerWidth * 0.75;
 
+
+
   const MagnifiedTooltip = ({ height, image, width }) => {
     const clipSize = height / 2;
     const offsetx = imageWidth > window.innerWidth ? height / 6 : height / 11;
-    const offsety = imageWidth > window.innerWidth ? height / 7 :height / 10;
+    const offsety = imageWidth > window.innerWidth ? height / 7 : height / 10;
     const scale = 2;
 
     return (
@@ -216,7 +243,7 @@ export default (props) => {
                 e.preventDefault();
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
-                props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
+                props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: getUserScenario.image, key: key, uuid: uuid } })
               }} className={commonStyles.button_container}>
                 {!loading && <label className={commonStyles.button_text}>
                   Done
@@ -306,7 +333,7 @@ export default (props) => {
                 e.preventDefault();
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
-                props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: imagePath, key: key, uuid: uuid } })
+                props.history.push({ pathname: `/${key}/${uuid}/doors`, state: { imageUrl: getUserScenario.image, key: key, uuid: uuid } })
               }} className={commonStyles.button_container}>
                 {!loading && <label className={commonStyles.button_text}>
                   Done
