@@ -25,13 +25,12 @@ export default (props) => {
 
   var fixedWidth = window.innerWidth * 0.75;
 
-
   const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
   stageRef.current?.clear();
   stageRef.current?.add(x5);
 
-  var userScenerio = useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
-  console.log('data', userScenerio?.data?.getUserScenario?.image?.url);
+  var userScenerio= useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
+
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -88,7 +87,7 @@ export default (props) => {
   const imageHeight = calcImgHeight(imgW, imgH)
 
   useEffect(() => {
-    if (!userScenerio.loading && userScenerio.data) {
+    if (!userScenerio?.loading && userScenerio?.data) {
       setx(getUserScenario.corner.topLeft.x)
       sety(getUserScenario.corner.topLeft.y)
       setx2(getUserScenario.corner.topRight.x)
@@ -106,7 +105,7 @@ export default (props) => {
       doubleArroww.src = doubleArrow
       setImage(img);
       setActualImageDimensions(getUserScenario.image.url);
-    
+
     }
     else {
       setx(400 * 0.2)
@@ -118,7 +117,7 @@ export default (props) => {
       setx3(400 * 0.9)
       sety3(0 + 400 * 1.65)
     }
-  }, [userScenerio.loading])
+  }, [userScenerio?.loading]) 
 
   var fixedWidth = window.innerWidth * 0.75;
 
@@ -159,8 +158,8 @@ export default (props) => {
     }
   }
 
-  if (userScenerio.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
-  if (userScenerio.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
+  if (userScenerio?.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (userScenerio?.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
 
   return (
