@@ -102,11 +102,11 @@ export default (props) => {
   }, [loading])
 
   if (selectionArea) {
-    uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+    uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
   }
   useEffect(() => {
     if (imageWidth < heightCalculate) {
-      uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+      uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
       setSelectionArea(true)
     }
   }, [imageWidth])
@@ -253,7 +253,7 @@ export default (props) => {
             </div>
             <div onClick={async (e) => {
               e.preventDefault();
-              await uploadData({ variables: { customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+              await uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
 
             }} className={commonStyles.button_container}>
               {!loading && <label className={commonStyles.button_text}>

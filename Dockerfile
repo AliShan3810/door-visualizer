@@ -6,7 +6,7 @@ ENV PATH /usr/src/app/node_modules/.bin:$PATH
 COPY . /usr/src/app
 RUN npm install
 ARG API_ENDPOINT
-ENV REACT_APP_GRAPH_API_END_POINT=$API_ENDPOINT
+ENV API_ENDPOINT=$API_ENDPOINT
 RUN npm run build
 
 # production environment
