@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-import { useQuery, useMutation } from "@apollo/client";
+import { useQuery, useLazyQuery, useMutation } from "@apollo/client";
 import {
   GET_USER_SCENERIO,
   GET_VISUAL_DOORS,
@@ -48,62 +48,64 @@ const ImageVisualization = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
 
-  const { data, loading, error } = useQuery(GET_USER_SCENERIO, {
+  const { data: getUserScenarioData, loading: getUserScenarioLoading, error: getUserScenarioError } = useQuery(GET_USER_SCENERIO, {
     variables: { uuid: uuid },
   });
 
-  //Dummy response
-  TODO: var getUserScenario = {
+
+
+  const {data: visualDoors, loading: visualDoorsLoading, error: visualDoorsError} = useQuery(GET_VISUAL_DOORS, {
+    variables: { key: key },
+  });
+
+  const [getVisualizedDoor, {loading: visualizedDoorQueryLoading, visualizedDoorQueryData}] = useLazyQuery(GET_VISUALIZED_DOOR);
+
+
+  var getUserScenario = {
     image: {
-      url: data?.getUserScenario?.image?.url
+      url: getUserScenarioData?.getUserScenario?.image?.url
     },
     corner: {
       topLeft: {
-        x: data?.getUserScenario?.corners?.topLeft.x,
-        y: data?.getUserScenario?.corners?.topLeft.y,
+        x: getUserScenarioData?.getUserScenario?.corners?.topLeft.x,
+        y: getUserScenarioData?.getUserScenario?.corners?.topLeft.y,
       },
       topRight: {
-        x: data?.getUserScenario?.corners?.topRight.x,
-        y: data?.getUserScenario?.corners?.topRight.y,
+        x: getUserScenarioData?.getUserScenario?.corners?.topRight.x,
+        y: getUserScenarioData?.getUserScenario?.corners?.topRight.y,
       },
       bottomLeft: {
-        x: data?.getUserScenario?.corners?.bottomLeft.x,
-        y: data?.getUserScenario?.corners?.bottomLeft.y,
+        x: getUserScenarioData?.getUserScenario?.corners?.bottomLeft.x,
+        y: getUserScenarioData?.getUserScenario?.corners?.bottomLeft.y,
       },
       bottomRight: {
-        x: data?.getUserScenario?.corners?.bottomRight.x,
-        y: data?.getUserScenario?.corners?.bottomRight.y,
+        x: getUserScenarioData?.getUserScenario?.corners?.bottomRight.x,
+        y: getUserScenarioData?.getUserScenario?.corners?.bottomRight.y,
       }
     }
   };
-  var visualDoors = useQuery(GET_VISUAL_DOORS, {
-    variables: { key: key },
-  });
-  //Dummy response
-  TODO: var getVisualDoors = {
-    id: visualDoors?.data?.getVisualDoors[0]?.id,
-    name: visualDoors?.data?.getVisualDoors[0]?.name,
-    slug: visualDoors?.data?.getVisualDoors[0]?.slug,
+
+  var getVisualDoors = {
+    id: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.id,
+    name: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.name,
+    slug: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.slug,
     thumbnail: {
-      url: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.url,
-      id: visualDoors?.data?.getVisualDoors[0]?.thumbnail?.id
+      url: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.thumbnail?.url,
+      id: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.thumbnail?.id
     },
     getShadowImage: {
-      url: visualDoors?.data?.getVisualDoors[0]?.getShadowImage?.url,
+      url: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.getShadowImage?.url,
     }
   };
-  const uploadImage = useQuery(GET_VISUALIZED_DOOR, {
-    variables: {
-      uuid: uuid,
-      visualDoorId: `${selectedDoorId}`,
-      shadowImage: doorImg,
-    },
-  });
+
+
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
-  const fittedImage = uploadImage?.data?.getVisualizedUserScenario?.fittedImage?.url
+
+  const fittedImage = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url
+
   useEffect(() => {
-    if (!loading) {
+    if (!getUserScenarioLoading) {
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
@@ -111,32 +113,64 @@ const ImageVisualization = (props) => {
       image.src = getUserScenario.image.url;
       setImage(image);
 
-      const fitDoorImage = () => {
-        doorFitImage.src = doorCanvasImage;
-      };
-
-      doorFitImage.addEventListener("load", () => {
-        // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
-        const ctxCanvasThree = canvasThree?.getContext("2d");
-        ctxCanvasThree?.drawImage(
-          doorFitImage,
-          0,
-          0,
-          calcImgWidth(doorFitImage.width, doorFitImage.height),
-          heightCalculate
-        );
-      });
-
-      if (selectedDoorId) {
-        applyLights();
-      }
-      
-      if (fittedImage) {
-        fitDoorImage();
-      }
-      
     }
-  }, [loading, selectedDoorId, fittedImage]);
+  }, [getUserScenarioLoading]);
+
+  const fitDoorImage = () => {
+    doorFitImage.src = doorCanvasImage;
+  };
+
+  doorFitImage.addEventListener("load", () => {
+    // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
+    const ctxCanvasThree = canvasThree?.getContext("2d");
+    ctxCanvasThree?.drawImage(
+      doorFitImage,
+      0,
+      0,
+      calcImgWidth(doorFitImage.width, doorFitImage.height),
+      heightCalculate
+    );
+  });
+  useEffect(() => {
+    if (fittedImage) {
+      fitDoorImage();
+    }
+  }, [fittedImage])
+
+  useEffect(() => {
+    if (selectedDoorId) {
+      applyLights();
+    }
+    
+  }, [selectedDoorId])
+
+
+  useEffect(() => {
+    if (doorImg && selectedDoorId) {
+      getVisualizedDoor({
+        variables: {
+          uuid: uuid,
+          visualDoorId: `${selectedDoorId}`,
+          shadowImage: doorImg,
+        },
+      })
+    }
+  }, [doorImg, selectedDoorId, uuid])
+
+
+  if (getUserScenarioLoading && visualDoorsLoading)
+    return (
+      <div className={commonStyles.error}>
+        <p className={commonStyles.api_text}>&#x25cc;</p>
+      </div>
+    );
+  if (getUserScenarioError)
+    return (
+      <div className={commonStyles.loading}>
+        <p className={commonStyles.api_text}>Error &#x2620;</p>
+      </div>
+    );
+
 
   const getDoorId = (doorId) => {
     setSelectedDoorId(doorId);
@@ -150,7 +184,7 @@ const ImageVisualization = (props) => {
       );
       const lightParameters = new LightingParameters(0.0, 0.0, 0.0);
       const scenario = new UserScenario(
-        data.getUserScenario.image.url,
+        getUserScenario.image.url,
         dummyData.points,
         lightSources,
         lightParameters
@@ -247,24 +281,16 @@ const ImageVisualization = (props) => {
   };
 
   let images = [];
-  if (!visualDoors.loading && visualDoors) {
+  if (!visualDoorsLoading && visualDoors) {
     images = dummyData.images;
   }
 
-  if (loading && visualDoors.loading)
-    return (
-      <div className={commonStyles.error}>
-        <p className={commonStyles.api_text}>&#x25cc;</p>
-      </div>
-    );
-  if (error)
-    return (
-      <div className={commonStyles.loading}>
-        <p className={commonStyles.api_text}>Error &#x2620;</p>
-      </div>
-    );
-  return imageWidth > heightCalculate ? (
-    <HorizontalView
+ 
+
+  console.log("dataki",visualDoors, visualDoorsLoading);
+  
+  if (image && imageWidth > heightCalculate) {
+    return <HorizontalView
       imageWidth={
         imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
       }
@@ -282,8 +308,9 @@ const ImageVisualization = (props) => {
       getDoorId={getDoorId}
       doorFitImage={doorFitImage}
     />
-  ) : (
-    <VerticalView
+  }
+  if (image && imageWidth <= heightCalculate) {
+    return <VerticalView
       imageWidth={imageWidth}
       heightCalculate={heightCalculate}
       stageRef={stageRef}
@@ -295,6 +322,6 @@ const ImageVisualization = (props) => {
       getDoorId={getDoorId}
       doorFitImage={doorFitImage}
     />
-  );
+  }
 };
 export default ImageVisualization;

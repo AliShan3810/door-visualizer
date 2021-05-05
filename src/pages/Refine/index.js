@@ -88,10 +88,10 @@ export default (props) => {
 
   useEffect(() => {
     if (!userScenerio?.loading && userScenerio?.data) {
-      setx(getUserScenario.corner.topLeft.x)
-      sety(getUserScenario.corner.topLeft.y)
-      setx2(getUserScenario.corner.topRight.x)
-      sety2(getUserScenario.corner.topRight.y)
+      setx(getUserScenario.corner.topRight.x)
+      sety(getUserScenario.corner.topRight.y)
+      setx2(getUserScenario.corner.topLeft.x)
+      sety2(getUserScenario.corner.topLeft.y)
       setx4(getUserScenario.corner.bottomRight.x)
       sety4(getUserScenario.corner.bottomRight.y)
       setx3(getUserScenario.corner.bottomLeft.x)
