@@ -17,7 +17,7 @@ const HorizontalView = (props) => {
 
   let images = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
-    images = dummyData.images;
+    images = props.visualDoors.getVisualDoors;
   }
 
   const sendDoorId = (selectedDoorId) => {
@@ -167,7 +167,7 @@ const HorizontalView = (props) => {
                       onClick={() => {
                         sendDoorId(item.id);
                       }}
-                      src={item.image}
+                      src={item.thumbnail.url}
                       className={commonStyles.visual_doors}
                       alt="Door"
                     />

@@ -17,7 +17,7 @@ const VerticalView = (props) => {
 
   let images = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
-    images = dummyData.images;
+    images = props.visualDoors.getVisualDoors;
   }
 
   const sendDoorId = (selectedDoorId) => {
@@ -165,7 +165,7 @@ const VerticalView = (props) => {
                   return (
                     <div key={index}>
                       <img
-                        src={item.image}
+                        src={item.thumbnail.url}
                         onClick={() => {
                           sendDoorId(item.id);
                         }}
