@@ -5,12 +5,12 @@ import { Image, Rect, Group } from 'react-konva';
 
 
 
-const AreaSelection = ({ height, centerRectangleX, centerRectangleY, setCenterRectangleX, setCenterRectangleY, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
+const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
 
   return (
     <Group
-      x={centerRectangleX}
-      y={centerRectangleY}
+      x={start}
+      y={end}
       draggable
 
       dragBoundFunc={function (pos) {
@@ -21,12 +21,12 @@ const AreaSelection = ({ height, centerRectangleX, centerRectangleY, setCenterRe
         };
       }}
       onDragMove={e => {
-        setCenterRectangleX(e.target.x())
-        setCenterRectangleY(e.target.y())
+        setStart(e.target.x())
+        setEnd(e.target.y())
       }}
       onDragEnd={e => {
-        setCenterRectangleX(e.target.x())
-        setCenterRectangleY(e.target.y())
+        setStart(e.target.x())
+        setEnd(e.target.y())
       }}
     >
 

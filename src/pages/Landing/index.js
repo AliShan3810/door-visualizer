@@ -41,8 +41,8 @@ export default (props) => {
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
 
-  const [centerRectangleX, setCenterRectangleX] = useState(null);
-  const [centerRectangleY, setCenterRectangleY] = useState(null);
+  const [start, setStart] = useState(null);
+  const [end, setEnd] = useState(2);
 
   const [image, setImage] = useState(new window.Image());
   const [doubleArrowPath, setDoubleArrowPath] = useState(new window.Image());
@@ -82,7 +82,7 @@ export default (props) => {
 
   useEffect(() => {
 
-    setCenterRectangleX(imageWidth / 2 - selectionWidth / 2)
+    setStart(imageWidth / 2 - selectionWidth / 2)
 
   }, [imageWidth, heightCalculate])
 
@@ -102,11 +102,11 @@ export default (props) => {
   }, [loading])
 
   if (selectionArea) {
-    uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+    uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
   }
   useEffect(() => {
     if (imageWidth < heightCalculate) {
-      uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+      uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
       setSelectionArea(true)
     }
   }, [imageWidth])
@@ -231,7 +231,7 @@ export default (props) => {
                 opacity={1}
               />
 
-              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} centerRectangleX={centerRectangleX} centerRectangleY={centerRectangleY} setCenterRectangleX={setCenterRectangleX} setCenterRectangleY={setCenterRectangleY} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} start={start} end={end} setStart={setStart} setEnd={setEnd} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
 
             </Layer>
           </Stage>
@@ -253,7 +253,7 @@ export default (props) => {
             </div>
             <div onClick={async (e) => {
               e.preventDefault();
-              await uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocationStart: Math.floor(centerRectangleX), doorLocationEnd: Math.floor(centerRectangleY), fileUpload: uploadImage } });
+              await uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
 
             }} className={commonStyles.button_container}>
               {!loading && <label className={commonStyles.button_text}>

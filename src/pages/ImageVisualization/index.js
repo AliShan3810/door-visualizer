@@ -181,6 +181,8 @@ const ImageVisualization = (props) => {
     setSelectedDoorId(doorId);
   };
 
+console.log('visual', visualDoors);
+
   const applyLights = () => {
     if (canvasThree) {
       const lightSources = new LightSources(
