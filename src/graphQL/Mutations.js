@@ -4,7 +4,7 @@ export const CREATE_USER_SCENERIO = gql`
   mutation uploadData($imageOrientation: ImageOrientation!  $customerKey: String! $doorLocationStart: Int! $doorLocationEnd: Int! $fileUpload: Upload!) {
     createUserScenario(parameters: {
       imageOrienation: $imageOrientation
-      exampleImageId: 12
+      exampleImageId: "asdadsas"
       customerKey: $customerKey
       doorLocationStart: $doorLocationStart
       doorLocationEnd: $doorLocationEnd
@@ -16,9 +16,10 @@ export const CREATE_USER_SCENERIO = gql`
   }`;
 
 export const CREATE_EXAMPLE_IMAGES_USER_SCENERIO = gql`
-  mutation uploadData($customerKey: String! $exampleImageId: Int!) {
+  mutation uploadData($customerKey: String! $imageOrientation: ImageOrientation! $exampleImageId: String!) {
     createUserScenario(parameters: {
       customerKey: $customerKey
+      imageOrienation: $imageOrientation
       exampleImageId: $exampleImageId
     }) 
     {

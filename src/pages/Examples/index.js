@@ -29,7 +29,7 @@ export default (props) => {
   //   { id: 7, image: door },
   //   { id: 8, image: door },
   // ]
-  var exampleImages = useQuery(LoadExampleImages, {
+ const {data: exampleImages, loading: exampleImagesLoading, error: exampleImageError} = useQuery(LoadExampleImages, {
     variables: { key: key },
   });
   const [uploadData, { data, loading, error }] = useMutation(CREATE_EXAMPLE_IMAGES_USER_SCENERIO);
@@ -40,12 +40,12 @@ export default (props) => {
   const [selectedImage, setSelectionImage] = useState(null)
 
   useEffect(() => {
-    if (!exampleImages?.loading) {
-      setVerticalImage(exampleImages?.data?.getExampleImages?.verticals)
-      setHorizontalImage(exampleImages?.data?.getExampleImages?.horizontals)
+    if (!exampleImagesLoading) {
+      setVerticalImage(exampleImages?.getExampleImages?.verticals)
+      setHorizontalImage(exampleImages?.getExampleImages?.horizontals)
     }
 
-  }, [exampleImages?.loading])
+  }, [exampleImagesLoading])
 
   useEffect(() => {
 
@@ -55,10 +55,10 @@ export default (props) => {
   }, [loading])
 
 
-  if (exampleImages?.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (exampleImagesLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
   if (loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
 
-  if (exampleImages?.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
+  if (exampleImageError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
   if (error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   return (
@@ -94,7 +94,7 @@ export default (props) => {
                     onClick={(e) => {
                       e.preventDefault();
                       setSelectionImage(item.thumbnail.url)
-                      uploadData({ variables: { customerKey: key, exampleImageId: parseInt(item.thumbnail.id, 6) } });
+                      uploadData({ variables: { customerKey: key, imageOrientation: "HORIZONTAL" , exampleImageId: item.thumbnail.id } });
                     }}>
                     <img src={item.thumbnail.url} className={styles.horizontal_image_style} alt="Door" />
                   </div>
@@ -115,7 +115,7 @@ export default (props) => {
                     onClick={(e) => {
                       e.preventDefault();
                       setSelectionImage(item.thumbnail.url)
-                      uploadData({ variables: { customerKey: key, exampleImageId: parseInt(item.thumbnail.id, 8) } });
+                      uploadData({ variables: { customerKey: key, imageOrientation: "VERTICAL", exampleImageId: item.thumbnail.id } });
                     }}
                      >
                     <img src={item.thumbnail.url} className={styles.vertical_image_style} alt="Door" />

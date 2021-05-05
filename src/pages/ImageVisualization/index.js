@@ -314,21 +314,19 @@ const ImageVisualization = (props) => {
     );
   }
   if (image && imageWidth <= heightCalculate) {
-    return (
-      <VerticalView
-        imageWidth={imageWidth}
-        heightCalculate={heightCalculate}
-        stageRef={stageRef}
-        visualizedImageRef={visualizedImageRef}
-        image={image}
-        onPress={onClick}
-        visualDoors={visualDoors}
-        downloadURI={downloadURI}
-        visualDoorsLoading={visualDoorsLoading}
-        getDoorId={getDoorId}
-        doorFitImage={doorFitImage}
-      />
-    );
+    return <VerticalView
+      imageWidth={imageWidth}
+      heightCalculate={heightCalculate}
+      stageRef={stageRef}
+      visualizedImageRef={visualizedImageRef}
+      image={image}
+      onPress={onClick}
+      visualDoorsLoading={visualDoorsLoading}
+      visualDoors={visualDoors}
+      downloadURI={downloadURI}
+      getDoorId={getDoorId}
+      doorFitImage={doorFitImage}
+    />
   }
 };
 export default ImageVisualization;
