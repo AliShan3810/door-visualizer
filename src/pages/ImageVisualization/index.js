@@ -48,22 +48,30 @@ const ImageVisualization = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
 
-  const { data: getUserScenarioData, loading: getUserScenarioLoading, error: getUserScenarioError } = useQuery(GET_USER_SCENERIO, {
+  const {
+    data: getUserScenarioData,
+    loading: getUserScenarioLoading,
+    error: getUserScenarioError,
+  } = useQuery(GET_USER_SCENERIO, {
     variables: { uuid: uuid },
   });
 
-
-
-  const {data: visualDoors, loading: visualDoorsLoading, error: visualDoorsError} = useQuery(GET_VISUAL_DOORS, {
+  const {
+    data: visualDoors,
+    loading: visualDoorsLoading,
+    error: visualDoorsError,
+  } = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
 
-  const [getVisualizedDoor, {loading: visualizedDoorQueryLoading, visualizedDoorQueryData}] = useLazyQuery(GET_VISUALIZED_DOOR);
-
+  const [
+    getVisualizedDoor,
+    { loading: visualizedDoorQueryLoading, data: visualizedDoorQueryData },
+  ] = useLazyQuery(GET_VISUALIZED_DOOR);
 
   var getUserScenario = {
     image: {
-      url: getUserScenarioData?.getUserScenario?.image?.url
+      url: getUserScenarioData?.getUserScenario?.image?.url,
     },
     corner: {
       topLeft: {
@@ -81,28 +89,30 @@ const ImageVisualization = (props) => {
       bottomRight: {
         x: getUserScenarioData?.getUserScenario?.corners?.bottomRight.x,
         y: getUserScenarioData?.getUserScenario?.corners?.bottomRight.y,
-      }
-    }
+      },
+    },
   };
 
   var getVisualDoors = {
-    id: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.id,
-    name: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.name,
-    slug: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.slug,
+    id: visualDoors?.getVisualDoors[0]?.id,
+    name: visualDoors?.getVisualDoors[0]?.name,
+    slug: visualDoors?.getVisualDoors[0]?.slug,
     thumbnail: {
-      url: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.thumbnail?.url,
-      id: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.thumbnail?.id
+      url: visualDoors?.getVisualDoors[0]?.thumbnail?.url,
+      id: visualDoors?.getVisualDoors[0]?.thumbnail?.id,
     },
     getShadowImage: {
-      url: visualDoors?.getUserScenarioData?.getVisualDoors[0]?.getShadowImage?.url,
-    }
+      url:
+        visualDoors?.getVisualDoors[0]?.getShadowImage
+          ?.url,
+    },
   };
-
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
 
-  const fittedImage = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url
+  const fittedImage =
+    visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
 
   useEffect(() => {
     if (!getUserScenarioLoading) {
@@ -112,7 +122,6 @@ const ImageVisualization = (props) => {
       };
       image.src = getUserScenario.image.url;
       setImage(image);
-
     }
   }, [getUserScenarioLoading]);
 
@@ -135,15 +144,13 @@ const ImageVisualization = (props) => {
     if (fittedImage) {
       fitDoorImage();
     }
-  }, [fittedImage])
+  }, [fittedImage]);
 
   useEffect(() => {
     if (selectedDoorId) {
       applyLights();
     }
-    
-  }, [selectedDoorId])
-
+  }, [selectedDoorId]);
 
   useEffect(() => {
     if (doorImg && selectedDoorId) {
@@ -153,10 +160,9 @@ const ImageVisualization = (props) => {
           visualDoorId: `${selectedDoorId}`,
           shadowImage: doorImg,
         },
-      })
+      });
     }
-  }, [doorImg, selectedDoorId, uuid])
-
+  }, [doorImg, selectedDoorId, uuid]);
 
   if (getUserScenarioLoading && visualDoorsLoading)
     return (
@@ -170,7 +176,6 @@ const ImageVisualization = (props) => {
         <p className={commonStyles.api_text}>Error &#x2620;</p>
       </div>
     );
-
 
   const getDoorId = (doorId) => {
     setSelectedDoorId(doorId);
@@ -285,43 +290,45 @@ const ImageVisualization = (props) => {
     images = dummyData.images;
   }
 
- 
-
-  console.log("dataki",visualDoors, visualDoorsLoading);
-  
   if (image && imageWidth > heightCalculate) {
-    return <HorizontalView
-      imageWidth={
-        imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
-      }
-      image={getUserScenario.image.url}
-      heightCalculate={
-        imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
-      }
-      stageRef={stageRef}
-      visualizedImageRef={visualizedImageRef}
-      image={image}
-      onPress={onClick}
-      visualDoors={visualDoors}
-      imgW={imgW}
-      downloadURI={downloadURI}
-      getDoorId={getDoorId}
-      doorFitImage={doorFitImage}
-    />
+    return (
+      <HorizontalView
+        imageWidth={
+          imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
+        }
+        image={getUserScenario.image.url}
+        heightCalculate={
+          imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
+        }
+        stageRef={stageRef}
+        visualizedImageRef={visualizedImageRef}
+        image={image}
+        onPress={onClick}
+        visualDoors={visualDoors}
+        imgW={imgW}
+        downloadURI={downloadURI}
+        getDoorId={getDoorId}
+        doorFitImage={doorFitImage}
+        visualDoorsLoading={visualDoorsLoading}
+      />
+    );
   }
   if (image && imageWidth <= heightCalculate) {
-    return <VerticalView
-      imageWidth={imageWidth}
-      heightCalculate={heightCalculate}
-      stageRef={stageRef}
-      visualizedImageRef={visualizedImageRef}
-      image={image}
-      onPress={onClick}
-      visualDoors={visualDoors}
-      downloadURI={downloadURI}
-      getDoorId={getDoorId}
-      doorFitImage={doorFitImage}
-    />
+    return (
+      <VerticalView
+        imageWidth={imageWidth}
+        heightCalculate={heightCalculate}
+        stageRef={stageRef}
+        visualizedImageRef={visualizedImageRef}
+        image={image}
+        onPress={onClick}
+        visualDoors={visualDoors}
+        downloadURI={downloadURI}
+        visualDoorsLoading={visualDoorsLoading}
+        getDoorId={getDoorId}
+        doorFitImage={doorFitImage}
+      />
+    );
   }
 };
 export default ImageVisualization;

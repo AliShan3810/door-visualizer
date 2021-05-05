@@ -16,7 +16,7 @@ import dummyData from "../../pages/ImageVisualization/dummyData";
 const VerticalView = (props) => {
 
   let images = [];
-  if (!props.visualDoors.loading && props.visualDoors) {
+  if (!props.visualDoorsLoading && props.visualDoors) {
     images = dummyData.images;
   }
 
@@ -72,8 +72,8 @@ const VerticalView = (props) => {
             <Image
               x={0}
               y={0}
-              image={props.image}
-              ref={props.doorFitImage}
+              image={props.doorFitImage}
+              ref={props.visualizedImageRef}
               width={props.imageWidth}
               height={props.heightCalculate}
             />

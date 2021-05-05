@@ -16,7 +16,7 @@ import dummyData from "../../pages/ImageVisualization/dummyData";
 const HorizontalView = (props) => {
 
   let images = [];
-  if (!props.visualDoors.loading && props.visualDoors) {
+  if (!props.visualDoorsLoading && props.visualDoors) {
     images = dummyData.images;
   }
 
