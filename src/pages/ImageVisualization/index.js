@@ -29,8 +29,6 @@ const ImageVisualization = (props) => {
 
   const heightCalculate = window.innerHeight - 105;
 
-
-
   const calcImgWidth = useMemo(() => (imageW, imageH) => {
     return heightCalculate * (imageW / imageH);
   }, [heightCalculate]);
@@ -121,14 +119,16 @@ const ImageVisualization = (props) => {
   }, [getUserScenarioData])
 
 
-  let shadowImg = [];
-  let apiShadowImg = [];
-  shadowImg = visualDoors?.getVisualDoors;
-  shadowImg?.map((img, index) => {
-    return (
-      apiShadowImg.push(img.getShadowImage.url)
-    )
-  })
+
+  var shadowImage;
+  if(selectedDoorId) {
+    let filterArray= [];
+    filterArray = visualDoors.getVisualDoors
+    const visualDoor = filterArray.filter((value) => value.id == selectedDoorId)
+    if(visualDoor) {
+      shadowImage= visualDoor[0].getShadowImage.url
+    }
+  }
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
@@ -157,7 +157,7 @@ const ImageVisualization = (props) => {
     if (fittedImage) {
       fitDoorImage(fittedImage);
     }
-  }, [fittedImage, doorFitImage]);
+  }, [fittedImage, selectedDoorId]);
 
   useEffect(() => {
     const applyLights = () => {
@@ -182,7 +182,7 @@ const ImageVisualization = (props) => {
           "single",
           true,
           false,
-          shadowImg
+          shadowImage
         );
 
         const feedDoorToEngine = () => {
@@ -228,7 +228,7 @@ const ImageVisualization = (props) => {
     if (selectedDoorId) {
       applyLights();
     }
-  }, [selectedDoorId, canvasThree]);
+  }, [selectedDoorId]);
 
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
@@ -240,7 +240,7 @@ const ImageVisualization = (props) => {
         },
       });
     }
-  }, [doorImg, selectedDoorId, uuid, getVisualizedDoor]);
+  }, [doorImg, selectedDoorId]);
 
   if (getUserScenarioLoading && visualDoorsLoading)
     return (
@@ -286,7 +286,8 @@ const ImageVisualization = (props) => {
   //   } else {
   //     console.log(`system does not support sharing files.`);
   //   }
-  // };  var link = { x: null };
+  // };  
+  var link = { x: null };
   const downloadURI = (uri, name) => {
     link.x = document.createElement("a");
     link.x.download = name;
@@ -305,7 +306,6 @@ const ImageVisualization = (props) => {
         heightCalculate={
           imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
         }
-        imagePath={getUserScenario?.image?.url}
         stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}
         image={image}
