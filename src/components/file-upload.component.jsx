@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import {
   FileUploadContainer,
   FormField,
@@ -28,7 +28,7 @@ const FileUpload = ({
       <FileUploadContainer>
         <UploadFileBtn type="button" onClick={handleUploadBtnClick}>
           <div style={{ justifyContent: 'space-between', display: 'flex', flexDirection: 'row' }}>
-            <img src={thumbnail1} style={{ width: 18, height: 16, marginRight: 20, marginLeft: 10 }} />
+            <img alt='door' src={thumbnail1} style={{ width: 18, height: 16, marginRight: 20, marginLeft: 10 }} />
             <span style={{ marginRight: 20, alignSelf: 'center' }}>upload a picture</span>
           </div>
         </UploadFileBtn>

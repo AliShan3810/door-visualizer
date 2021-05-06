@@ -1,7 +1,7 @@
 import { gql } from "@apollo/client";
 
 export const CREATE_USER_SCENERIO = gql`
-  mutation uploadData($imageOrientation: ImageOrientation!  $customerKey: String! $doorLocation: DoorLocation!  $fileUpload: Upload!) {
+  mutation createUserScenario($imageOrientation: ImageOrientation!  $customerKey: String! $doorLocation: DoorLocation!  $fileUpload: Upload!) {
     createUserScenario(parameters: {
       imageOrientation: $imageOrientation
       customerKey: $customerKey
@@ -13,8 +13,8 @@ export const CREATE_USER_SCENERIO = gql`
     }
   }`;
 
-export const CREATE_EXAMPLE_IMAGES_USER_SCENERIO = gql`
-  mutation uploadData($customerKey: String! $imageOrientation: ImageOrientation! $exampleImageId: String!) {
+export const CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES = gql`
+  mutation createUserScenarioExampleImage($customerKey: String! $imageOrientation: ImageOrientation! $exampleImageId: String!) {
     createUserScenario(parameters: {
       customerKey: $customerKey
       imageOrientation: $imageOrientation

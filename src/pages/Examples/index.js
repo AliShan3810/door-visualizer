@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import { LoadExampleImages } from "../../graphQL/Queries";
-import { CREATE_EXAMPLE_IMAGES_USER_SCENERIO } from "../../graphQL/Mutations";
+import { CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES } from "../../graphQL/Mutations";
 
 import styles from './styles.module.css';
 import commonStyles from '../../css/global.module.css';
@@ -10,56 +10,39 @@ import door from "../../assets/images/door.png"
 import logo from "../../assets/images/logo.png"
 import arrow from "../../assets/images/backArrow.png"
 
-
-export default (props) => {
+const Example = (props) => {
   var key = props.match.params.key;
-  // const horizontalImagess = [
-  //   { id: 1, image: door },
-  //   { id: 2, image: door },
-  //   { id: 3, image: door },
-  //   { id: 4, image: door },
-  // ]
-  // const verticalImagess = [
-  //   { id: 1, image: door },
-  //   { id: 2, image: door },
-  //   { id: 3, image: door },
-  //   { id: 4, image: door },
-  //   { id: 5, image: door },
-  //   { id: 6, image: door },
-  //   { id: 7, image: door },
-  //   { id: 8, image: door },
-  // ]
- const {data: exampleImages, loading: exampleImagesLoading, error: exampleImageError} = useQuery(LoadExampleImages, {
+  const { data: exampleImages, loading: exampleImagesLoading, error: exampleImagesError } = useQuery(LoadExampleImages, {
     variables: { key: key },
   });
-  const [uploadData, { data, loading, error }] = useMutation(CREATE_EXAMPLE_IMAGES_USER_SCENERIO);
-  var uuid = data?.createUserScenario?.id
+  const [createUserScenarioExampleImage, { data: exampleImage, loading: exampleImageLoading, error: exampleImageError }] = useMutation(CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES);
+  var uuid = exampleImage?.createUserScenario?.id
 
   const [verticalImages, setVerticalImage] = useState([])
   const [horizontalImages, setHorizontalImage] = useState([])
   const [selectedImage, setSelectionImage] = useState(null)
 
   useEffect(() => {
-    if (!exampleImagesLoading) {
+    if (!exampleImagesLoading && exampleImages) {
       setVerticalImage(exampleImages?.getExampleImages?.verticals)
       setHorizontalImage(exampleImages?.getExampleImages?.horizontals)
     }
 
-  }, [exampleImagesLoading])
+  }, [exampleImagesLoading, exampleImages])
 
   useEffect(() => {
 
-    if (!loading && uuid) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: selectedImage, example:true } })
+    if (!exampleImageLoading && uuid && selectedImage && key && props.history) {
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: selectedImage, example: true } })
     }
-  }, [loading])
+  }, [exampleImageLoading, selectedImage, uuid, key, props.history])
 
 
   if (exampleImagesLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
-  if (loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (exampleImageLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
 
+  if (exampleImagesError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
   if (exampleImageError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
-  if (error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   return (
     <div className={commonStyles.container}>
@@ -76,7 +59,7 @@ export default (props) => {
           className={commonStyles.arrow_container}>
           <img src={arrow} className={commonStyles.arrow} alt="Door" />
         </div>
-        <div style={{ marginTop: 10, width:250 }}>
+        <div style={{ marginTop: 10}}>
           <label className={commonStyles.text1}>
             Choose an image
           </label>
@@ -90,11 +73,11 @@ export default (props) => {
             <div className={styles.images_array_container}>
               {horizontalImages.map((item, index) => {
                 return (
-                  <div key={index} 
+                  <div key={index}
                     onClick={(e) => {
                       e.preventDefault();
                       setSelectionImage(item.thumbnail.url)
-                      uploadData({ variables: { customerKey: key, imageOrientation: "HORIZONTAL" , exampleImageId: item.thumbnail.id } });
+                      createUserScenarioExampleImage({ variables: { customerKey: key, imageOrientation: "HORIZONTAL", exampleImageId: item.thumbnail.id } });
                     }}>
                     <img src={item.thumbnail.url} className={styles.horizontal_image_style} alt="Door" />
                   </div>
@@ -115,9 +98,9 @@ export default (props) => {
                     onClick={(e) => {
                       e.preventDefault();
                       setSelectionImage(item.thumbnail.url)
-                      uploadData({ variables: { customerKey: key, imageOrientation: "VERTICAL", exampleImageId: item.thumbnail.id } });
+                      createUserScenarioExampleImage({ variables: { customerKey: key, imageOrientation: "VERTICAL", exampleImageId: item.thumbnail.id } });
                     }}
-                     >
+                  >
                     <img src={item.thumbnail.url} className={styles.vertical_image_style} alt="Door" />
                   </div>
                 )
@@ -131,3 +114,4 @@ export default (props) => {
     </div>
   );
 };
+export default Example;

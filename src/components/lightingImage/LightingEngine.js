@@ -145,7 +145,7 @@ export default class LightingEngine {
   setupDoorObject() {
     var width = 100;
     var height = 200;
-    if (this.doorParameters.type == "double") {
+    if (this.doorParameters.type === "double") {
       width = 190;
     }
     var d_plane = new Mesh(new PlaneGeometry(width, height), this.d_img);
@@ -195,7 +195,7 @@ export default class LightingEngine {
     const currFrame = this.userScenario.doorCoordinates;
     const backgroundImage = this.userScenario.backgroundImage;
     const flip = this.doorParameters.flip;
-    const variant = this.doorParameters.type;
+    // const variant = this.doorParameters.type;
 
     const doorCenter = [
       (currFrame[0][0] + currFrame[1][0]) / 2,
@@ -225,7 +225,7 @@ export default class LightingEngine {
 
       //light segmentation
 
-      if (flip == "1") xR = -1 * xR;
+      if (flip === "1") xR = -1 * xR;
 
       const spotlight = new PointLight(0xffffff, intensity);
       this.scene.add(spotlight);
@@ -361,7 +361,7 @@ export default class LightingEngine {
     var angle =
       Math.atan2(Math.abs(centroid[1]), centroid[0]) * (180 / Math.PI);
     var index = Math.ceil(angle / ANGLE_DIV) - 1;
-    if (SHADOW_SUFFIXS[index] == undefined) index = 2;
+    if (SHADOW_SUFFIXS[index] === undefined) index = 2;
     if (this.doorParameters.flipped && index < 2) index += 3;
     else if (this.doorParameters.flipped && index > 2) index -= 3;
     this.lightimg.src =
@@ -443,7 +443,7 @@ export default class LightingEngine {
       [c1, c4],
     ];
 
-    for (var i = 0; i < circleArrangement.length; i++) {
+    for ( i = 0; i < circleArrangement.length; i++) {
       var cc1, cc2;
       cc1 = circleArrangement[i][0];
       cc2 = circleArrangement[i][1];

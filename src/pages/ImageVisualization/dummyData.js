@@ -1,4 +1,4 @@
-export default {
+const dummyData = {
   points: [
     [65.25654260889564, 264.02515279798337],
     [429, 244],
@@ -6,3 +6,5 @@ export default {
     [108, 895],
   ],
 };
+
+export default dummyData;

@@ -11,8 +11,6 @@ import share from "../../assets/images/share.png";
 import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
-import dummyData from "../../pages/ImageVisualization/dummyData";
-
 const HorizontalView = (props) => {
 
   let images = [];
@@ -23,7 +21,6 @@ const HorizontalView = (props) => {
   const sendDoorId = (selectedDoorId) => {
     props.getDoorId(selectedDoorId);
   }
-
   return (
     <div className={commonStyles.container}>
       <div className={styles.back_arrow_container}>
@@ -106,7 +103,7 @@ const HorizontalView = (props) => {
             <a
               style={{ textDecoration: "none" }}
               target="blank"
-              href={`whatsapp://send?text=${props.imagePath}`}
+              href={`whatsapp://send?text=https://door-visulizr.demo02.zetrasoft.com/asd/20ebb19f-3da3-4e8c-8384-e68d17758222/doors/${props.selectedDoor}`}
               data-original-title="whatsapp"
               rel="tooltip"
               data-placement="left"
@@ -141,7 +138,7 @@ const HorizontalView = (props) => {
       <div
         className={styles.second_container}
       >
-        <div style={{ marginLeft: 40, marginTop: 100 }}>
+        <div style={{ marginLeft: 40, marginTop: 50 }}>
           <div style={{ marginBottom: 30 }}>
             <label
               className={commonStyles.heading}
@@ -155,12 +152,13 @@ const HorizontalView = (props) => {
               </label>
             </div>
           </div>
-          <div>
+          <div >
             <div
               // id="scrollBar"
-              className={styles.visual_doors_container}
+              className={images.length < 4 ? styles.visual_doors_container : styles.visual_doors_without_scroll}
             >
               {images.map((item, index) => {
+
                 return (
                   <div key={index}>
                     <img

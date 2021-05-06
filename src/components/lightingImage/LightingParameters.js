@@ -9,7 +9,7 @@ export default class LightingParameters {
    * @param {float} ambient Weightage of ambient light in rendering
    */
   constructor(boost, damp, ambient) {
-    if ((boost != undefined) & (damp != undefined) & (ambient != undefined)) {
+    if ((boost !== undefined) & (damp !== undefined) & (ambient !== undefined)) {
       this.valid = true;
       this.boost = boost;
       this.damp = damp;

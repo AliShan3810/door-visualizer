@@ -8,9 +8,9 @@ export default class LightSources {
    * @param {Float} intensity 0-1 value of intensity of the light source
    */
   constructor(location, intensity) {
-    if (location != undefined) this.location = location;
+    if (location !== undefined) this.location = location;
     else this.location = [0, 0];
-    if (intensity != undefined) this.intensity = intensity;
+    if (intensity !== undefined) this.intensity = intensity;
     else this.intensity = 0;
   }
 }

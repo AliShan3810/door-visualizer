@@ -15,9 +15,7 @@ import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
 import doubleArrow from "../../assets/images/double_arrow.png";
 import BorderSelection from "../../components/BorderSelection";
-
-export default (props) => {
-  const imagePath = props.location.state?.imageUrl
+const Refine = (props) => {
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
   const layerRef = useRef(null)
@@ -29,7 +27,7 @@ export default (props) => {
   stageRef.current?.clear();
   stageRef.current?.add(x5);
 
-  var userScenerio= useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
+  var userScenerio = useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
 
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
   const [imgW, setImgW] = useState(1);
@@ -57,9 +55,7 @@ export default (props) => {
     return (imageH / imageW) * fixedWidth
   };
 
-  //Dummy response
-  console.log('datass', userScenerio);
-  TODO: var getUserScenario = {
+  var getUserScenario = {
     image: {
       url: userScenerio?.data?.getUserScenario?.image?.url
     },
@@ -88,7 +84,7 @@ export default (props) => {
   const imageHeight = calcImgHeight(imgW, imgH)
 
   useEffect(() => {
-    if (!userScenerio?.loading && userScenerio?.data) {
+    if (!userScenerio?.loading && userScenerio?.data && getUserScenario.image.url) {
       setx(getUserScenario.corner.topRight.x)
       sety(getUserScenario.corner.topRight.y)
       setx2(getUserScenario.corner.topLeft.x)
@@ -118,17 +114,28 @@ export default (props) => {
       setx3(400 * 0.9)
       sety3(0 + 400 * 1.65)
     }
-  }, [userScenerio?.loading]) 
+  },
+    [
+      userScenerio?.loading,
+      userScenerio?.data,
+      getUserScenario.image.url,
+      getUserScenario.corner.topRight.x,
+      getUserScenario.corner.topRight.y,
+      getUserScenario.corner.topLeft.x,
+      getUserScenario.corner.topLeft.y,
+      getUserScenario.corner.bottomRight.x,
+      getUserScenario.corner.bottomRight.y,
+      getUserScenario.corner.bottomLeft.x,
+      getUserScenario.corner.bottomLeft.y
+    ]
+      )
 
-  var fixedWidth = window.innerWidth * 0.75;
 
 
 
   const MagnifiedTooltip = ({ height, image, width }) => {
-    const clipSize = height / 2;
     const offsetx = imageWidth > window.innerWidth ? height / 6 : height / 11;
     const offsety = imageWidth > window.innerWidth ? height / 7 : height / 10;
-    const scale = 2;
 
     return (
       <Group
@@ -283,7 +290,7 @@ export default (props) => {
                   y={0}
                   image={image}
                   ref={imageRef}
-                  width={imageWidth} height={heightCalculate}
+                  width={imageWidth} 
                   height={heightCalculate}
                   fillEnabled={false}
                   opacity={1}
@@ -349,3 +356,4 @@ export default (props) => {
       )
   );
 };
+export default Refine;

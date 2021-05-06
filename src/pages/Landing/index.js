@@ -18,7 +18,7 @@ import door from "../../assets/images/door.png"
 import thumbnail from "../../assets/images/thumbnail.png"
 import qrcode from "../../assets/images/qrcode.png"
 
-export default (props) => {
+const Landing = (props) => {
 
   var key = props.match.params.key;
 
@@ -27,16 +27,16 @@ export default (props) => {
   const [keyValue, setKeyValue] = useState(null);
   const [selectionArea, setSelectionArea] = useState(false);
 
-  const [uploadData, { data, loading }] = useMutation(CREATE_USER_SCENERIO);
+  const [createUserScenario, { data, loading }] = useMutation(CREATE_USER_SCENERIO);
   var uuid = data?.createUserScenario?.id
 
   var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
 
   useEffect(() => {
-    if (!loading && uuid) {
+    if (!loading && uuid && url && key && props.history) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
-  }, [loading])
+  }, [loading, uuid, url, key, props.history])
 
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -55,7 +55,6 @@ export default (props) => {
   const calcImgWidth = (imageW, imageH) => {
     return heightCalculate * (imageW / imageH)
   }
-  var fixedWidth;
   const calcImgHeight = (imageW, imageH) => {
     fixedWidth = window.innerWidth * 0.75;
     return (imageH / imageW) * fixedWidth
@@ -88,28 +87,28 @@ export default (props) => {
 
 
   useEffect(() => {
-    if (!userKey.loading) {
+    if (!userKey.loading && userKey?.data?.getCustomer?.key) {
       if (userKey?.data?.getCustomer?.key) {
         setKeyValue(userKey?.data?.getCustomer?.key)
       }
     }
-  }, [userKey.loading])
+  }, [userKey.loading, userKey?.data?.getCustomer?.key])
 
   useEffect(() => {
-    if (!loading && uuid) {
+    if (!loading && uuid && url && key && props.history) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
-  }, [loading])
+  }, [loading, uuid, url, key, props.history])
 
   if (selectionArea) {
-    uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
+    createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
   }
   useEffect(() => {
-    if (imageWidth < heightCalculate) {
-      uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
+    if (imageWidth < heightCalculate && start && end && key && uploadImage) {
+      createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
       setSelectionArea(true)
     }
-  }, [imageWidth])
+  }, [imageWidth, end, heightCalculate, start, createUserScenario, key, uploadImage])
 
   var fixedWidth = window.innerWidth * 0.75;
 
@@ -165,7 +164,7 @@ export default (props) => {
               updateFilesCb={updateUploadedFiles}
             />
             <div className={styles.text2_main_container}>
-              <img src={qrcode} style={{ width: 94, height: 94, marginRight: 20 }} />
+              <img src={qrcode} style={{ width: 94, height: 94, marginRight: 20 }} alt='door' />
               <div className={styles.text2_container}>
                 <label className={styles.text2}>
                   Don’t have pictures on your pc? {'\n'} Scan to proceed on your mobile.
@@ -182,7 +181,7 @@ export default (props) => {
               className={styles.text3_main_container}>
               <div className={styles.text3_container}>
                 <div style={{ marginTop: 5 }}>
-                  <img style={{ width: 18, height: 18 }} src={thumbnail} />
+                  <img style={{ width: 18, height: 18 }} src={thumbnail} alt='door' />
                 </div>
                 <div
                   style={{ marginLeft: 10 }}>
@@ -253,7 +252,7 @@ export default (props) => {
             </div>
             <div onClick={async (e) => {
               e.preventDefault();
-              await uploadData({ variables: {imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL" ,customerKey: key, doorLocation: {start, end}, fileUpload: uploadImage } });
+              await createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
 
             }} className={commonStyles.button_container}>
               {!loading && <label className={commonStyles.button_text}>
@@ -271,3 +270,4 @@ export default (props) => {
 
   return null;
 };
+export default Landing;

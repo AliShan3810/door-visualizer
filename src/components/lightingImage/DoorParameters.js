@@ -11,10 +11,10 @@ export default class DoorParameters {
    */
   constructor(fileUrl, type, flipped, shadowKeyword) {
     if (
-      fileUrl != undefined &&
-      type != undefined &&
-      flipped != undefined &&
-      shadowKeyword != undefined
+      fileUrl !== undefined &&
+      type !== undefined &&
+      flipped !== undefined &&
+      shadowKeyword !== undefined
     ) {
       this.valid = true;
       this.fileUrl = fileUrl;
@@ -38,10 +38,10 @@ export default class DoorParameters {
    */
   update(fileUrl, type, flipped, shadowKeyword) {
     if (
-      fileUrl != undefined &&
-      type != undefined &&
-      flipped != undefined &&
-      shadowKeyword != undefined
+      fileUrl !== undefined &&
+      type !== undefined &&
+      flipped !== undefined &&
+      shadowKeyword !== undefined
     ) {
       this.valid = true;
       this.fileUrl = fileUrl;
