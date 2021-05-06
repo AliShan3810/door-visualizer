@@ -8,7 +8,6 @@ import {
 } from "../../graphQL/Queries";
 
 import commonStyles from "../../css/global.module.css";
-import doorCanvasImage from "../../assets/images/canvasImage.png";
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
@@ -110,12 +109,12 @@ const ImageVisualization = (props) => {
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
-
   const fittedImage =
     visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
-
+  
   useEffect(() => {
     if (!getUserScenarioLoading) {
+      image.crossOrigin = '*';
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
@@ -125,8 +124,9 @@ const ImageVisualization = (props) => {
     }
   }, [getUserScenarioLoading]);
 
-  const fitDoorImage = () => {
-    doorFitImage.src = doorCanvasImage;
+  const fitDoorImage = (doorImage) => {
+    doorFitImage.crossOrigin = '*';
+    doorFitImage.src = doorImage;
   };
 
   doorFitImage.addEventListener("load", () => {
@@ -142,7 +142,7 @@ const ImageVisualization = (props) => {
   });
   useEffect(() => {
     if (fittedImage) {
-      fitDoorImage();
+      fitDoorImage(dummyData.doorCanvasImage);
     }
   }, [fittedImage]);
 
@@ -180,8 +180,6 @@ const ImageVisualization = (props) => {
   const getDoorId = (doorId) => {
     setSelectedDoorId(doorId);
   };
-
-console.log('visual', visualDoors);
 
   const applyLights = () => {
     if (canvasThree) {
@@ -286,11 +284,6 @@ console.log('visual', visualDoors);
     document.body.removeChild(link.x);
     delete link.x;
   };
-
-  let images = [];
-  if (!visualDoorsLoading && visualDoors) {
-    images = dummyData.images;
-  }
 
   if (image && imageWidth > heightCalculate) {
     return (

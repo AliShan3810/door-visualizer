@@ -58,6 +58,7 @@ export default (props) => {
   };
 
   //Dummy response
+  console.log('datass', userScenerio);
   TODO: var getUserScenario = {
     image: {
       url: userScenerio?.data?.getUserScenario?.image?.url
