@@ -46,7 +46,7 @@ const HorizontalView = (props) => {
             x={0}
             y={0}
             width={props.imageWidth}
-            height={props.heightCalculate - 65}
+            height={props.heightCalculate}
 
           >
             <Layer>
@@ -56,7 +56,7 @@ const HorizontalView = (props) => {
                 image={props.image}
                 ref={props.visualizedImageRef}
                 width={props.imageWidth}
-                height={props.heightCalculate - 65}
+                height={props.heightCalculate}
               />
               <Image
                 x={0}
@@ -64,7 +64,7 @@ const HorizontalView = (props) => {
                 image={props.doorFitImage}
                 ref={props.visualizedImageRef}
                 width={props.imageWidth}
-                height={props.heightCalculate - 65}
+                height={props.heightCalculate}
               />
             </Layer>
           </Stage>
@@ -158,7 +158,7 @@ const HorizontalView = (props) => {
           <div>
             <div
               // id="scrollBar"
-              className={styles.visual_doors_contianer}
+              className={styles.visual_doors_container}
             >
               {images.map((item, index) => {
                 return (

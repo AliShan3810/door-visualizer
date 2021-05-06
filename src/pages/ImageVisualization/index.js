@@ -27,7 +27,7 @@ const ImageVisualization = (props) => {
   const [doorImg, setDoorImg] = useState();
   const [selectedDoorId, setSelectedDoorId] = useState();
 
-  const heightCalculate = window.innerHeight - 30;
+  const heightCalculate = window.innerHeight - 65;
 
   const doorFitImage = new window.Image();
 
@@ -92,20 +92,14 @@ const ImageVisualization = (props) => {
     },
   };
 
-  var getVisualDoors = {
-    id: visualDoors?.getVisualDoors[0]?.id,
-    name: visualDoors?.getVisualDoors[0]?.name,
-    slug: visualDoors?.getVisualDoors[0]?.slug,
-    thumbnail: {
-      url: visualDoors?.getVisualDoors[0]?.thumbnail?.url,
-      id: visualDoors?.getVisualDoors[0]?.thumbnail?.id,
-    },
-    getShadowImage: {
-      url:
-        visualDoors?.getVisualDoors[0]?.getShadowImage
-          ?.url,
-    },
-  };
+  let shadowImg = [];
+  let apiShadowImg = [];
+  shadowImg = visualDoors?.getVisualDoors;
+    shadowImg?.map((img, index) => {
+      return (
+        apiShadowImg.push(img.getShadowImage.url)
+      )
+    })
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
@@ -142,7 +136,7 @@ const ImageVisualization = (props) => {
   });
   useEffect(() => {
     if (fittedImage) {
-      fitDoorImage(dummyData.doorCanvasImage);
+      fitDoorImage(fittedImage);
     }
   }, [fittedImage]);
 
@@ -203,7 +197,7 @@ const ImageVisualization = (props) => {
         "single",
         true,
         false,
-        getVisualDoors.getShadowImage.url
+        shadowImg
       );
 
       const feedDoorToEngine = () => {

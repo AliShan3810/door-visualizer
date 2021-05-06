@@ -159,7 +159,7 @@ const VerticalView = (props) => {
             <div>
               <div
                 id="scrollBar"
-                className={styles.visual_doors_contianer}
+                className={styles.visual_doors_container}
               >
                 {images.map((item, index) => {
                   return (
