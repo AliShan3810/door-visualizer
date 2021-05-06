@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import './index.css'
-import { Route, BrowserRouter } from 'react-router-dom'
+import { Route, BrowserRouter, Redirect } from 'react-router-dom'
 import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink, from, useQuery } from "@apollo/client";
 import { onError } from "@apollo/client/link/error";
 import { GET_CUSTOMER_KEY, GET_USER_SCENERIO_ID } from "./graphQL/Queries";
@@ -37,8 +37,9 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      {/* <Route exact path="/" component={App} /> */}
-
+      <Route exact path="/">
+        <Redirect to="/demo" />
+      </Route>
       <Route path="/:key" exact component={Landing} />
       <Route path="/:key/examples" component={ExampleImages} />
       <Route path="/:key/:uuid/refine" component={Refine} />
