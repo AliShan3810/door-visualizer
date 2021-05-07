@@ -50,7 +50,7 @@ const ImageVisualization = (props) => {
   const visualizedImageRef = useRef();
   const stageRef = useRef(null);
 
-  const canvasThree = visualizedImageRef.current;
+  const canvasThree = visualizedImageRef?.current;
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
   const doorFitImage = useMemo(() => {
@@ -66,7 +66,7 @@ const ImageVisualization = (props) => {
       );
     });
     return img;
-  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId]);
+  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId, shareDoorId]);
 
   const {
     data: getUserScenarioData,
@@ -147,10 +147,14 @@ const ImageVisualization = (props) => {
   }
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
-  const fittedImage =
-    visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
+  const fittedImage = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
   const corners = getUserScenarioData?.getUserScenario?.corners;
-  const doorCoordinates = Object.entries(corners);
+
+  var doorCoordinates
+  if (corners) {
+    doorCoordinates = Object.entries(corners);
+  }
+
 
   useEffect(() => {
     if (!getUserScenarioLoading && getUserScenario?.image?.url && image) {
@@ -170,7 +174,7 @@ const ImageVisualization = (props) => {
       doorFitImage.src = doorImage;
     };
 
-    if (fittedImage && selectedDoorId || shareDoorId) {
+    if (fittedImage && selectedDoorId) {
       fitDoorImage(fittedImage);
     }
   }, [fittedImage, selectedDoorId, shareDoorId]);
@@ -245,7 +249,7 @@ const ImageVisualization = (props) => {
     if (selectedDoorId || shareDoorId) {
       applyLights();
     }
-  }, [selectedDoorId, shareDoorId]);
+  }, [selectedDoorId, shareDoorId, canvasThree, singleVisualDoor]);
 
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
@@ -257,7 +261,7 @@ const ImageVisualization = (props) => {
         },
       });
     }
-  }, [doorImg, selectedDoorId]);
+  }, [doorImg, selectedDoorId, shareDoorId]);
 
   useEffect(() => {
     if (selectedDoorId || shareDoorId) {

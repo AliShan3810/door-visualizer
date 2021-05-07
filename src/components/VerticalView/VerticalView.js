@@ -139,7 +139,7 @@ const VerticalView = (props) => {
               <a
                 style={{ textDecoration: "none" }}
                 target="blank"
-                href={`whatsapp://send?text=https://door-visulizr.demo02.zetrasoft.com/asd/20ebb19f-3da3-4e8c-8384-e68d17758222/doors/${props.selectedDoor}`}
+                href={`whatsapp://send?text=https://door-visulizr.demo02.zetrasoft.com/demo/20ebb19f-3da3-4e8c-8384-e68d17758222/doors/${props.selectedDoor}`}
                 data-original-title="whatsapp"
                 rel="tooltip"
                 data-placement="left"
