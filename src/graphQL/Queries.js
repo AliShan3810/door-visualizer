@@ -87,6 +87,22 @@ query  getVisualDoors($key: String!)
     }
   }
 }`;
+export const GET_VISUAL_DOOR = gql`
+query  getVisualDoor($visualDoorId: String!)
+{  
+  getVisualDoor(visualDoorId: $visualDoorId){
+    getShadowImage{
+      url
+    }
+    id
+    name
+    slug
+    thumbnail{
+      id
+      url
+    }
+  }
+}`;
 
 export const GET_VISUALIZED_DOOR = gql`
 query getVisualizedUserScenerio($uuid: String! $visualDoorId: String! $shadowImage: Upload! )

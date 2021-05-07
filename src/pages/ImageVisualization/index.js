@@ -4,6 +4,7 @@ import { useQuery, useLazyQuery } from "@apollo/client";
 import {
   GET_USER_SCENERIO,
   GET_VISUAL_DOORS,
+  GET_VISUAL_DOOR,
   GET_VISUALIZED_DOOR,
 } from "../../graphQL/Queries";
 
@@ -25,7 +26,8 @@ const ImageVisualization = (props) => {
 
   const [image, setImage] = useState(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  const [selectedDoorId, setSelectedDoorId] = useState();
+  const shareDoorId = props.match.params?.doorId;
+  const [selectedDoorId, setSelectedDoorId] = useState(shareDoorId ? shareDoorId : null);
 
   const heightCalculate = window.innerHeight - 105;
 
@@ -49,7 +51,6 @@ const ImageVisualization = (props) => {
   const canvasThree = visualizedImageRef.current;
   const key = props.match.params.key;
   const uuid = props.match.params.uuid;
-
   const doorFitImage = useMemo(() => {
     var img = new window.Image();
     img.addEventListener("load", () => {
@@ -80,6 +81,15 @@ const ImageVisualization = (props) => {
   } = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
+
+
+
+  const [
+    getVisualDoor,
+    {
+      // loading: visualizedDoorQueryLoading, 
+      data: singleVisualDoor },
+  ] = useLazyQuery(GET_VISUAL_DOOR);
 
   const [
     getVisualizedDoor,
@@ -121,16 +131,20 @@ const ImageVisualization = (props) => {
 
   var shadowImage;
   var doorImage;
-  if(selectedDoorId) {
-    let filterArray= [];
-    filterArray = visualDoors.getVisualDoors
+
+  if (selectedDoorId && visualDoors && !shareDoorId) {
+    let filterArray = [];
+    filterArray = visualDoors?.getVisualDoors
     const visualDoor = filterArray.filter((value) => value.id == selectedDoorId)
-    if(visualDoor) {
-      doorImage= visualDoor[0].thumbnail.url
-      shadowImage= visualDoor[0].getShadowImage.url
+    if (visualDoor && selectedDoorId) {
+      shadowImage = visualDoor[0]?.getShadowImage.url
+      doorImage = visualDoor[0].thumbnail.url
     }
   }
-
+  else {
+    shadowImage = singleVisualDoor?.getVisualDoor?.getShadowImage.url
+    doorImage = singleVisualDoor?.getVisualDoor?.thumbnail.url
+  }
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
   const fittedImage =
@@ -155,11 +169,10 @@ const ImageVisualization = (props) => {
       doorFitImage.src = doorImage;
     };
 
-    if (fittedImage) {
+    if (fittedImage && selectedDoorId || shareDoorId) {
       fitDoorImage(fittedImage);
     }
-  }, [fittedImage, selectedDoorId]);
-
+  }, [fittedImage, selectedDoorId, shareDoorId]);
   useEffect(() => {
     const applyLights = () => {
       if (canvasThree) {
@@ -225,10 +238,10 @@ const ImageVisualization = (props) => {
         feedDoorToEngine();
       }
     };
-    if (selectedDoorId) {
+    if (selectedDoorId || shareDoorId) {
       applyLights();
     }
-  }, [selectedDoorId]);
+  }, [selectedDoorId, shareDoorId]);
 
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
@@ -241,6 +254,17 @@ const ImageVisualization = (props) => {
       });
     }
   }, [doorImg, selectedDoorId]);
+
+  useEffect(() => {
+    if (selectedDoorId || shareDoorId) {
+      getVisualDoor({
+        variables: {
+
+          visualDoorId: `${selectedDoorId}`,
+        },
+      });
+    }
+  }, [selectedDoorId, shareDoorId, shareDoorId]);
 
   if (getUserScenarioLoading && visualDoorsLoading)
     return (
