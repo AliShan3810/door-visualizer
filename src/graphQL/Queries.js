@@ -40,7 +40,19 @@ query getUserScenario($uuid:String!)
       url
       id
     }
-    
+    lightingParameters{
+      boost
+      damp
+      ambient
+    }
+    lightSourceParameters{
+      intensity
+      location
+    }
+    doorParameters{
+      flipped
+      type
+    }
     orientation
     lightPosition
     corners{
