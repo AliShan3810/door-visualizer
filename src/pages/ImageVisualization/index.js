@@ -18,8 +18,6 @@ import LightingEngine from "../../libs/lightingEngine/LightingEngine";
 import LightSources from "../../libs/lightingEngine/LightSources";
 import LightingParameters from "../../libs/lightingEngine/LightingParameters";
 
-import dummyData from "./dummyData";
-
 const ImageVisualization = (props) => {
   const [imgW, setImgW] = useState(1);
   const [imgH, setImgH] = useState(1);
@@ -84,8 +82,6 @@ const ImageVisualization = (props) => {
     variables: { key: key },
   });
 
-
-
   const [
     getVisualDoor,
     {
@@ -101,34 +97,6 @@ const ImageVisualization = (props) => {
     },
   ] = useLazyQuery(GET_VISUALIZED_DOOR);
 
-  var getUserScenario;
-
-  useEffect(() => {
-    getUserScenario = {
-      image: {
-        url: getUserScenarioData?.getUserScenario?.image?.url,
-      },
-      corner: {
-        topLeft: {
-          x: getUserScenarioData?.getUserScenario?.corners?.topLeft.x,
-          y: getUserScenarioData?.getUserScenario?.corners?.topLeft.y,
-        },
-        topRight: {
-          x: getUserScenarioData?.getUserScenario?.corners?.topRight.x,
-          y: getUserScenarioData?.getUserScenario?.corners?.topRight.y,
-        },
-        bottomLeft: {
-          x: getUserScenarioData?.getUserScenario?.corners?.bottomLeft.x,
-          y: getUserScenarioData?.getUserScenario?.corners?.bottomLeft.y,
-        },
-        bottomRight: {
-          x: getUserScenarioData?.getUserScenario?.corners?.bottomRight.x,
-          y: getUserScenarioData?.getUserScenario?.corners?.bottomRight.y,
-        },
-      },
-    };
-  }, [getUserScenarioData]);
-
   var shadowImage;
   var doorImage;
 
@@ -138,35 +106,30 @@ const ImageVisualization = (props) => {
     const visualDoor = filterArray.filter((value) => value.id == selectedDoorId)
     if (visualDoor && selectedDoorId) {
       shadowImage = visualDoor[0]?.getShadowImage.url
-      doorImage = visualDoor[0].thumbnail.url
+      doorImage = visualDoor[0]?.thumbnail.url
     }
   }
   else {
     shadowImage = singleVisualDoor?.getVisualDoor?.getShadowImage.url
     doorImage = singleVisualDoor?.getVisualDoor?.thumbnail.url
   }
+
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
   const fittedImage = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
-  const corners = getUserScenarioData?.getUserScenario?.corners;
-
-  var doorCoordinates
-  if (corners) {
-    doorCoordinates = Object.entries(corners);
-  }
 
 
   useEffect(() => {
-    if (!getUserScenarioLoading && getUserScenario?.image?.url && image) {
+    if (!getUserScenarioLoading && getUserScenarioData?.getUserScenario?.image?.url && image) {
       image.crossOrigin = "*";
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
       };
-      image.src = getUserScenario.image.url;
+      image.src = getUserScenarioData?.getUserScenario.image.url;
       setImage(image);
     }
-  }, [getUserScenarioLoading, getUserScenario?.image?.url, image]);
+  }, [getUserScenarioLoading, getUserScenarioData?.getUserScenario?.image?.url, image]);
 
   useEffect(() => {
     const fitDoorImage = (doorImage) => {
@@ -178,17 +141,47 @@ const ImageVisualization = (props) => {
       fitDoorImage(fittedImage);
     }
   }, [fittedImage, selectedDoorId, shareDoorId]);
+
+  const doorParameters = new DoorParameters();
+
   useEffect(() => {
+    if (!getUserScenarioData) {
+      return;
+    }
+
     const applyLights = () => {
+
+      const corners = getUserScenarioData?.getUserScenario?.corners;
+      const doorCoordinates = Object.entries(corners);
+
+      const getUserScenario = {
+        image: {
+          url: getUserScenarioData?.getUserScenario?.image?.url,
+        },
+        lightSourceParameters: {
+          intensity : getUserScenarioData?.getUserScenario?.lightSourceParameters?.intensity,
+          location : getUserScenarioData?.getUserScenario?.lightSourceParameters?.location,
+        },
+        lightingParameters: {
+          damp : getUserScenarioData?.getUserScenario?.lightingParameters?.damp,
+          ambient : getUserScenarioData?.getUserScenario?.lightingParameters?.ambient,
+          boost : getUserScenarioData?.getUserScenario?.lightingParameters?.boost,
+        },
+        doorParameters: {
+          type : getUserScenarioData?.getUserScenario?.doorParameters?.type,
+          flipped : getUserScenarioData?.getUserScenario?.doorParameters?.flipped,
+        }
+      };
+
       if (canvasThree) {
         const lightSources = new LightSources(
-          dummyData.location,
-          dummyData.intensity
+          getUserScenario?.lightSourceParameters?.location,
+          getUserScenario?.lightSourceParameters?.intensity
         );
         const lightParameters = new LightingParameters(
-          dummyData.boost,
-          dummyData.damp,
-          dummyData.ambient
+          getUserScenario?.lightingParameters?.boost,
+          getUserScenario?.lightingParameters?.damp,
+          getUserScenario?.lightingParameters?.ambient
         );
         const scenario = new UserScenario(
           getUserScenario?.image?.url,
@@ -199,14 +192,14 @@ const ImageVisualization = (props) => {
 
         const lighting_engine = new LightingEngine(canvasThree, scenario);
 
-        const doorParameters = new DoorParameters(
+        doorParameters.update(         
           doorImage,
-          dummyData.type,
-          dummyData.flipped,
+          getUserScenario?.doorParameters?.type,
+          getUserScenario?.doorParameters?.flipped,
           shadowImage
         );
 
-        const feedDoorToEngine = () => {
+        const feedDoorToEngine = (doorParameters) => {
           if (lighting_engine.isReady()) {
             lighting_engine.updateDoor(doorParameters);
             setTimeout(outputHandler, 5000);
@@ -243,14 +236,13 @@ const ImageVisualization = (props) => {
             setTimeout(outputHandler, 1000);
           }
         };
-        feedDoorToEngine();
+        feedDoorToEngine(doorParameters);
       }
     };
     if (selectedDoorId || shareDoorId) {
       applyLights();
     }
-  }, [selectedDoorId, shareDoorId, canvasThree, singleVisualDoor]);
-
+  }, [selectedDoorId, shareDoorId, canvasThree, singleVisualDoor, getUserScenarioData]);
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
       getVisualizedDoor({
@@ -294,8 +286,7 @@ const ImageVisualization = (props) => {
   const onClick = (e) => {
     e.preventDefault();
     props.history.push({
-      pathname: `/${key}/${uuid}/refine`,
-      state: { uuid: uuid, imageUrl: getUserScenario?.image?.url, key: key },
+      pathname: `/${key}/${uuid}/refine`
     });
   };
 
