@@ -53,7 +53,6 @@ const ImageVisualization = (props) => {
   const doorFitImage = useMemo(() => {
     var img = new window.Image();
     img.addEventListener("load", () => {
-      // ctxCanvasThree.clearRect(0, 0, doorImageWidth(doorImage.width, doorImage.height), heightCalculate);
       const ctxCanvasThree = canvasThree?.getContext("2d");
       ctxCanvasThree?.drawImage(
         doorFitImage,
@@ -121,11 +120,13 @@ const ImageVisualization = (props) => {
 
 
   var shadowImage;
+  var doorImage;
   if(selectedDoorId) {
     let filterArray= [];
     filterArray = visualDoors.getVisualDoors
     const visualDoor = filterArray.filter((value) => value.id == selectedDoorId)
     if(visualDoor) {
+      doorImage= visualDoor[0].thumbnail.url
       shadowImage= visualDoor[0].getShadowImage.url
     }
   }
@@ -177,8 +178,7 @@ const ImageVisualization = (props) => {
         const lighting_engine = new LightingEngine(canvasThree, scenario);
 
         const doorParameters = new DoorParameters(
-          // dummyVisualDoors.image,
-          "https://christianwerner.pythonanywhere.com/static/doors_final/admin/1-innentueren-glatt-la-1-b-nu736-121049-front.png", //URL
+          doorImage,
           "single",
           true,
           false,
