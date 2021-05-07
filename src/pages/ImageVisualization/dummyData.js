@@ -1,10 +1,11 @@
 const dummyData = {
-  points: [
-    [65.25654260889564, 264.02515279798337],
-    [429, 244],
-    [443, 875],
-    [108, 895],
-  ],
+  location: [587, 545, 0.803285962703124, 26114],
+  intensity: 1,
+  boost: 0.0,
+  damp: 0.0,
+  ambient: 0.0,
+  type: "single",
+  flipped: false,
 };
 
 export default dummyData;

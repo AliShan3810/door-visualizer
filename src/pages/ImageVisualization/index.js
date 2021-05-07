@@ -12,11 +12,11 @@ import commonStyles from "../../css/global.module.css";
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
-import UserScenario from "../../components/lightingImage/UserScenario";
-import DoorParameters from "../../components/lightingImage/DoorParameters";
-import LightingEngine from "../../components/lightingImage/LightingEngine";
-import LightSources from "../../components/lightingImage/LightSources";
-import LightingParameters from "../../components/lightingImage/LightingParameters";
+import UserScenario from "../../libs/lightingEngine/UserScenario";
+import DoorParameters from "../../libs/lightingEngine/DoorParameters";
+import LightingEngine from "../../libs/lightingEngine/LightingEngine";
+import LightSources from "../../libs/lightingEngine/LightSources";
+import LightingParameters from "../../libs/lightingEngine/LightingParameters";
 
 import dummyData from "./dummyData";
 
@@ -31,20 +31,22 @@ const ImageVisualization = (props) => {
 
   const heightCalculate = window.innerHeight - 105;
 
-  const calcImgWidth = useMemo(() => (imageW, imageH) => {
-    return heightCalculate * (imageW / imageH);
-  }, [heightCalculate]);
+  const calcImgWidth = useMemo(
+    () => (imageW, imageH) => {
+      return heightCalculate * (imageW / imageH);
+    },
+    [heightCalculate]
+  );
 
-  const calcImgHeight = useMemo(() => (imageW, imageH) => {
-    fixedWidth = window.innerWidth * 0.7;
-    return (imageH / imageW) * fixedWidth;
-  }, [heightCalculate]);
+  const calcImgHeight = useMemo(
+    () => (imageW, imageH) => {
+      fixedWidth = window.innerWidth * 0.7;
+      return (imageH / imageW) * fixedWidth;
+    },
+    [heightCalculate]
+  );
 
   var fixedWidth;
-  // const calcImgHeight = (imageW, imageH) => {
-  //   fixedWidth = window.innerWidth * 0.7;
-  //   return (imageH / imageW) * fixedWidth;
-  // };
   const visualizedImageRef = useRef();
   const stageRef = useRef(null);
 
@@ -64,7 +66,7 @@ const ImageVisualization = (props) => {
       );
     });
     return img;
-  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId])
+  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId]);
 
   const {
     data: getUserScenarioData,
@@ -94,8 +96,9 @@ const ImageVisualization = (props) => {
   const [
     getVisualizedDoor,
     {
-      // loading: visualizedDoorQueryLoading, 
-      data: visualizedDoorQueryData },
+      // loading: visualizedDoorQueryLoading,
+      data: visualizedDoorQueryData,
+    },
   ] = useLazyQuery(GET_VISUALIZED_DOOR);
 
   var getUserScenario;
@@ -124,10 +127,7 @@ const ImageVisualization = (props) => {
         },
       },
     };
-
-  }, [getUserScenarioData])
-
-
+  }, [getUserScenarioData]);
 
   var shadowImage;
   var doorImage;
@@ -149,10 +149,12 @@ const ImageVisualization = (props) => {
   const imageHeight = calcImgHeight(imgW, imgH);
   const fittedImage =
     visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
+  const corners = getUserScenarioData?.getUserScenario?.corners;
+  const doorCoordinates = Object.entries(corners);
 
   useEffect(() => {
     if (!getUserScenarioLoading && getUserScenario?.image?.url && image) {
-      image.crossOrigin = '*';
+      image.crossOrigin = "*";
       image.onload = () => {
         setImgW(image.width);
         setImgH(image.height);
@@ -162,10 +164,9 @@ const ImageVisualization = (props) => {
     }
   }, [getUserScenarioLoading, getUserScenario?.image?.url, image]);
 
-
   useEffect(() => {
     const fitDoorImage = (doorImage) => {
-      doorFitImage.crossOrigin = '*';
+      doorFitImage.crossOrigin = "*";
       doorFitImage.src = doorImage;
     };
 
@@ -177,13 +178,17 @@ const ImageVisualization = (props) => {
     const applyLights = () => {
       if (canvasThree) {
         const lightSources = new LightSources(
-          [587, 545, 0.803285962703124, 26114],
-          1
+          dummyData.location,
+          dummyData.intensity
         );
-        const lightParameters = new LightingParameters(0.0, 0.0, 0.0);
+        const lightParameters = new LightingParameters(
+          dummyData.boost,
+          dummyData.damp,
+          dummyData.ambient
+        );
         const scenario = new UserScenario(
           getUserScenario?.image?.url,
-          dummyData.points,
+          doorCoordinates,
           lightSources,
           lightParameters
         );
@@ -192,9 +197,8 @@ const ImageVisualization = (props) => {
 
         const doorParameters = new DoorParameters(
           doorImage,
-          "single",
-          true,
-          false,
+          dummyData.type,
+          dummyData.flipped,
           shadowImage
         );
 
@@ -283,7 +287,6 @@ const ImageVisualization = (props) => {
     setSelectedDoorId(doorId);
   };
 
-
   const onClick = (e) => {
     e.preventDefault();
     props.history.push({
@@ -310,7 +313,7 @@ const ImageVisualization = (props) => {
   //   } else {
   //     console.log(`system does not support sharing files.`);
   //   }
-  // };  
+  // };
   var link = { x: null };
   const downloadURI = (uri, name) => {
     link.x = document.createElement("a");
@@ -345,21 +348,22 @@ const ImageVisualization = (props) => {
     );
   }
   if (image && imageWidth <= heightCalculate) {
-    return <VerticalView
-      imageWidth={imageWidth}
-      heightCalculate={heightCalculate}
-      stageRef={stageRef}
-      visualizedImageRef={visualizedImageRef}
-      image={image}
-      onPress={onClick}
-      visualDoorsLoading={visualDoorsLoading}
-      visualDoors={visualDoors}
-      downloadURI={downloadURI}
-      getDoorId={getDoorId}
-      doorFitImage={doorFitImage}
-      selectedDoor={selectedDoorId}
-
-    />
+    return (
+      <VerticalView
+        imageWidth={imageWidth}
+        heightCalculate={heightCalculate}
+        stageRef={stageRef}
+        visualizedImageRef={visualizedImageRef}
+        image={image}
+        onPress={onClick}
+        visualDoorsLoading={visualDoorsLoading}
+        visualDoors={visualDoors}
+        downloadURI={downloadURI}
+        getDoorId={getDoorId}
+        doorFitImage={doorFitImage}
+        selectedDoor={selectedDoorId}
+      />
+    );
   }
 };
 export default ImageVisualization;
