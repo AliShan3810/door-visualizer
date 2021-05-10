@@ -17,6 +17,7 @@ import AreaSelection from "../../components/AreaSelection";
 import door from "../../assets/images/door.png"
 import thumbnail from "../../assets/images/thumbnail.png"
 import qrcode from "../../assets/images/qrcode.png"
+import Konva from "konva";
 
 const Landing = (props: any) => {
 
@@ -44,11 +45,11 @@ const Landing = (props: any) => {
   const [start, setStart] = useState<number>();
   const [end, setEnd] = useState<number>(2);
 
-  const [image, setImage] = useState<any>(new window.Image());
-  const [doubleArrowPath, setDoubleArrowPath] = useState<any>(new window.Image());
+  const [image, setImage] = useState<HTMLImageElement>(new window.Image());
+  const [doubleArrowPath, setDoubleArrowPath] = useState<HTMLImageElement>(new window.Image());
 
-  const imageRef: any = useRef();
-  const doubleArrowImageRef: any = useRef();
+  const imageRef= useRef<Konva.Image>(null);
+  const doubleArrowImageRef= useRef<Konva.Image>();
 
   const heightCalculate: number = window.innerHeight - 10 - 30
 
@@ -62,8 +63,8 @@ const Landing = (props: any) => {
 
   useEffect(() => {
     if (uploadImage) {
-      const img: any = new window.Image();
-      const doubleArroww: any = new window.Image();
+      const img: HTMLImageElement = new window.Image();
+      const doubleArroww: HTMLImageElement = new window.Image();
       img.crossOrigin = "Anonymous";
       doubleArroww.crossOrigin = "Anonymous";
       var url: any = URL.createObjectURL(uploadImage);
@@ -113,7 +114,7 @@ const Landing = (props: any) => {
   var fixedWidth = window.innerWidth * 0.75;
 
   const setActualImageDimensions = (path: any) => {
-    const img = new window.Image();
+    const img: HTMLImageElement = new window.Image();
     img.src = path
     img.onload = function () {
       setImgW(img.width);

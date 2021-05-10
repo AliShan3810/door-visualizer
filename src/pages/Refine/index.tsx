@@ -18,12 +18,12 @@ import BorderSelection from "../../components/BorderSelection";
 const Refine = (props: any) => {
   const key: string = props.match?.params?.key;
   const uuid: string = props.match?.params?.uuid;
-  const layerRef: any = useRef(null)
-  const stageRef: any = useRef(null)
+  const layerRef= useRef<Konva.Layer>(null)
+  const stageRef = useRef<Konva.Stage>(null)
 
   var fixedWidth: number = window.innerWidth * 0.75;
 
-  const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
+  const x5: Konva.Layer = layerRef.current?.clone({ listening: false });
   stageRef.current?.clear();
   stageRef.current?.add(x5);
 
@@ -43,8 +43,8 @@ const Refine = (props: any) => {
   const [y3, sety3] = useState<number>(0);
   const [x4, setx4] = useState<number>(0);
   const [y4, sety4] = useState<number>(0);
-  const [image, setImage] = useState<any>(new window.Image());
-  const imageRef: any = useRef();
+  const [image, setImage] = useState<HTMLImageElement>(new window.Image());
+  const imageRef= useRef<Konva.Image>(null);
   const heightCalculate: number = window.innerHeight - 20 - 30
   const calcImgWidth = (imageW: number, imageH: number): number => {
     return heightCalculate * (imageW / imageH)
@@ -93,8 +93,8 @@ const Refine = (props: any) => {
       setx3(getUserScenario.corner.bottomLeft.x)
       sety3(getUserScenario.corner.bottomLeft.y)
 
-      const img: any = new window.Image();
-      const doubleArroww: any = new window.Image();
+      const img: HTMLImageElement = new window.Image();
+      const doubleArroww: HTMLImageElement = new window.Image();
       img.crossOrigin = "";
       doubleArroww.crossOrigin = "";
       img.src = getUserScenario?.image?.url
@@ -157,7 +157,7 @@ const Refine = (props: any) => {
     );
   };
   const setActualImageDimensions = (path: string) => {
-    const img = new window.Image();
+    const img: HTMLImageElement = new window.Image();
     img.src = path
     img.onload = function () {
       setImgW(img.width);

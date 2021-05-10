@@ -22,14 +22,16 @@ import DoorParameters from "../../libs/lightingEngine/DoorParameters";
 import LightingEngine from "../../libs/lightingEngine/LightingEngine";
 import LightSources from "../../libs/lightingEngine/LightSources";
 import LightingParameters from "../../libs/lightingEngine/LightingParameters";
+import Konva from "konva";
 
 const ImageVisualization = (props: any) => {
   const [imgW, setImgW] = useState<number>(1);
   const [imgH, setImgH] = useState<number>(1);
 
-  const [image, setImage] = useState<any>(new window.Image());
+  const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  const shareDoorId: string = props.match.params?.doorId;
+  var shareDoorId: string  = props.match.params.doorId;
+  
   const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : "");
 
   const heightCalculate = window.innerHeight - 105;
@@ -50,17 +52,17 @@ const ImageVisualization = (props: any) => {
   );
 
   var fixedWidth;
-  const visualizedImageRef: any = useRef();
-  const stageRef: any = useRef(null);
+  const visualizedImageRef = useRef<Konva.Image>();
+  const stageRef= useRef<Konva.Stage>(null);
 
-  const canvasThree: any = visualizedImageRef?.current;
-  const key: string = props.match.params.key;
-  const uuid: string = props.match.params.uuid;
+  const canvasThree: Konva.Image | undefined  = visualizedImageRef?.current;
+  var key: string = props.match.params.key;
+  var uuid: string = props.match.params.uuid;
 
   const doorFitImage: any = useMemo((): any => {
-    var img: any = new window.Image();
+    var img: HTMLImageElement = new window.Image();
     img.addEventListener("load", () => {
-      const ctxCanvasThree = canvasThree?.getContext("2d");
+      const ctxCanvasThree = canvasThree?.getContext();
       ctxCanvasThree?.drawImage(
         doorFitImage,
         0,

@@ -1,6 +1,5 @@
-import React from "react";
-import './index.css'
-import { Route, BrowserRouter, Redirect } from 'react-router-dom'
+import './index.css';
+import { Route, BrowserRouter, Redirect } from 'react-router-dom';
 
 
 import Landing from './pages/Landing';
