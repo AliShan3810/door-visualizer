@@ -15,66 +15,66 @@ import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
 import doubleArrow from "../../assets/images/double_arrow.png";
 import BorderSelection from "../../components/BorderSelection";
-const Refine = (props) => {
-  const key = props.match.params.key;
-  const uuid = props.match.params.uuid;
-  const layerRef = useRef(null)
-  const stageRef = useRef(null)
+const Refine = (props: any) => {
+  const key: string = props.match?.params?.key;
+  const uuid: string = props.match?.params?.uuid;
+  const layerRef: any = useRef(null)
+  const stageRef: any = useRef(null)
 
-  var fixedWidth = window.innerWidth * 0.75;
+  var fixedWidth: number = window.innerWidth * 0.75;
 
   const x5: Konva.Stage = layerRef.current?.clone({ listening: false });
   stageRef.current?.clear();
   stageRef.current?.add(x5);
 
-  var userScenerio = useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
+  const { data: userScenerioData, loading: userScenerioLoading, error: userScenerioError } = useQuery(GET_USER_SCENERIO, { variables: { uuid: uuid } });
 
   const [refineCorners, { loading }] = useMutation(REFINE_CORNERS);
-  const [imgW, setImgW] = useState(1);
-  const [imgH, setImgH] = useState(1);
-  const [pointePositionX, setPointePositionX] = useState(0);
-  const [pointePositionY, setPointePositionY] = useState(0);
-  const [showMagnifier, setShowMagnifier] = useState(false);
-  const [x, setx] = useState(0);
-  const [y, sety] = useState(0);
-  const [x2, setx2] = useState(0);
-  const [y2, sety2] = useState(0);
-  const [x3, setx3] = useState(0);
-  const [y3, sety3] = useState(0);
-  const [x4, setx4] = useState(0);
-  const [y4, sety4] = useState(0);
-  const [image, setImage] = useState(new window.Image());
-  const imageRef = useRef();
-  const borderImageRef = useRef();
-  const heightCalculate = window.innerHeight - 20 - 30
-  const calcImgWidth = (imageW, imageH) => {
+  const [imgW, setImgW] = useState<number>(1);
+  const [imgH, setImgH] = useState<number>(1);
+  const [pointePositionX, setPointePositionX] = useState<number>(0);
+  const [pointePositionY, setPointePositionY] = useState<number>(0);
+  const [showMagnifier, setShowMagnifier] = useState<boolean>(false);
+  const [x, setx] = useState<number>(0);
+  const [y, sety] = useState<number>(0);
+  const [x2, setx2] = useState<number>(0);
+  const [y2, sety2] = useState<number>(0);
+  const [x3, setx3] = useState<number>(0);
+  const [y3, sety3] = useState<number>(0);
+  const [x4, setx4] = useState<number>(0);
+  const [y4, sety4] = useState<number>(0);
+  const [image, setImage] = useState<any>(new window.Image());
+  const imageRef: any = useRef();
+  const borderImageRef: any = useRef();
+  const heightCalculate: number = window.innerHeight - 20 - 30
+  const calcImgWidth = (imageW: number, imageH: number): number => {
     return heightCalculate * (imageW / imageH)
   }
-  const calcImgHeight = (imageW, imageH) => {
+  const calcImgHeight = (imageW: number, imageH: number): number => {
     fixedWidth = window.innerWidth * 0.75;
     return (imageH / imageW) * fixedWidth
   };
 
-  var getUserScenario = {
+  var getUserScenario: any = {
     image: {
-      url: userScenerio?.data?.getUserScenario?.image?.url
+      url: userScenerioData?.getUserScenario?.image?.url
     },
     corner: {
       topLeft: {
-        x: userScenerio?.data?.getUserScenario?.corners?.topLeft.x,
-        y: userScenerio?.data?.getUserScenario?.corners?.topLeft.y,
+        x: userScenerioData?.getUserScenario?.corners?.topLeft.x,
+        y: userScenerioData?.getUserScenario?.corners?.topLeft.y,
       },
       topRight: {
-        x: userScenerio?.data?.getUserScenario?.corners?.topRight.x,
-        y: userScenerio?.data?.getUserScenario?.corners?.topRight.y,
+        x: userScenerioData?.getUserScenario?.corners?.topRight.x,
+        y: userScenerioData?.getUserScenario?.corners?.topRight.y,
       },
       bottomLeft: {
-        x: userScenerio?.data?.getUserScenario?.corners?.bottomLeft.x,
-        y: userScenerio?.data?.getUserScenario?.corners?.bottomLeft.y,
+        x: userScenerioData?.getUserScenario?.corners?.bottomLeft.x,
+        y: userScenerioData?.getUserScenario?.corners?.bottomLeft.y,
       },
       bottomRight: {
-        x: userScenerio?.data?.getUserScenario?.corners?.bottomRight.x,
-        y: userScenerio?.data?.getUserScenario?.corners?.bottomRight.y,
+        x: userScenerioData?.getUserScenario?.corners?.bottomRight.x,
+        y: userScenerioData?.getUserScenario?.corners?.bottomRight.y,
       }
     }
   };
@@ -84,7 +84,7 @@ const Refine = (props) => {
   const imageHeight = calcImgHeight(imgW, imgH)
 
   useEffect(() => {
-    if (!userScenerio?.loading && userScenerio?.data && getUserScenario.image.url) {
+    if (!userScenerioLoading && userScenerioData && getUserScenario.image.url) {
       setx(getUserScenario.corner.topRight.x)
       sety(getUserScenario.corner.topRight.y)
       setx2(getUserScenario.corner.topLeft.x)
@@ -94,8 +94,8 @@ const Refine = (props) => {
       setx3(getUserScenario.corner.bottomLeft.x)
       sety3(getUserScenario.corner.bottomLeft.y)
 
-      const img = new window.Image();
-      const doubleArroww = new window.Image();
+      const img: any = new window.Image();
+      const doubleArroww: any = new window.Image();
       img.crossOrigin = "";
       doubleArroww.crossOrigin = "";
       img.src = getUserScenario?.image?.url
@@ -116,8 +116,8 @@ const Refine = (props) => {
     }
   },
     [
-      userScenerio?.loading,
-      userScenerio?.data,
+      userScenerioLoading,
+      userScenerioData,
       getUserScenario.image.url,
       getUserScenario.corner.topRight.x,
       getUserScenario.corner.topRight.y,
@@ -128,18 +128,18 @@ const Refine = (props) => {
       getUserScenario.corner.bottomLeft.x,
       getUserScenario.corner.bottomLeft.y
     ]
-      )
+  )
 
 
 
 
-  const MagnifiedTooltip = ({ height, image, width }) => {
+  const MagnifiedTooltip = ({ height, image, width }: any) => {
     const offsetx = imageWidth > window.innerWidth ? height / 6 : height / 11;
     const offsety = imageWidth > window.innerWidth ? height / 7 : height / 10;
 
     return (
       <Group
-        clipFunc={ctx => {
+        clipFunc={(ctx: any) => {
           ctx.arc(60, 60, 60, 0, Math.PI * 2);
         }}
       >
@@ -157,7 +157,7 @@ const Refine = (props) => {
       </Group>
     );
   };
-  const setActualImageDimensions = (path) => {
+  const setActualImageDimensions = (path: string) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
@@ -166,8 +166,8 @@ const Refine = (props) => {
     }
   }
 
-  if (userScenerio?.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
-  if (userScenerio?.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
+  if (userScenerioLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (userScenerioError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
 
   return (
@@ -290,7 +290,7 @@ const Refine = (props) => {
                   y={0}
                   image={image}
                   ref={imageRef}
-                  width={imageWidth} 
+                  width={imageWidth}
                   height={heightCalculate}
                   fillEnabled={false}
                   opacity={1}

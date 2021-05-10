@@ -1,11 +1,18 @@
-import React from "react";
-
 import { Image, Rect, Group } from 'react-konva';
 
+type Props = {
+  height: any;
+  start: any;
+  end: any;
+  setStart: any;
+  setEnd: any;
+  selectionWidth: any;
+  doubleArrowPath: any;
+  doubleArrowImageRef: any;
+};
 
 
-
-const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, doubleArrowPath, doubleArrowImageRef }) => {
+const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, doubleArrowPath, doubleArrowImageRef }: Props) => {
 
   return (
     <Group

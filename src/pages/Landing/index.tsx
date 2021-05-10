@@ -22,7 +22,7 @@ const Landing = (props: any) => {
 
   var key: string = props.match.params.key;
 
-  const [uploadImage, setUploadImage] = useState<File>();
+  const [uploadImage, setUploadImage] = useState<any>();
   const [url, setUrl] = useState<any>();
   const [keyValue, setKeyValue] = useState<string>("");
   const [selectionArea, setSelectionArea] = useState<boolean>(false);

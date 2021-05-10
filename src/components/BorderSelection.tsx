@@ -2,10 +2,33 @@ import React from "react";
 
 import { Group } from 'react-konva';
 
-import BorderIcon from '../components/BorderIcon';
-import BorderLine from '../components/BorderLine';
+import BorderIcon from './BorderIcon';
+import BorderLine from './BorderLine';
 
-const BorderSelection = ({ showMagnifier, setPointePositionX, setPointePositionY, x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3, sety3, x4, setx4, y4, sety4, borderImage, borderImageRef }) => {
+
+type Props = {
+  showMagnifier: any;
+  setPointePositionX: any;
+  setPointePositionY: any;
+  x: any;
+  setx: any;
+  y: any;
+  sety: any;
+  x2: any;
+  setx2: any;
+  y2: any;
+  sety2: any;
+  x3: any;
+  setx3: any;
+  y3: any; 
+  sety3: any;
+  x4: any;
+  setx4: any; 
+  y4: any;
+  sety4: any;
+};
+const BorderSelection = ({ showMagnifier, setPointePositionX, setPointePositionY, x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3, sety3, x4, setx4, y4, sety4 }: Props) => {
+
 
   return (
     <Group>
