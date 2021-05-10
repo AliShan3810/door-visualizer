@@ -10,17 +10,17 @@ import door from "../../assets/images/door.png"
 import logo from "../../assets/images/logo.png"
 import arrow from "../../assets/images/backArrow.png"
 
-const Example = (props) => {
-  var key = props.match.params.key;
+const Example = (props: any) => {
+  var key: string = props.match.params.key;
   const { data: exampleImages, loading: exampleImagesLoading, error: exampleImagesError } = useQuery(LoadExampleImages, {
     variables: { key: key },
   });
   const [createUserScenarioExampleImage, { data: exampleImage, loading: exampleImageLoading, error: exampleImageError }] = useMutation(CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES);
-  var uuid = exampleImage?.createUserScenario?.id
+  var uuid: string = exampleImage?.createUserScenario?.id
 
-  const [verticalImages, setVerticalImage] = useState([])
-  const [horizontalImages, setHorizontalImage] = useState([])
-  const [selectedImage, setSelectionImage] = useState(null)
+  const [verticalImages, setVerticalImage]: Array<any> = useState([])
+  const [horizontalImages, setHorizontalImage]: Array<any> = useState([])
+  const [selectedImage, setSelectionImage] = useState<string>("")
 
   useEffect(() => {
     if (!exampleImagesLoading && exampleImages) {
@@ -59,7 +59,7 @@ const Example = (props) => {
           className={commonStyles.arrow_container}>
           <img src={arrow} className={commonStyles.arrow} alt="Door" />
         </div>
-        <div style={{ marginTop: 10}}>
+        <div style={{ marginTop: 10 }}>
           <label className={commonStyles.text1}>
             Choose an image
           </label>
@@ -71,7 +71,7 @@ const Example = (props) => {
               horizontals
             </label>
             <div className={styles.images_array_container}>
-              {horizontalImages.map((item, index) => {
+              {horizontalImages.map((item: any, index: number) => {
                 return (
                   <div key={index}
                     onClick={(e) => {
@@ -90,7 +90,7 @@ const Example = (props) => {
               verticals
             </label>
             <div className={styles.images_array_container}>
-              {verticalImages.map((item, index) => {
+              {verticalImages.map((item: any, index: number) => {
 
                 return (
                   <div

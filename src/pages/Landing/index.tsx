@@ -134,7 +134,6 @@ const Landing = (props: any) => {
     setUploadImage(file)
 
   }
-  console.log('data', userData?.getCustomer?.key);
 
   if (keyValue && !uploadImage) {
     return (
