@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import { Stage, Layer, Image } from 'react-konva';
 
+import {
+  useLocation
+} from "react-router-dom";
+
 import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
 import { CREATE_USER_SCENERIO } from "../../graphQL/Mutations";
 
@@ -19,6 +23,12 @@ import thumbnail from "../../assets/images/thumbnail.png"
 import qrcode from "../../assets/images/qrcode.png"
 import Konva from "konva";
 
+
+function useURLQuery() : URLSearchParams {
+  return new URLSearchParams(useLocation().search);
+}
+
+
 const Landing = (props: any) => {
 
   var key: string = props.match.params.key;
@@ -28,6 +38,10 @@ const Landing = (props: any) => {
   const [keyValue, setKeyValue] = useState<string>("");
   const [selectionArea, setSelectionArea] = useState<boolean>(false);
 
+  let query = useURLQuery();
+
+  console.log(query.get("door"));
+  
   const [createUserScenario, { data: userScenerioData, loading: userScenerioLoading }] = useMutation(CREATE_USER_SCENERIO);
   var uuid: string = userScenerioData?.createUserScenario?.id
 
