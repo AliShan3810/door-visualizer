@@ -9,6 +9,11 @@ import {
 } from "../../graphQL/Queries";
 
 import commonStyles from "../../css/global.module.css";
+import {
+  LightSourceType,
+  LightingType,
+  UserScenerioType
+} from "./types";
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
@@ -18,26 +23,26 @@ import LightingEngine from "../../libs/lightingEngine/LightingEngine";
 import LightSources from "../../libs/lightingEngine/LightSources";
 import LightingParameters from "../../libs/lightingEngine/LightingParameters";
 
-const ImageVisualization = (props) => {
-  const [imgW, setImgW] = useState(1);
-  const [imgH, setImgH] = useState(1);
+const ImageVisualization = (props: any) => {
+  const [imgW, setImgW] = useState<number>(1);
+  const [imgH, setImgH] = useState<number>(1);
 
-  const [image, setImage] = useState(new window.Image());
+  const [image, setImage] = useState<any>(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  const shareDoorId = props.match.params?.doorId;
-  const [selectedDoorId, setSelectedDoorId] = useState(shareDoorId ? shareDoorId : null);
+  const shareDoorId: string = props.match.params?.doorId;
+  const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : "");
 
   const heightCalculate = window.innerHeight - 105;
 
   const calcImgWidth = useMemo(
-    () => (imageW, imageH) => {
+    () => (imageW: number, imageH: number): number => {
       return heightCalculate * (imageW / imageH);
     },
     [heightCalculate]
   );
 
   const calcImgHeight = useMemo(
-    () => (imageW, imageH) => {
+    () => (imageW: number, imageH: number): number => {
       fixedWidth = window.innerWidth * 0.7;
       return (imageH / imageW) * fixedWidth;
     },
@@ -45,14 +50,15 @@ const ImageVisualization = (props) => {
   );
 
   var fixedWidth;
-  const visualizedImageRef = useRef();
-  const stageRef = useRef(null);
+  const visualizedImageRef: any = useRef();
+  const stageRef: any = useRef(null);
 
-  const canvasThree = visualizedImageRef?.current;
-  const key = props.match.params.key;
-  const uuid = props.match.params.uuid;
-  const doorFitImage = useMemo(() => {
-    var img = new window.Image();
+  const canvasThree: any = visualizedImageRef?.current;
+  const key: string = props.match.params.key;
+  const uuid: string = props.match.params.uuid;
+
+  const doorFitImage: any = useMemo((): any => {
+    var img: any = new window.Image();
     img.addEventListener("load", () => {
       const ctxCanvasThree = canvasThree?.getContext("2d");
       ctxCanvasThree?.drawImage(
@@ -70,7 +76,7 @@ const ImageVisualization = (props) => {
     data: getUserScenarioData,
     loading: getUserScenarioLoading,
     error: getUserScenarioError,
-  } = useQuery(GET_USER_SCENERIO, {
+  }: any = useQuery(GET_USER_SCENERIO, {
     variables: { uuid: uuid },
   });
 
@@ -78,7 +84,7 @@ const ImageVisualization = (props) => {
     data: visualDoors,
     loading: visualDoorsLoading,
     // error: visualDoorsError,
-  } = useQuery(GET_VISUAL_DOORS, {
+  }: any = useQuery(GET_VISUAL_DOORS, {
     variables: { key: key },
   });
 
@@ -97,13 +103,13 @@ const ImageVisualization = (props) => {
     },
   ] = useLazyQuery(GET_VISUALIZED_DOOR);
 
-  var shadowImage;
-  var doorImage;
+  var shadowImage: string;
+  var doorImage: string;
 
   if (selectedDoorId && visualDoors && !shareDoorId) {
-    let filterArray = [];
+    let filterArray: Array<any> = [];
     filterArray = visualDoors?.getVisualDoors
-    const visualDoor = filterArray.filter((value) => value.id == selectedDoorId)
+    const visualDoor: any = filterArray.filter((value: any) => value.id == selectedDoorId)
     if (visualDoor && selectedDoorId) {
       shadowImage = visualDoor[0]?.getShadowImage.url
       doorImage = visualDoor[0]?.thumbnail.url
@@ -116,7 +122,7 @@ const ImageVisualization = (props) => {
 
   const imageWidth = calcImgWidth(imgW, imgH);
   const imageHeight = calcImgHeight(imgW, imgH);
-  const fittedImage = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
+  const fittedImage: string = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
 
 
   useEffect(() => {
@@ -132,7 +138,7 @@ const ImageVisualization = (props) => {
   }, [getUserScenarioLoading, getUserScenarioData?.getUserScenario?.image?.url, image]);
 
   useEffect(() => {
-    const fitDoorImage = (doorImage) => {
+    const fitDoorImage = (doorImage: any) => {
       doorFitImage.crossOrigin = "*";
       doorFitImage.src = doorImage;
     };
@@ -142,7 +148,8 @@ const ImageVisualization = (props) => {
     }
   }, [fittedImage, selectedDoorId, shareDoorId]);
 
-  const doorParameters = new DoorParameters();
+  
+  const doorParameters = new DoorParameters("", "", false, "");
 
   useEffect(() => {
     if (!getUserScenarioData) {
@@ -151,55 +158,73 @@ const ImageVisualization = (props) => {
 
     const applyLights = () => {
 
-      const corners = getUserScenarioData?.getUserScenario?.corners;
-      const doorCoordinates = Object.entries(corners);
+      const corners: any = getUserScenarioData?.getUserScenario?.corners;
+      const doorCoordinates: any = Object.entries(corners);
 
-      const getUserScenario = {
+      const getUserScenario: any = {
         image: {
           url: getUserScenarioData?.getUserScenario?.image?.url,
         },
         lightSourceParameters: {
-          intensity : getUserScenarioData?.getUserScenario?.lightSourceParameters?.intensity,
-          location : getUserScenarioData?.getUserScenario?.lightSourceParameters?.location,
+          intensity: getUserScenarioData?.getUserScenario?.lightSourceParameters?.intensity,
+          location: getUserScenarioData?.getUserScenario?.lightSourceParameters?.location,
         },
         lightingParameters: {
-          damp : getUserScenarioData?.getUserScenario?.lightingParameters?.damp,
-          ambient : getUserScenarioData?.getUserScenario?.lightingParameters?.ambient,
-          boost : getUserScenarioData?.getUserScenario?.lightingParameters?.boost,
+          damp: getUserScenarioData?.getUserScenario?.lightingParameters?.damp,
+          ambient: getUserScenarioData?.getUserScenario?.lightingParameters?.ambient,
+          boost: getUserScenarioData?.getUserScenario?.lightingParameters?.boost,
         },
         doorParameters: {
-          type : getUserScenarioData?.getUserScenario?.doorParameters?.type,
-          flipped : getUserScenarioData?.getUserScenario?.doorParameters?.flipped,
+          type: getUserScenarioData?.getUserScenario?.doorParameters?.type,
+          flipped: getUserScenarioData?.getUserScenario?.doorParameters?.flipped,
         }
       };
 
+      const lightSourceParameters: LightSourceType = {
+        location: getUserScenario?.lightSourceParameters?.location,
+        intensity: getUserScenario?.lightSourceParameters?.intensity,
+      };
+
+      const lightingTypeParameters: LightingType = {
+        boost: getUserScenario?.lightingParameters?.boost,
+        damp: getUserScenario?.lightingParameters?.damp,
+        ambient: getUserScenario?.lightingParameters?.ambient,
+      };
+
+
+
       if (canvasThree) {
         const lightSources = new LightSources(
-          getUserScenario?.lightSourceParameters?.location,
-          getUserScenario?.lightSourceParameters?.intensity
+          lightSourceParameters.location,
+          lightSourceParameters.intensity
         );
-        const lightParameters = new LightingParameters(
-          getUserScenario?.lightingParameters?.boost,
-          getUserScenario?.lightingParameters?.damp,
-          getUserScenario?.lightingParameters?.ambient
+        const lightParameters: any = new LightingParameters(
+          lightingTypeParameters?.boost,
+          lightingTypeParameters?.damp,
+          lightingTypeParameters?.ambient
         );
+
+        const UserScenarioTypeParameters: UserScenerioType = {
+          url: getUserScenario?.image?.url,
+          doorCoordinates: doorCoordinates,
+        };
         const scenario = new UserScenario(
-          getUserScenario?.image?.url,
-          doorCoordinates,
+          UserScenarioTypeParameters?.url,
+          UserScenarioTypeParameters?.doorCoordinates,
           lightSources,
           lightParameters
         );
 
         const lighting_engine = new LightingEngine(canvasThree, scenario);
 
-        doorParameters.update(         
+        doorParameters.update(
           doorImage,
           getUserScenario?.doorParameters?.type,
           getUserScenario?.doorParameters?.flipped,
           shadowImage
         );
 
-        const feedDoorToEngine = (doorParameters) => {
+        const feedDoorToEngine = (doorParameters: any) => {
           if (lighting_engine.isReady()) {
             lighting_engine.updateDoor(doorParameters);
             setTimeout(outputHandler, 5000);
@@ -209,10 +234,10 @@ const ImageVisualization = (props) => {
         };
         const outputHandler = async () => {
           if (lighting_engine.isReady()) {
-            var data = lighting_engine.getCurrentRender();
+            var data: any = lighting_engine.getCurrentRender();
             const res: Response = await fetch(data.b_64);
             const blob: Blob = await res.blob();
-            const newFile = new File([blob], "image", { type: "image/png" });
+            const newFile: any = new File([blob], "image", { type: "image/png" });
             setDoorImg(newFile);
             //Output format is
             // data = {
@@ -279,11 +304,11 @@ const ImageVisualization = (props) => {
       </div>
     );
 
-  const getDoorId = (doorId) => {
+  const getDoorId = (doorId: any) => {
     setSelectedDoorId(doorId);
   };
 
-  const onClick = (e) => {
+  const onClick = (e: any) => {
     e.preventDefault();
     props.history.push({
       pathname: `/${key}/${uuid}/refine`
@@ -309,8 +334,8 @@ const ImageVisualization = (props) => {
   //     console.log(`system does not support sharing files.`);
   //   }
   // };
-  var link = { x: null };
-  const downloadURI = (uri, name) => {
+  var link: any = { x: null };
+  const downloadURI = (uri: any, name: any) => {
     link.x = document.createElement("a");
     link.x.download = name;
     link.x.href = uri;

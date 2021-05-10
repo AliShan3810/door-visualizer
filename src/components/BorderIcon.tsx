@@ -7,7 +7,7 @@ type Props = {
   x: any;
   setx: any;
   y: any;
-  sety: any; 
+  sety: any;
 };
 const BorderIcon = ({ showMagnifier, setPointePositionX, setPointePositionY, x, setx, y, sety }: Props) => {
 
@@ -29,6 +29,7 @@ const BorderIcon = ({ showMagnifier, setPointePositionX, setPointePositionY, x, 
       <Circle
         x={0}
         y={0}
+        radius={35}
 
         width={40}
         height={40}
@@ -41,7 +42,7 @@ const BorderIcon = ({ showMagnifier, setPointePositionX, setPointePositionY, x, 
       <Circle
         x={0}
         y={0}
-
+        radius={10}
         width={13}
         height={13}
         fill={"white"}

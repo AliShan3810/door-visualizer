@@ -116,8 +116,8 @@ const Landing = (props: any) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
-      setImgW(this.width);
-      setImgH(this.height);
+      setImgW(img.width);
+      setImgH(img.height);
     }
   }
   const selectionWidth: number = 400;

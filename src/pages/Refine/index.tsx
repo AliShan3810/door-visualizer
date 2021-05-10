@@ -45,7 +45,6 @@ const Refine = (props: any) => {
   const [y4, sety4] = useState<number>(0);
   const [image, setImage] = useState<any>(new window.Image());
   const imageRef: any = useRef();
-  const borderImageRef: any = useRef();
   const heightCalculate: number = window.innerHeight - 20 - 30
   const calcImgWidth = (imageW: number, imageH: number): number => {
     return heightCalculate * (imageW / imageH)
@@ -161,8 +160,8 @@ const Refine = (props: any) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
-      setImgW(this.width);
-      setImgH(this.height);
+      setImgW(img.width);
+      setImgH(img.height);
     }
   }
 
@@ -203,7 +202,7 @@ const Refine = (props: any) => {
                   fillEnabled={false}
                   opacity={1}
                 />
-                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} />
 
               </Layer>
             </Stage>
@@ -229,6 +228,7 @@ const Refine = (props: any) => {
                     fill={'#219EBC'}
                     width={10}
                     height={10}
+                    radius={5}
                   />
                 </Layer>
               </Stage>}
@@ -295,7 +295,7 @@ const Refine = (props: any) => {
                   fillEnabled={false}
                   opacity={1}
                 />
-                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} borderImageRef={borderImageRef} />
+                <BorderSelection showMagnifier={setShowMagnifier} setPointePositionX={setPointePositionX} setPointePositionY={setPointePositionY} x={x} setx={setx} y={y} sety={sety} x2={x2} setx2={setx2} y2={y2} sety2={sety2} x3={x3} setx3={setx3} y3={y3} sety3={sety3} x4={x4} setx4={setx4} y4={y4} sety4={sety4} />
               </Layer>
             </Stage>
           </div>
@@ -321,6 +321,7 @@ const Refine = (props: any) => {
                     fill={'#219EBC'}
                     width={10}
                     height={10}
+                    radius={5}
                   />
                 </Layer>
               </Stage>}
