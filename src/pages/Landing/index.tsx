@@ -18,55 +18,55 @@ import door from "../../assets/images/door.png"
 import thumbnail from "../../assets/images/thumbnail.png"
 import qrcode from "../../assets/images/qrcode.png"
 
-const Landing = (props) => {
+const Landing = (props: any) => {
 
-  var key = props.match.params.key;
+  var key: string = props.match.params.key;
 
-  const [uploadImage, setUploadImage] = useState(null);
-  const [url, setUrl] = useState(null);
-  const [keyValue, setKeyValue] = useState(null);
-  const [selectionArea, setSelectionArea] = useState(false);
+  const [uploadImage, setUploadImage] = useState<File>();
+  const [url, setUrl] = useState<any>();
+  const [keyValue, setKeyValue] = useState<string>("");
+  const [selectionArea, setSelectionArea] = useState<boolean>(false);
 
-  const [createUserScenario, { data, loading }] = useMutation(CREATE_USER_SCENERIO);
-  var uuid = data?.createUserScenario?.id
+  const [createUserScenario, { data: userScenerioData, loading: userScenerioLoading }] = useMutation(CREATE_USER_SCENERIO);
+  var uuid: string = userScenerioData?.createUserScenario?.id
 
-  var userKey = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
+  const { data: userData, loading: userLoading, error: userError }: any = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
 
   useEffect(() => {
-    if (!loading && uuid && url && key && props.history) {
+    if (!userScenerioLoading && uuid && url && key && props.history) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
-  }, [loading, uuid, url, key, props.history])
+  }, [userScenerioLoading, uuid, url, key, props.history])
 
-  const [imgW, setImgW] = useState(1);
-  const [imgH, setImgH] = useState(1);
+  const [imgW, setImgW] = useState<number>(1);
+  const [imgH, setImgH] = useState<number>(1);
 
-  const [start, setStart] = useState(null);
-  const [end, setEnd] = useState(2);
+  const [start, setStart] = useState<number>();
+  const [end, setEnd] = useState<number>(2);
 
-  const [image, setImage] = useState(new window.Image());
-  const [doubleArrowPath, setDoubleArrowPath] = useState(new window.Image());
+  const [image, setImage] = useState<any>(new window.Image());
+  const [doubleArrowPath, setDoubleArrowPath] = useState<any>(new window.Image());
 
-  const imageRef = useRef();
-  const doubleArrowImageRef = useRef();
+  const imageRef: any = useRef();
+  const doubleArrowImageRef: any = useRef();
 
-  const heightCalculate = window.innerHeight - 10 - 30
+  const heightCalculate: number = window.innerHeight - 10 - 30
 
-  const calcImgWidth = (imageW, imageH) => {
+  const calcImgWidth = (imageW: number, imageH: number): number => {
     return heightCalculate * (imageW / imageH)
   }
-  const calcImgHeight = (imageW, imageH) => {
+  const calcImgHeight = (imageW: number, imageH: number): number => {
     fixedWidth = window.innerWidth * 0.75;
     return (imageH / imageW) * fixedWidth
   };
 
   useEffect(() => {
     if (uploadImage) {
-      const img = new window.Image();
-      const doubleArroww = new window.Image();
+      const img: any = new window.Image();
+      const doubleArroww: any = new window.Image();
       img.crossOrigin = "Anonymous";
       doubleArroww.crossOrigin = "Anonymous";
-      var url = URL.createObjectURL(uploadImage);
+      var url: any = URL.createObjectURL(uploadImage);
       setUrl(url)
       img.src = url
       doubleArroww.src = doubleArrow
@@ -87,18 +87,18 @@ const Landing = (props) => {
 
 
   useEffect(() => {
-    if (!userKey.loading && userKey?.data?.getCustomer?.key) {
-      if (userKey?.data?.getCustomer?.key) {
-        setKeyValue(userKey?.data?.getCustomer?.key)
+    if (!userLoading && userData?.getCustomer?.key) {
+      if (userData?.getCustomer?.key) {
+        setKeyValue(userData?.getCustomer?.key)
       }
     }
-  }, [userKey.loading, userKey?.data?.getCustomer?.key])
+  }, [userLoading, userData?.getCustomer?.key])
 
   useEffect(() => {
-    if (!loading && uuid && url && key && props.history) {
+    if (!userScenerioLoading && uuid && url && key && props.history) {
       props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
     }
-  }, [loading, uuid, url, key, props.history])
+  }, [userScenerioLoading, uuid, url, key, props.history])
 
   if (selectionArea) {
     createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
@@ -112,7 +112,7 @@ const Landing = (props) => {
 
   var fixedWidth = window.innerWidth * 0.75;
 
-  const setActualImageDimensions = (path) => {
+  const setActualImageDimensions = (path: any) => {
     const img = new window.Image();
     img.src = path
     img.onload = function () {
@@ -120,20 +120,21 @@ const Landing = (props) => {
       setImgH(this.height);
     }
   }
-  const selectionWidth = 400;
+  const selectionWidth: number = 400;
 
-  if (userKey.loading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
-  if (userKey.error) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
+  if (userLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
+  if (userError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
     props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
   }
 
-  const updateUploadedFiles = (file) => {
+  const updateUploadedFiles = (file: File) => {
 
     setUploadImage(file)
 
   }
+  console.log('data', userData?.getCustomer?.key);
 
   if (keyValue && !uploadImage) {
     return (
@@ -255,10 +256,10 @@ const Landing = (props) => {
               await createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
 
             }} className={commonStyles.button_container}>
-              {!loading && <label className={commonStyles.button_text}>
+              {!userScenerioLoading && <label className={commonStyles.button_text}>
                 Done
                 </label>}
-              {loading && <label className={commonStyles.loading}>
+              {userScenerioLoading && <label className={commonStyles.loading}>
                 &#x25cc;
                 </label>}
             </div>
