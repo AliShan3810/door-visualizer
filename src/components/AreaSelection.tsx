@@ -1,18 +1,18 @@
+import Konva from 'konva';
 import { Image, Rect, Group } from 'react-konva';
 
 type Props = {
-  height: any;
-  start: any;
-  end: any;
+  height: number;
+  start: number;
+  end: number;
   setStart: any;
   setEnd: any;
-  selectionWidth: any;
-  doubleArrowPath: any;
-  doubleArrowImageRef: any;
+  selectionWidth: number;
+  doubleArrowPath: HTMLImageElement;
 };
 
 
-const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, doubleArrowPath, doubleArrowImageRef }: Props) => {
+const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, doubleArrowPath }: Props) => {
 
   return (
     <Group
@@ -55,7 +55,7 @@ const AreaSelection = ({ height, start, end, setStart, setEnd, selectionWidth, d
         />
         <Image
           image={doubleArrowPath}
-          ref={doubleArrowImageRef}
+          // ref={doubleArrowImageRef}
           x={150}
           y={height - 100}
           width={100}

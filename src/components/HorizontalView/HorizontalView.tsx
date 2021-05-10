@@ -11,9 +11,9 @@ import share from "../../assets/images/share.png";
 import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
-const HorizontalView = (props) => {
+const HorizontalView = (props: any) => {
 
-  let images = [];
+  let images: any = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
     images = props.visualDoors.getVisualDoors;
   }

@@ -42,14 +42,14 @@ const Landing = (props: any) => {
   const [imgW, setImgW] = useState<number>(1);
   const [imgH, setImgH] = useState<number>(1);
 
-  const [start, setStart] = useState<number>();
+  const [start, setStart] = useState<number>(0);
   const [end, setEnd] = useState<number>(2);
 
   const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doubleArrowPath, setDoubleArrowPath] = useState<HTMLImageElement>(new window.Image());
 
   const imageRef= useRef<Konva.Image>(null);
-  const doubleArrowImageRef= useRef<Konva.Image>();
+  const doubleArrowImageRef= useRef<Konva.Image>(null);
 
   const heightCalculate: number = window.innerHeight - 10 - 30
 
@@ -231,7 +231,7 @@ const Landing = (props: any) => {
                 opacity={1}
               />
 
-              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} start={start} end={end} setStart={setStart} setEnd={setEnd} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} doubleArrowImageRef={doubleArrowImageRef} />
+              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} start={start} end={end} setStart={setStart} setEnd={setEnd} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath}  />
 
             </Layer>
           </Stage>
