@@ -124,7 +124,6 @@ const ImageVisualization = (props: any) => {
   const imageHeight = calcImgHeight(imgW, imgH);
   const fittedImage: string = visualizedDoorQueryData?.getVisualizedUserScenario?.fittedImage?.url;
 
-
   useEffect(() => {
     if (!getUserScenarioLoading && getUserScenarioData?.getUserScenario?.image?.url && image) {
       image.crossOrigin = "*";
@@ -143,10 +142,10 @@ const ImageVisualization = (props: any) => {
       doorFitImage.src = doorImage;
     };
 
-    if (fittedImage && selectedDoorId) {
+    if (fittedImage && visualizedDoorQueryData) {
       fitDoorImage(fittedImage);
     }
-  }, [fittedImage, selectedDoorId, shareDoorId]);
+  }, [fittedImage, visualizedDoorQueryData, shareDoorId]);
 
   
   const doorParameters = new DoorParameters("", "", false, "");
@@ -267,7 +266,8 @@ const ImageVisualization = (props: any) => {
     if (selectedDoorId || shareDoorId) {
       applyLights();
     }
-  }, [selectedDoorId, shareDoorId, canvasThree, singleVisualDoor, getUserScenarioData]);
+  }, [selectedDoorId, shareDoorId, singleVisualDoor, getUserScenarioData]);
+  
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
       getVisualizedDoor({
