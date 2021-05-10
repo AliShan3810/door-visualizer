@@ -387,5 +387,7 @@ const ImageVisualization = (props: any) => {
       />
     );
   }
+
+  return <></>;
 };
 export default ImageVisualization;
