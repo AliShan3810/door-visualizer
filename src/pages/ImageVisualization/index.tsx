@@ -32,10 +32,10 @@ function useURLQuery(): URLSearchParams {
   return new URLSearchParams(useLocation().search);
 }
 
-
 const ImageVisualization = (props: any) => {
   const [imgW, setImgW] = useState<number>(1);
   const [imgH, setImgH] = useState<number>(1);
+  const [loading, setLoading] = useState(false);
 
   const [isShare, setIsShare] = useState<boolean>(true);
 
@@ -85,6 +85,7 @@ const ImageVisualization = (props: any) => {
         calcImgWidth(doorFitImage.width, doorFitImage.height),
         heightCalculate
       );
+        setLoading(false)
     });
     return img;
   }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId, shareDoorId, doorId]);
@@ -190,10 +191,6 @@ const ImageVisualization = (props: any) => {
           ambient: getUserScenarioData?.getUserScenario?.lightingParameters?.ambient,
           boost: getUserScenarioData?.getUserScenario?.lightingParameters?.boost,
         },
-        doorParameters: {
-          type: getUserScenarioData?.getUserScenario?.doorParameters?.type,
-          flipped: getUserScenarioData?.getUserScenario?.doorParameters?.flipped,
-        }
       };
 
       const lightSourceParameters: LightSourceType = {
@@ -206,8 +203,6 @@ const ImageVisualization = (props: any) => {
         damp: getUserScenario?.lightingParameters?.damp,
         ambient: getUserScenario?.lightingParameters?.ambient,
       };
-
-
 
       if (canvasThree) {
         const lightSources = new LightSources(
@@ -235,8 +230,8 @@ const ImageVisualization = (props: any) => {
 
         doorParameters.update(
           doorImage,
-          getUserScenario?.doorParameters?.type,
-          getUserScenario?.doorParameters?.flipped,
+          'single',
+          false,
           shadowImage
         );
 
@@ -287,11 +282,11 @@ const ImageVisualization = (props: any) => {
 
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
-      getVisualizedDoor({
+      getVisualizedDoor({        
         variables: {
           uuid: uuid,
           visualDoorId: `${selectedDoorId}`,
-          shadowImage: doorImg,
+          lightingImage: doorImg,
         },
       });
     }
@@ -301,7 +296,6 @@ const ImageVisualization = (props: any) => {
     if (selectedDoorId && isShare || shareDoorId || doorId) {
       getVisualDoor({
         variables: {
-
           visualDoorId: `${selectedDoorId}`,
         },
       });
@@ -384,6 +378,8 @@ const ImageVisualization = (props: any) => {
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
         parentProps={props}
+        setLoading={setLoading}
+        loading={loading}
       />
     );
   }
@@ -405,7 +401,8 @@ const ImageVisualization = (props: any) => {
         doorFitImage={doorFitImage}
         selectedDoor={selectedDoorId}
         parentProps={props}
-
+        setLoading={setLoading}
+        loading={loading}
       />
     );
   }

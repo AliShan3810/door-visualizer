@@ -49,10 +49,6 @@ query getUserScenario($uuid:String!)
       intensity
       location
     }
-    doorParameters{
-      flipped
-      type
-    }
     orientation
     lightPosition
     corners{
@@ -117,12 +113,12 @@ query  getVisualDoor($visualDoorId: String!)
 }`;
 
 export const GET_VISUALIZED_DOOR = gql`
-query getVisualizedUserScenerio($uuid: String! $visualDoorId: String! $shadowImage: Upload! )
+query getVisualizedUserScenerio($uuid: String! $visualDoorId: String! $lightingImage: Upload! )
 {  
   getVisualizedUserScenario(parameter: {
     userScenarioDoorId: $uuid
     visualDoorId: $visualDoorId
-    image: $shadowImage
+    image: $lightingImage
   }) {
     visualDoor {
       id

@@ -1,8 +1,9 @@
-import { Stage, Layer, Image } from "react-konva";
+import React from "react";
+import { Stage, Layer, Image, Text } from "react-konva";
 import { Link } from "react-router-dom";
 
-import styles from './styles.module.css';
-import commonStyles from '../../css/global.module.css';
+import styles from "./styles.module.css";
+import commonStyles from "../../css/global.module.css";
 
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/backArrow.png";
@@ -12,7 +13,6 @@ import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
 const VerticalView = (props: any) => {
-
   let images: any = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
     images = props.visualDoors.getVisualDoors;
@@ -20,35 +20,36 @@ const VerticalView = (props: any) => {
 
   const sendDoorId = (selectedDoorId) => {
     props.getDoorId(selectedDoorId);
-  }
+  };
 
   return (
     <div className={commonStyles.container}>
-      <div
-        className={styles.icons_container}
-      >
-        <div
-          className={styles.camera_arrow_icon_container}
-        >
-          <div
-            onClick={props.onPress}
-            className={commonStyles.arrow_container}
-          >
-            <img
-              src={arrow}
-              className={commonStyles.arrow}
-              alt="Door"
-            />
+      {props.loading ? (
+        <div className={commonStyles.fitDoorLoading}>
+          <label style={{fontSize: 100, color: '#fff'}}>
+            &#9676;
+          </label>
+        </div>
+      ) : null}
+      <div className={styles.icons_container}>
+        <div className={styles.camera_arrow_icon_container}>
+          <div onClick={props.onPress} className={commonStyles.arrow_container}>
+            <img src={arrow} className={commonStyles.arrow} alt="Door" />
           </div>
           <Link
             to={{
               pathname: `/${props.keyValue}`,
               search: `?door=${props.selectedDoor}`,
-              state: { fromDashboard: false }
+              state: { fromDashboard: false },
             }}
             className={commonStyles.camera}
-            style={{ textDecoration: 'none', position: 'absolute', zIndex: 200, top: 60 }} >
-
+            style={{
+              textDecoration: "none",
+              position: "absolute",
+              zIndex: 2,
+              top: 60,
+            }}
+          >
             <img
               src={cameraImage}
               className={commonStyles.down_share_arrow}
@@ -83,28 +84,13 @@ const VerticalView = (props: any) => {
           </Layer>
         </Stage>
       </div>
-      {/* <div style={{ flex: 0.4, marginTop: 15}}> */}
-      {/* <img src={door5} style={{ height: '100vh', objectFit: 'contain' }} alt="Door" /> */}
-      {/* <canvas ref={visualizedImageRef} /> */}
-      {/* </div> */}
-      <img
-        src={logo}
-        className={commonStyles.logo_style}
-        alt="Door"
-      />
-      <div
-        className={styles.second_container}
-      >
+      <img src={logo} className={commonStyles.logo_style} alt="Door" />
+      <div className={styles.second_container}>
         <div style={{ marginLeft: 10, marginTop: 50 }}>
           <div style={{ marginLeft: 35, marginBottom: 30 }}>
-            <label
-              className={commonStyles.heading}
-            >
-              VISUALIZE
-            </label>
+            <label className={commonStyles.heading}>VISUALIZE</label>
             <div style={{ textAlign: "justify", width: 300 }}>
-              <label
-                className={commonStyles.description}>
+              <label className={commonStyles.description}>
                 Scroll through our range of doors and pick one you like.
               </label>
             </div>
@@ -150,11 +136,14 @@ const VerticalView = (props: any) => {
                 data-placement="left"
                 data-action="share/whatsapp/share"
               >
-                <div onClick={(e) => {
-                  // e.preventDefault();
-                  // handleOnSubmit()
-                  props.setIsShare(true)
-                }} className={commonStyles.icon3}>
+                <div
+                  onClick={(e) => {
+                    // e.preventDefault();
+                    // handleOnSubmit()
+                    props.setIsShare(true);
+                  }}
+                  className={commonStyles.icon3}
+                >
                   <img
                     src={share}
                     className={commonStyles.down_share_arrow}
@@ -166,7 +155,11 @@ const VerticalView = (props: any) => {
             <div>
               <div
                 id="scrollBar"
-                className={images.length < 8 ? styles.visual_doors_without_scroll : styles.visual_doors_container}
+                className={
+                  images.length < 8
+                    ? styles.visual_doors_without_scroll
+                    : styles.visual_doors_container
+                }
               >
                 {images.map((item, index) => {
                   return (
@@ -174,11 +167,11 @@ const VerticalView = (props: any) => {
                       <img
                         src={item.thumbnail.url}
                         onClick={() => {
-                          props.setIsShare(false)
+                          props.setIsShare(false);
                           sendDoorId(item.id);
+                          props.setLoading(true);
                         }}
                         className={commonStyles.visual_doors}
-
                         alt="Door"
                       />
                     </div>
