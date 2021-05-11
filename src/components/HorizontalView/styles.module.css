@@ -9,6 +9,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin-left: 50px;
   }
 
   .icons_container{
@@ -18,7 +19,7 @@
   }
   
   .second_container{
-    flex: 0.6;
+    flex: 0.9;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -28,8 +29,10 @@
   .visual_doors_without_scroll{
     display: flex;
     flex-wrap: wrap;
+    width: auto;
     /* height: 55vh; */
     margin-bottom: 20px;
+
   }
   .visual_doors_container{
     display: flex;

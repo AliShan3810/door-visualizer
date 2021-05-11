@@ -7,25 +7,25 @@ import BorderLine from './BorderLine';
 
 
 type Props = {
-  showMagnifier: any;
-  setPointePositionX: any;
-  setPointePositionY: any;
-  x: any;
-  setx: any;
-  y: any;
-  sety: any;
-  x2: any;
-  setx2: any;
-  y2: any;
-  sety2: any;
-  x3: any;
-  setx3: any;
-  y3: any; 
-  sety3: any;
-  x4: any;
-  setx4: any; 
-  y4: any;
-  sety4: any;
+  showMagnifier: Function;
+  setPointePositionX: Function;
+  setPointePositionY: Function;
+  x: number;
+  setx: Function;
+  y: number;
+  sety: Function;
+  x2: number;
+  setx2: Function;
+  y2: number;
+  sety2: Function;
+  x3: number;
+  setx3: Function;
+  y3: number; 
+  sety3: Function;
+  x4: number;
+  setx4: Function; 
+  y4: number;
+  sety4: Function;
 };
 const BorderSelection = ({ showMagnifier, setPointePositionX, setPointePositionY, x, setx, y, sety, x2, setx2, y2, sety2, x3, setx3, y3, sety3, x4, setx4, y4, sety4 }: Props) => {
 

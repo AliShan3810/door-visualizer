@@ -27,9 +27,10 @@ const Refine = (props: any) => {
   const stageRef = useRef<Konva.Stage>(null)
   
   let query = useURLQuery();
-  const doorId =  query.get("door")
+  
+  const doorId: string | null = query.get("door")
 
-  var fixedWidth: number = window.innerWidth * 0.75;
+  var fixedWidth: number = window.innerWidth * 0.65;
 
   const x5: Konva.Layer = layerRef.current?.clone({ listening: false });
   stageRef.current?.clear();
@@ -197,7 +198,7 @@ const Refine = (props: any) => {
               />
             </div>
           </div>
-          <div style={{ height: window.innerHeight }} className={styles.stage_container}>
+          <div style={{ height: window.innerHeight, marginLeft:50 }} className={styles.stage_container}>
             <Stage x={0} y={0} width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth} height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}>
               <Layer>
                 <Image
@@ -241,7 +242,7 @@ const Refine = (props: any) => {
                 </Layer>
               </Stage>}
             </div>
-            <div style={{ marginLeft: 40, marginRight: 20 }}>
+            <div style={{ marginLeft: 40, marginRight: 100 }}>
               <label className={commonStyles.heading}>
                 Got it!
             </label>
@@ -290,7 +291,7 @@ const Refine = (props: any) => {
               />
             </div>
           </div>
-          <div style={{ marginTop: 20 }}>
+          <div style={{ marginTop: 20, marginLeft:window.innerWidth - 400 - imageWidth*2 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
               <Layer ref={layerRef}>
                 <Image
@@ -311,7 +312,7 @@ const Refine = (props: any) => {
 
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-          <div className={styles.container}>
+          <div style={{marginRight:window.innerWidth - imageWidth, marginLeft:70}} className={styles.container}>
             <div className={styles.magnify_container}>
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}
@@ -334,7 +335,7 @@ const Refine = (props: any) => {
                 </Layer>
               </Stage>}
             </div>
-            <div style={{ marginLeft: 40 }}>
+            <div style={{  }}>
               <label className={commonStyles.heading}>
                 Got it!
             </label>

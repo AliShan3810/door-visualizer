@@ -16,9 +16,14 @@
   .visual_doors_without_scroll{
     display: flex;
     flex-wrap: wrap;
-    margin-right: 50px;
     margin-left: 100px;
     
+  }
+  .second_container{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-right: 25px;
   }
 .visual_doors_container{
   display: flex;

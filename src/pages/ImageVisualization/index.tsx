@@ -41,11 +41,12 @@ const ImageVisualization = (props: any) => {
 
   let query = useURLQuery();
 
-  const doorId = query.get("door")
+  const doorId: string | null = query.get("door")
+
 
   const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  var shareDoorId: string = props.match.params.doorId;
+  var shareDoorId: string | null = props.match.params.doorId;
 
   const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : doorId ? doorId : "");
 
@@ -60,7 +61,7 @@ const ImageVisualization = (props: any) => {
 
   const calcImgHeight = useMemo(
     () => (imageW: number, imageH: number): number => {
-      fixedWidth = window.innerWidth * 0.7;
+      fixedWidth = window.innerWidth * 0.65;
       return (imageH / imageW) * fixedWidth;
     },
     [heightCalculate]

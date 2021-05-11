@@ -1,13 +1,13 @@
 import { Circle, Group } from 'react-konva';
 
 type Props = {
-  showMagnifier: any;
-  setPointePositionX: any;
-  setPointePositionY: any;
-  x: any;
-  setx: any;
-  y: any;
-  sety: any;
+  showMagnifier: Function;
+  setPointePositionX: Function;
+  setPointePositionY: Function;
+  x: number;
+  setx: Function;
+  y: number;
+  sety: Function;
 };
 const BorderIcon = ({ showMagnifier, setPointePositionX, setPointePositionY, x, setx, y, sety }: Props) => {
 

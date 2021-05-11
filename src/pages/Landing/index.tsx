@@ -40,7 +40,7 @@ const Landing = (props: any) => {
   const [selectionArea, setSelectionArea] = useState<boolean>(false);
 
   let query = useURLQuery();
-  const doorId = query.get("door")
+  const doorId: string | null = query.get("door")
 
   const [createUserScenario, { data: userScenerioData, loading: userScenerioLoading }] = useMutation(CREATE_USER_SCENERIO);
   var uuid: string = userScenerioData?.createUserScenario?.id
@@ -49,7 +49,7 @@ const Landing = (props: any) => {
 
   useEffect(() => {
     if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine` })
     }
   }, [userScenerioLoading, uuid, url, key, props.history])
 
@@ -63,7 +63,6 @@ const Landing = (props: any) => {
   const [doubleArrowPath, setDoubleArrowPath] = useState<HTMLImageElement>(new window.Image());
 
   const imageRef = useRef<Konva.Image>(null);
-  const doubleArrowImageRef = useRef<Konva.Image>(null);
 
   const heightCalculate: number = window.innerHeight - 10 - 30
 
@@ -111,7 +110,7 @@ const Landing = (props: any) => {
 
   useEffect(() => {
     if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine` })
     }
   }, [userScenerioLoading, uuid, url, key, props.history])
 
@@ -125,7 +124,7 @@ const Landing = (props: any) => {
     }
   }, [imageWidth, end, heightCalculate, start, createUserScenario, key, uploadImage])
 
-  var fixedWidth = window.innerWidth * 0.75;
+  var fixedWidth = window.innerWidth * 0.65;
 
   const setActualImageDimensions = (path: any) => {
     const img: HTMLImageElement = new window.Image();
@@ -141,7 +140,7 @@ const Landing = (props: any) => {
   if (userError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
-    props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: url } })
+    props.history.push({ pathname: `/${key}/${uuid}/refine` })
   }
 
   const updateUploadedFiles = (file: File) => {
@@ -191,7 +190,7 @@ const Landing = (props: any) => {
             <Link style={{ textDecoration: 'none' }}
               to={{
                 pathname: `/${key}/examples`,
-                search: doorId ? `?door=${doorId}` : null,
+                search: doorId ? `?door=${doorId}` : undefined,
                 state: { fromDashboard: false }
               }}
               className={styles.text3_main_container}>
@@ -232,7 +231,7 @@ const Landing = (props: any) => {
             />
           </div>
         </div>
-        <div style={{ marginTop: 10, marginBottom: 10 }}>
+        <div style={{ marginTop: 10, marginBottom: 10, marginLeft: 100 }}>
           <Stage x={0} y={0} width={(imageWidth > window.innerWidth * 0.75) ? fixedWidth : imageWidth} height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : heightCalculate}>
             <Layer>
               <Image

@@ -1,10 +1,10 @@
 import { Line } from 'react-konva';
 
 type Props = {
-  x: any;
-  y: any;
-  x2: any;
-  y2: any;
+  x: number;
+  y: number;
+  x2: number;
+  y2: number;
 };
 const BorderLine = ({ x, y, x2, y2 }: Props) => {
 

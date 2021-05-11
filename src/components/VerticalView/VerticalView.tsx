@@ -86,8 +86,8 @@ const VerticalView = (props: any) => {
       </div>
       <img src={logo} className={commonStyles.logo_style} alt="Door" />
       <div className={styles.second_container}>
-        <div style={{ marginLeft: 10, marginTop: 50 }}>
-          <div style={{ marginLeft: 35, marginBottom: 30 }}>
+        <div style={{ marginLeft: 10, marginTop: 90 }}>
+          <div style={{ marginLeft: 35, marginBottom: 30, marginRight:50 }}>
             <label className={commonStyles.heading}>VISUALIZE</label>
             <div style={{ textAlign: "justify", width: 300 }}>
               <label className={commonStyles.description}>
@@ -152,7 +152,6 @@ const VerticalView = (props: any) => {
                 </div>
               </a>
             </div>
-            <div>
               <div
                 id="scrollBar"
                 className={
@@ -178,7 +177,6 @@ const VerticalView = (props: any) => {
                   );
                 })}
               </div>
-            </div>
           </div>
         </div>
       </div>

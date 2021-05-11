@@ -5,8 +5,8 @@ type Props = {
   height: number;
   start: number;
   end: number;
-  setStart: any;
-  setEnd: any;
+  setStart: Function;
+  setEnd: Function;
   selectionWidth: number;
   doubleArrowPath: HTMLImageElement;
 };

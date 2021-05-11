@@ -144,7 +144,7 @@ const HorizontalView = (props: any) => {
       <img src={logo} className={commonStyles.logo_style} alt="Door" />
       <div className={styles.second_container}>
         <div style={{ marginLeft: 40, marginTop: 50 }}>
-          <div style={{ marginBottom: 30 }}>
+          <div style={{ marginBottom: 30, width:400 }}>
             <label className={commonStyles.heading}>VISUALIZE</label>
             <div>
               <label className={commonStyles.description}>
@@ -152,7 +152,7 @@ const HorizontalView = (props: any) => {
               </label>
             </div>
           </div>
-          <div>
+          {/* <div style={{background:'red'}}> */}
             <div
               // id="scrollBar"
               className={
@@ -178,7 +178,7 @@ const HorizontalView = (props: any) => {
                 );
               })}
             </div>
-          </div>
+          {/* </div> */}
         </div>
       </div>
     </div>

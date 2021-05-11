@@ -22,7 +22,7 @@ function useURLQuery(): URLSearchParams {
 const Example = (props: any) => {
 
   let query = useURLQuery();
-  const doorId = query.get("door")
+  const doorId: string | null = query.get("door")
 
   var key: string = props.match.params.key;
   const { data: exampleImages, loading: exampleImagesLoading, error: exampleImagesError } = useQuery(LoadExampleImages, {
