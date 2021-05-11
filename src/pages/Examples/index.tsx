@@ -2,15 +2,28 @@ import React, { useEffect, useState } from "react";
 import { useQuery, useMutation } from "@apollo/client";
 import { LoadExampleImages } from "../../graphQL/Queries";
 import { CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES } from "../../graphQL/Mutations";
-
+import {
+  useLocation,
+  Link
+} from "react-router-dom";
 import styles from './styles.module.css';
 import commonStyles from '../../css/global.module.css';
 
 import door from "../../assets/images/door.png"
 import logo from "../../assets/images/logo.png"
 import arrow from "../../assets/images/backArrow.png"
+import { domainToASCII } from "url";
+
+function useURLQuery(): URLSearchParams {
+  return new URLSearchParams(useLocation().search);
+}
+
 
 const Example = (props: any) => {
+
+  let query = useURLQuery();
+  const doorId = query.get("door")
+
   var key: string = props.match.params.key;
   const { data: exampleImages, loading: exampleImagesLoading, error: exampleImagesError } = useQuery(LoadExampleImages, {
     variables: { key: key },
@@ -33,7 +46,7 @@ const Example = (props: any) => {
   useEffect(() => {
 
     if (!exampleImageLoading && uuid && selectedImage && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, state: { imageUrl: selectedImage, example: true } })
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : null, })
     }
   }, [exampleImageLoading, selectedImage, uuid, key, props.history])
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { Stage, Layer, Image } from "react-konva";
+import { Link } from "react-router-dom";
 
 import styles from './styles.module.css';
 import commonStyles from '../../css/global.module.css';
@@ -67,15 +68,28 @@ const HorizontalView = (props: any) => {
           </Stage>
         </div>
         <div className={styles.icons_container}>
-          <div>
-            <div className={commonStyles.camera}>
+          <Link style={{ textDecoration: 'none' }}
+            to={{
+              pathname: `/${props.keyValue}`,
+              search: `?door=${props.selectedDoor}`,
+              state: { fromDashboard: false }
+            }}
+          // to = {`/${props.keyValue}?door=${props.selectedDoor}`} 
+          >
+            <div
+              onClick={(e) => {
+                // e.preventDefault();
+                // handleOnSubmit()
+                props.setIsShare(true)
+              }}
+              className={commonStyles.camera}>
               <img
                 src={cameraImage}
                 className={commonStyles.down_share_arrow}
                 alt="Door"
               />
             </div>
-          </div>
+          </Link>
           <div style={{ display: "flex" }}>
             <div className={commonStyles.icon1}>
               <img
@@ -113,6 +127,7 @@ const HorizontalView = (props: any) => {
                 onClick={(e) => {
                   // e.preventDefault();
                   // handleOnSubmit()
+                  props.setIsShare(true)
                 }}
                 className={commonStyles.icon3}
               >
@@ -163,6 +178,7 @@ const HorizontalView = (props: any) => {
                   <div key={index}>
                     <img
                       onClick={() => {
+                        props.setIsShare(false)
                         sendDoorId(item.id);
                       }}
                       src={item.thumbnail.url}

@@ -1,4 +1,5 @@
 import { Stage, Layer, Image } from "react-konva";
+import { Link } from "react-router-dom";
 
 import styles from './styles.module.css';
 import commonStyles from '../../css/global.module.css';
@@ -39,16 +40,21 @@ const VerticalView = (props: any) => {
               alt="Door"
             />
           </div>
-          <div
+          <Link
+            to={{
+              pathname: `/${props.keyValue}`,
+              search: `?door=${props.selectedDoor}`,
+              state: { fromDashboard: false }
+            }}
             className={commonStyles.camera}
-            style={{ position: 'absolute', zIndex: 200, top: 60 }}
-          >
+            style={{ textDecoration: 'none', position: 'absolute', zIndex: 200, top: 60 }} >
+
             <img
               src={cameraImage}
               className={commonStyles.down_share_arrow}
               alt="Door"
             />
-          </div>
+          </Link>
         </div>
         <Stage
           ref={props.stageRef}
@@ -144,7 +150,11 @@ const VerticalView = (props: any) => {
                 data-placement="left"
                 data-action="share/whatsapp/share"
               >
-                <div className={commonStyles.icon3}>
+                <div onClick={(e) => {
+                  // e.preventDefault();
+                  // handleOnSubmit()
+                  props.setIsShare(true)
+                }} className={commonStyles.icon3}>
                   <img
                     src={share}
                     className={commonStyles.down_share_arrow}
@@ -164,6 +174,7 @@ const VerticalView = (props: any) => {
                       <img
                         src={item.thumbnail.url}
                         onClick={() => {
+                          props.setIsShare(false)
                           sendDoorId(item.id);
                         }}
                         className={commonStyles.visual_doors}

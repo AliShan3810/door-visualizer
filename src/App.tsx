@@ -20,7 +20,7 @@ const App = () => {
       <Route path="/:key" exact component={Landing} />
       <Route path="/:key/examples" component={ExampleImages} />
       <Route path="/:key/:uuid/refine" component={Refine} />
-      <Route path="/:key/:uuid/doors/:doorId?" component={ImageVisualization} />
+      <Route path="/:key/:uuid/doors" component={ImageVisualization} />
     </ BrowserRouter >
   )
 

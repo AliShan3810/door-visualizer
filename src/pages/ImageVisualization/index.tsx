@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
+import {
+  useLocation
+} from "react-router-dom";
+
 import { useQuery, useLazyQuery } from "@apollo/client";
 import {
   GET_USER_SCENERIO,
@@ -24,15 +28,26 @@ import LightSources from "../../libs/lightingEngine/LightSources";
 import LightingParameters from "../../libs/lightingEngine/LightingParameters";
 import Konva from "konva";
 
+function useURLQuery(): URLSearchParams {
+  return new URLSearchParams(useLocation().search);
+}
+
+
 const ImageVisualization = (props: any) => {
   const [imgW, setImgW] = useState<number>(1);
   const [imgH, setImgH] = useState<number>(1);
 
+  const [isShare, setIsShare] = useState<boolean>(true);
+
+  let query = useURLQuery();
+
+  const doorId = query.get("door")
+
   const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  var shareDoorId: string  = props.match.params.doorId;
-  
-  const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : "");
+  var shareDoorId: string = props.match.params.doorId;
+
+  const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : doorId ? doorId : "");
 
   const heightCalculate = window.innerHeight - 105;
 
@@ -53,9 +68,9 @@ const ImageVisualization = (props: any) => {
 
   var fixedWidth;
   const visualizedImageRef = useRef<Konva.Image>();
-  const stageRef= useRef<Konva.Stage>(null);
+  const stageRef = useRef<Konva.Stage>(null);
 
-  const canvasThree: Konva.Image | undefined  = visualizedImageRef?.current;
+  const canvasThree: Konva.Image | undefined = visualizedImageRef?.current;
   var key: string = props.match.params.key;
   var uuid: string = props.match.params.uuid;
 
@@ -72,7 +87,7 @@ const ImageVisualization = (props: any) => {
       );
     });
     return img;
-  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId, shareDoorId]);
+  }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId, shareDoorId, doorId]);
 
   const {
     data: getUserScenarioData,
@@ -108,7 +123,7 @@ const ImageVisualization = (props: any) => {
   var shadowImage: string;
   var doorImage: string;
 
-  if (selectedDoorId && visualDoors && !shareDoorId) {
+  if (selectedDoorId && visualDoors && !shareDoorId && !doorId) {
     let filterArray: Array<any> = [];
     filterArray = visualDoors?.getVisualDoors
     const visualDoor: any = filterArray.filter((value: any) => value.id == selectedDoorId)
@@ -147,9 +162,9 @@ const ImageVisualization = (props: any) => {
     if (fittedImage && visualizedDoorQueryData) {
       fitDoorImage(fittedImage);
     }
-  }, [fittedImage, visualizedDoorQueryData, shareDoorId]);
+  }, [fittedImage, visualizedDoorQueryData, shareDoorId, doorId]);
 
-  
+
   const doorParameters = new DoorParameters("", "", false, "");
 
   useEffect(() => {
@@ -265,11 +280,11 @@ const ImageVisualization = (props: any) => {
         feedDoorToEngine(doorParameters);
       }
     };
-    if (selectedDoorId || shareDoorId) {
+    if (selectedDoorId || shareDoorId || doorId) {
       applyLights();
     }
-  }, [selectedDoorId, shareDoorId, singleVisualDoor, getUserScenarioData]);
-  
+  }, [selectedDoorId, shareDoorId, doorId, singleVisualDoor, getUserScenarioData]);
+
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
       getVisualizedDoor({
@@ -280,10 +295,10 @@ const ImageVisualization = (props: any) => {
         },
       });
     }
-  }, [doorImg, selectedDoorId, shareDoorId]);
+  }, [doorImg, selectedDoorId, shareDoorId, doorId]);
 
   useEffect(() => {
-    if (selectedDoorId || shareDoorId) {
+    if (selectedDoorId && isShare || shareDoorId || doorId) {
       getVisualDoor({
         variables: {
 
@@ -291,7 +306,7 @@ const ImageVisualization = (props: any) => {
         },
       });
     }
-  }, [selectedDoorId, shareDoorId, shareDoorId]);
+  }, [isShare, selectedDoorId,shareDoorId,doorId]);
 
   if (getUserScenarioLoading && visualDoorsLoading)
     return (
@@ -349,12 +364,14 @@ const ImageVisualization = (props: any) => {
   if (image && imageWidth > heightCalculate) {
     return (
       <HorizontalView
+        setIsShare={setIsShare}
         imageWidth={
           imageWidth > window.innerWidth * 0.75 ? fixedWidth : imageWidth
         }
         heightCalculate={
           imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
         }
+        keyValue={key}
         stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}
         image={image}
@@ -366,13 +383,16 @@ const ImageVisualization = (props: any) => {
         doorFitImage={doorFitImage}
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
+        parentProps={props}
       />
     );
   }
   if (image && imageWidth <= heightCalculate) {
     return (
       <VerticalView
+        setIsShare={setIsShare}
         imageWidth={imageWidth}
+        keyValue={key}
         heightCalculate={heightCalculate}
         stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}
@@ -384,6 +404,8 @@ const ImageVisualization = (props: any) => {
         getDoorId={getDoorId}
         doorFitImage={doorFitImage}
         selectedDoor={selectedDoorId}
+        parentProps={props}
+
       />
     );
   }

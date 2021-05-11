@@ -3,7 +3,8 @@ import { useQuery, useMutation } from "@apollo/client";
 import { Stage, Layer, Image } from 'react-konva';
 
 import {
-  useLocation
+  useLocation,
+  Link
 } from "react-router-dom";
 
 import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
@@ -24,7 +25,7 @@ import qrcode from "../../assets/images/qrcode.png"
 import Konva from "konva";
 
 
-function useURLQuery() : URLSearchParams {
+function useURLQuery(): URLSearchParams {
   return new URLSearchParams(useLocation().search);
 }
 
@@ -39,9 +40,8 @@ const Landing = (props: any) => {
   const [selectionArea, setSelectionArea] = useState<boolean>(false);
 
   let query = useURLQuery();
+  const doorId = query.get("door")
 
-  console.log(query.get("door"));
-  
   const [createUserScenario, { data: userScenerioData, loading: userScenerioLoading }] = useMutation(CREATE_USER_SCENERIO);
   var uuid: string = userScenerioData?.createUserScenario?.id
 
@@ -62,8 +62,8 @@ const Landing = (props: any) => {
   const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doubleArrowPath, setDoubleArrowPath] = useState<HTMLImageElement>(new window.Image());
 
-  const imageRef= useRef<Konva.Image>(null);
-  const doubleArrowImageRef= useRef<Konva.Image>(null);
+  const imageRef = useRef<Konva.Image>(null);
+  const doubleArrowImageRef = useRef<Konva.Image>(null);
 
   const heightCalculate: number = window.innerHeight - 10 - 30
 
@@ -188,10 +188,11 @@ const Landing = (props: any) => {
 
 
             </div>
-            <div
-              onClick={(e) => {
-                e.preventDefault();
-                props.history.push({ pathname: `/${key}/examples` })
+            <Link style={{ textDecoration: 'none' }}
+              to={{
+                pathname: `/${key}/examples`,
+                search: doorId ? `?door=${doorId}` : null,
+                state: { fromDashboard: false }
               }}
               className={styles.text3_main_container}>
               <div className={styles.text3_container}>
@@ -206,7 +207,7 @@ const Landing = (props: any) => {
                   </label>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
       </div>
@@ -245,7 +246,7 @@ const Landing = (props: any) => {
                 opacity={1}
               />
 
-              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} start={start} end={end} setStart={setStart} setEnd={setEnd} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath}  />
+              <AreaSelection height={(imageWidth > window.innerWidth * 0.75) ? imageHeight : window.innerHeight} start={start} end={end} setStart={setStart} setEnd={setEnd} selectionWidth={selectionWidth} doubleArrowPath={doubleArrowPath} />
 
             </Layer>
           </Stage>
