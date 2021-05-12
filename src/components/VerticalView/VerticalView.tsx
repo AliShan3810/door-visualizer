@@ -41,7 +41,7 @@ const VerticalView = (props: any) => {
             textDecoration: "none",
             position: "absolute",
             zIndex: 2,
-            top: 60,
+            top: 90,
           }}
               onClick={(e) => {
                 // e.preventDefault();
@@ -65,6 +65,7 @@ const VerticalView = (props: any) => {
               />
             </div>
         </div>
+        
         <Stage
           ref={props.stageRef}
           x={0}
@@ -91,6 +92,7 @@ const VerticalView = (props: any) => {
             />
           </Layer>
         </Stage>
+      
       </div>
       <img src={logo} className={commonStyles.logo_style} alt="Door" />
       <div className={styles.second_container}>

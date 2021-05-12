@@ -293,7 +293,7 @@ const Refine = (props: any) => {
               />
             </div>
           </div>
-          <div style={{ marginTop: 20, marginLeft:window.innerWidth - 400 - imageWidth*2 }}>
+          <div style={{ marginTop: 20, marginLeft:window.innerWidth - window.innerWidth*0.8 }}>
             <Stage x={0} y={0} width={imageWidth} height={heightCalculate}>
               <Layer ref={layerRef}>
                 <Image
@@ -314,7 +314,7 @@ const Refine = (props: any) => {
 
           <img src={logo} style={{ position: 'absolute', height: 70, top: 20, right: 20 }} alt="Door" />
 
-          <div style={{marginRight:window.innerWidth - imageWidth, marginLeft:70}} className={styles.container}>
+          <div style={{marginRight:window.innerWidth - window.innerWidth*0.3, marginLeft:70}} className={styles.container}>
             <div className={styles.magnify_container}>
 
               {showMagnifier && <Stage ref={stageRef} x={0} y={0}

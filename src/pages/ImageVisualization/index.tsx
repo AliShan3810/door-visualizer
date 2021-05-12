@@ -384,7 +384,6 @@ const ImageVisualization = (props: any) => {
         doorFitImage={doorFitImage}
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
-        parentProps={props}
         setLoading={setLoading}
         loading={loading}
       />
@@ -407,7 +406,6 @@ const ImageVisualization = (props: any) => {
         getDoorId={getDoorId}
         doorFitImage={doorFitImage}
         selectedDoor={selectedDoorId}
-        parentProps={props}
         setLoading={setLoading}
         loading={loading}
       />

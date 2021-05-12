@@ -69,7 +69,8 @@ const HorizontalView = (props: any) => {
               onClick={(e) => {
                 // e.preventDefault();
                 // handleOnSubmit()
-                if(props.selectedDoor){props.setIsShare(true);
+                if(props.selectedDoor){
+                  props.setIsShare(true);
                   history.push({
                   pathname: `/${props.keyValue}`,
                   search: `?door=${props.selectedDoor}`,

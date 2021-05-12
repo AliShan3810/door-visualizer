@@ -1,17 +1,19 @@
 .camera_arrow_icon_container{
   flex: 0.15;
+  margin-top: 50px;
   margin-right: 10px;
   display: flex;
   flex-direction: column;
   z-index: 200px;
   margin-right: 10px;
   margin-left: 80px;
+  align-self: flex-start;
 }
 .icons_container{
-  margin-top: 15px;
-  margin-bottom: 15px;
+  align-items: center;
   display: flex;
   flex-direction: row;
+  height: 100vh;
   }
   .visual_doors_without_scroll{
     display: flex;
