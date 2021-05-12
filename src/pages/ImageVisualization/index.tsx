@@ -42,7 +42,7 @@ const ImageVisualization = (props: any) => {
   const [isShare, setIsShare] = useState<boolean>(true);
 
   let query = useURLQuery();
-  let history = useHistory<Function>();
+  let history = useHistory<any>();
   let { key, uuid, doorId: shareDoorId } = useParams<any>()
   const doorId: string | null = query.get("door")
 
@@ -118,7 +118,8 @@ const ImageVisualization = (props: any) => {
   const [
     getVisualizedDoor,
     {
-      // loading: visualizedDoorQueryLoading,
+      loading: visualizedDoorQueryLoading,
+      error: visualizedDoorQueryError,
       data: visualizedDoorQueryData,
     },
   ] = useLazyQuery(GET_VISUALIZED_DOOR);
@@ -163,7 +164,11 @@ const ImageVisualization = (props: any) => {
     };
 
     if (fittedImage && visualizedDoorQueryData) {
-      fitDoorImage(fittedImage);
+      if(!visualizedDoorQueryLoading)
+      {fitDoorImage(fittedImage);}
+      else{
+        alert("Error")
+      }
     }
   }, [fittedImage, visualizedDoorQueryData, shareDoorId, doorId]);
 

@@ -23,7 +23,7 @@ function useURLQuery() : URLSearchParams {
   return new URLSearchParams(useLocation().search);
 }
 const Refine = (props: any) => {
-  let history = useHistory();
+  let history = useHistory<any>();
   let { key, uuid } = useParams<any>()
   const layerRef= useRef<Konva.Layer>(null)
   const stageRef = useRef<Konva.Stage>(null)

@@ -23,7 +23,7 @@ function useURLQuery(): URLSearchParams {
 const Example = (props: any) => {
 
   let query = useURLQuery();
-  let history = useHistory<Function>();
+  let history = useHistory<any>();
   let { key } = useParams<any>()
   const doorId: string | null = query.get("door")
 

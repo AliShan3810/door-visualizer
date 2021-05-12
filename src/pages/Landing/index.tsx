@@ -32,7 +32,7 @@ function useURLQuery(): URLSearchParams {
 }
 
 const Landing = (props: any) => {
-  let history = useHistory<Function>();
+  let history = useHistory<any>();
   let { key } = useParams<any>()
 
   const [uploadImage, setUploadImage] = useState<any>();
