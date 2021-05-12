@@ -1,6 +1,6 @@
 import React from "react";
 import { Stage, Layer, Image, Text } from "react-konva";
-
+import { useHistory } from "react-router-dom";
 import styles from "./styles.module.css";
 import commonStyles from "../../css/global.module.css";
 
@@ -12,6 +12,7 @@ import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
 const VerticalView = (props: any) => {
+  let history= useHistory()
   let images: any = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
     images = props.visualDoors.getVisualDoors;
@@ -46,13 +47,13 @@ const VerticalView = (props: any) => {
                 // e.preventDefault();
                 // handleOnSubmit()
                 if(props.selectedDoor){props.setIsShare(true);
-                props.history.push({
+                history.push({
                   pathname: `/${props.keyValue}`,
                   search: `?door=${props.selectedDoor}`,
                   state: { fromDashboard: false },
                 })}
                 else{
-                  alert("Please select door")
+                  alert("Please select a door")
                 }
               }}
               className={commonStyles.camera}

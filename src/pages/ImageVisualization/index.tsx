@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import {
-  useLocation
+  useLocation,
+  useHistory,
+  useParams
 } from "react-router-dom";
 
 import { useQuery, useLazyQuery } from "@apollo/client";
@@ -40,13 +42,13 @@ const ImageVisualization = (props: any) => {
   const [isShare, setIsShare] = useState<boolean>(true);
 
   let query = useURLQuery();
-
+  let history = useHistory<Function>();
+  let { key, uuid, doorId: shareDoorId } = useParams<any>()
   const doorId: string | null = query.get("door")
 
 
   const [image, setImage] = useState<HTMLImageElement>(new window.Image());
   const [doorImg, setDoorImg] = useState();
-  var shareDoorId: string | null = props.match.params.doorId;
 
   const [selectedDoorId, setSelectedDoorId] = useState<string>(shareDoorId ? shareDoorId : doorId ? doorId : "");
 
@@ -72,8 +74,7 @@ const ImageVisualization = (props: any) => {
   const stageRef = useRef<Konva.Stage>(null);
 
   const canvasThree: Konva.Image | undefined = visualizedImageRef?.current;
-  var key: string = props.match.params.key;
-  var uuid: string = props.match.params.uuid;
+
 
   const doorFitImage: any = useMemo((): any => {
     var img: HTMLImageElement = new window.Image();
@@ -301,7 +302,7 @@ const ImageVisualization = (props: any) => {
         },
       });
     }
-  }, [isShare, selectedDoorId,shareDoorId,doorId]);
+  }, [isShare, selectedDoorId, shareDoorId, doorId]);
 
   if (getUserScenarioLoading && visualDoorsLoading)
     return (
@@ -322,7 +323,7 @@ const ImageVisualization = (props: any) => {
 
   const onClick = (e: any) => {
     e.preventDefault();
-    props.history.push({
+    history.push({
       pathname: `/${key}/${uuid}/refine`
     });
   };
@@ -379,7 +380,6 @@ const ImageVisualization = (props: any) => {
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
         parentProps={props}
-        history={props.history}
         setLoading={setLoading}
         loading={loading}
       />
@@ -405,7 +405,6 @@ const ImageVisualization = (props: any) => {
         parentProps={props}
         setLoading={setLoading}
         loading={loading}
-        history={props.history}
       />
     );
   }

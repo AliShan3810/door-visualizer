@@ -5,7 +5,8 @@ import { Stage, Layer, Image } from 'react-konva';
 import {
   useLocation,
   Link,
-  RouteComponentProps
+  useHistory,
+  useParams
 } from "react-router-dom";
 
 import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
@@ -31,8 +32,8 @@ function useURLQuery(): URLSearchParams {
 }
 
 const Landing = (props: any) => {
-
-  var key: string = props.match.params.key;
+  let history = useHistory<Function>();
+  let { key } = useParams<any>()
 
   const [uploadImage, setUploadImage] = useState<any>();
   const [url, setUrl] = useState<any>();
@@ -48,13 +49,13 @@ const Landing = (props: any) => {
   const { data: userData, loading: userLoading, error: userError }: any = useQuery(GET_CUSTOMER_KEY, { variables: { key: key } });
 
   useEffect(() => {
-    if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({
+    if (!userScenerioLoading && uuid && url && key && history) {
+      history.push({
         pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
         state: { fromDashboard: false }
       })
     }
-  }, [userScenerioLoading, uuid, url, key, props.history])
+  }, [userScenerioLoading, uuid, url, key, history])
 
   const [imgW, setImgW] = useState<number>(1);
   const [imgH, setImgH] = useState<number>(1);
@@ -112,13 +113,13 @@ const Landing = (props: any) => {
   }, [userLoading, userData?.getCustomer?.key])
 
   useEffect(() => {
-    if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({
+    if (!userScenerioLoading && uuid && url && key && history) {
+      history.push({
         pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
         state: { fromDashboard: false }
       })
     }
-  }, [userScenerioLoading, uuid, url, key, props.history])
+  }, [userScenerioLoading, uuid, url, key, history])
 
   if (selectionArea) {
     createUserScenario({ variables: { imageOrientation: imageWidth > heightCalculate ? "HORIZONTAL" : "VERTICAL", customerKey: key, doorLocation: { start, end }, fileUpload: uploadImage } });
@@ -146,7 +147,7 @@ const Landing = (props: any) => {
   if (userError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
-    props.history.push({
+    history.push({
       pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
       state: { fromDashboard: false }
     })

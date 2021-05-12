@@ -4,7 +4,8 @@ import { LoadExampleImages } from "../../graphQL/Queries";
 import { CREATE_USER_SCNERIO_FOR_EXAMPLE_IMAGES } from "../../graphQL/Mutations";
 import {
   useLocation,
-  Link
+  useHistory,
+  useParams
 } from "react-router-dom";
 import styles from './styles.module.css';
 import commonStyles from '../../css/global.module.css';
@@ -22,9 +23,10 @@ function useURLQuery(): URLSearchParams {
 const Example = (props: any) => {
 
   let query = useURLQuery();
+  let history = useHistory<Function>();
+  let { key } = useParams<any>()
   const doorId: string | null = query.get("door")
 
-  var key: string = props.match.params.key;
   const { data: exampleImages, loading: exampleImagesLoading, error: exampleImagesError } = useQuery(LoadExampleImages, {
     variables: { key: key },
   });
@@ -45,10 +47,10 @@ const Example = (props: any) => {
 
   useEffect(() => {
 
-    if (!exampleImageLoading && uuid && selectedImage && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined, })
+    if (!exampleImageLoading && uuid && selectedImage && key && history) {
+      history.push({ pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined, })
     }
-  }, [exampleImageLoading, selectedImage, uuid, key, props.history])
+  }, [exampleImageLoading, selectedImage, uuid, key, history])
 
 
   if (exampleImagesLoading) return <div className={commonStyles.error}><p className={commonStyles.api_text}>&#x25cc;</p></div>;
@@ -67,7 +69,7 @@ const Example = (props: any) => {
         <div
           onClick={(e) => {
             e.preventDefault();
-            props.history.push({ pathname: `/${key}` })
+            history.push({ pathname: `/${key}` })
           }}
           className={commonStyles.arrow_container}>
           <img src={arrow} className={commonStyles.arrow} alt="Door" />
