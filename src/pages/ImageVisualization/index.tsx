@@ -379,6 +379,7 @@ const ImageVisualization = (props: any) => {
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
         parentProps={props}
+        history={props.history}
         setLoading={setLoading}
         loading={loading}
       />
@@ -404,6 +405,7 @@ const ImageVisualization = (props: any) => {
         parentProps={props}
         setLoading={setLoading}
         loading={loading}
+        history={props.history}
       />
     );
   }

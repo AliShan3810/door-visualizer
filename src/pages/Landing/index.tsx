@@ -4,7 +4,8 @@ import { Stage, Layer, Image } from 'react-konva';
 
 import {
   useLocation,
-  Link
+  Link,
+  RouteComponentProps
 } from "react-router-dom";
 
 import { GET_CUSTOMER_KEY } from "../../graphQL/Queries";
@@ -29,7 +30,6 @@ function useURLQuery(): URLSearchParams {
   return new URLSearchParams(useLocation().search);
 }
 
-
 const Landing = (props: any) => {
 
   var key: string = props.match.params.key;
@@ -49,7 +49,10 @@ const Landing = (props: any) => {
 
   useEffect(() => {
     if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine` })
+      props.history.push({
+        pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
+        state: { fromDashboard: false }
+      })
     }
   }, [userScenerioLoading, uuid, url, key, props.history])
 
@@ -110,7 +113,10 @@ const Landing = (props: any) => {
 
   useEffect(() => {
     if (!userScenerioLoading && uuid && url && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine` })
+      props.history.push({
+        pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
+        state: { fromDashboard: false }
+      })
     }
   }, [userScenerioLoading, uuid, url, key, props.history])
 
@@ -140,7 +146,10 @@ const Landing = (props: any) => {
   if (userError) return <div className={commonStyles.error} ><p className={commonStyles.api_text}>Error &#x2620;</p></div>;
 
   if (uploadImage && (imageWidth < heightCalculate) && uuid) {
-    props.history.push({ pathname: `/${key}/${uuid}/refine` })
+    props.history.push({
+      pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined,
+      state: { fromDashboard: false }
+    })
   }
 
   const updateUploadedFiles = (file: File) => {

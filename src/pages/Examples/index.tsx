@@ -46,7 +46,7 @@ const Example = (props: any) => {
   useEffect(() => {
 
     if (!exampleImageLoading && uuid && selectedImage && key && props.history) {
-      props.history.push({ pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : null, })
+      props.history.push({ pathname: `/${key}/${uuid}/refine`, search: doorId ? `?door=${doorId}` : undefined, })
     }
   }, [exampleImageLoading, selectedImage, uuid, key, props.history])
 

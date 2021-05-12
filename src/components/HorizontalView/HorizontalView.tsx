@@ -1,6 +1,5 @@
 import React from "react";
 import { Stage, Layer, Image, Text } from "react-konva";
-import { Link } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import commonStyles from "../../css/global.module.css";
@@ -66,20 +65,19 @@ const HorizontalView = (props: any) => {
           </Stage>
         </div>
         <div className={styles.icons_container}>
-          <Link
-            style={{ textDecoration: "none" }}
-            to={{
-              pathname: `/${props.keyValue}`,
-              search: `?door=${props.selectedDoor}`,
-              state: { fromDashboard: false },
-            }}
-            // to = {`/${props.keyValue}?door=${props.selectedDoor}`}
-          >
             <div
               onClick={(e) => {
                 // e.preventDefault();
                 // handleOnSubmit()
-                props.setIsShare(true);
+                if(props.selectedDoor){props.setIsShare(true);
+                props.history.push({
+                  pathname: `/${props.keyValue}`,
+                  search: `?door=${props.selectedDoor}`,
+                  state: { fromDashboard: false },
+                })}
+                else{
+                  alert("Please select door")
+                }
               }}
               className={commonStyles.camera}
             >
@@ -89,7 +87,6 @@ const HorizontalView = (props: any) => {
                 alt="Door"
               />
             </div>
-          </Link>
           <div style={{ display: "flex" }}>
             <div className={commonStyles.icon1}>
               <img src={rightArrow} className={commonStyles.arrow} alt="Door" />
@@ -144,7 +141,7 @@ const HorizontalView = (props: any) => {
       <img src={logo} className={commonStyles.logo_style} alt="Door" />
       <div className={styles.second_container}>
         <div style={{ marginLeft: 40, marginTop: 50 }}>
-          <div style={{ marginBottom: 30, width:400 }}>
+          <div style={{ marginBottom: 30 }}>
             <label className={commonStyles.heading}>VISUALIZE</label>
             <div>
               <label className={commonStyles.description}>
@@ -152,7 +149,7 @@ const HorizontalView = (props: any) => {
               </label>
             </div>
           </div>
-          {/* <div style={{background:'red'}}> */}
+          <div>
             <div
               // id="scrollBar"
               className={
@@ -178,7 +175,7 @@ const HorizontalView = (props: any) => {
                 );
               })}
             </div>
-          {/* </div> */}
+          </div>
         </div>
       </div>
     </div>

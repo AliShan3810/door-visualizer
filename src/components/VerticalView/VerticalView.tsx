@@ -1,6 +1,5 @@
 import React from "react";
 import { Stage, Layer, Image, Text } from "react-konva";
-import { Link } from "react-router-dom";
 
 import styles from "./styles.module.css";
 import commonStyles from "../../css/global.module.css";
@@ -36,26 +35,34 @@ const VerticalView = (props: any) => {
           <div onClick={props.onPress} className={commonStyles.arrow_container}>
             <img src={arrow} className={commonStyles.arrow} alt="Door" />
           </div>
-          <Link
-            to={{
-              pathname: `/${props.keyValue}`,
-              search: `?door=${props.selectedDoor}`,
-              state: { fromDashboard: false },
-            }}
-            className={commonStyles.camera}
-            style={{
-              textDecoration: "none",
-              position: "absolute",
-              zIndex: 2,
-              top: 60,
-            }}
-          >
-            <img
-              src={cameraImage}
-              className={commonStyles.down_share_arrow}
-              alt="Door"
-            />
-          </Link>
+          <div
+          style={{
+            textDecoration: "none",
+            position: "absolute",
+            zIndex: 2,
+            top: 60,
+          }}
+              onClick={(e) => {
+                // e.preventDefault();
+                // handleOnSubmit()
+                if(props.selectedDoor){props.setIsShare(true);
+                props.history.push({
+                  pathname: `/${props.keyValue}`,
+                  search: `?door=${props.selectedDoor}`,
+                  state: { fromDashboard: false },
+                })}
+                else{
+                  alert("Please select door")
+                }
+              }}
+              className={commonStyles.camera}
+            >
+              <img
+                src={cameraImage}
+                className={commonStyles.down_share_arrow}
+                alt="Door"
+              />
+            </div>
         </div>
         <Stage
           ref={props.stageRef}

@@ -259,7 +259,7 @@ const Refine = (props: any) => {
                 e.preventDefault();
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
-                props.history.push({ pathname: `/${key}/${uuid}/doors`, search: doorId ? `?door=${doorId}` : null })
+                props.history.push({ pathname: `/${key}/${uuid}/doors`, search: doorId ? `?door=${doorId}` : undefined })
               }} className={commonStyles.button_container}>
                 {!loading && <label className={commonStyles.button_text}>
                   Done
@@ -350,7 +350,7 @@ const Refine = (props: any) => {
                 e.preventDefault();
                 await refineCorners({ variables: { uuid: uuid, x: Math.floor(x), y: Math.floor(y), x2: Math.floor(x2), y2: Math.floor(y2), x3: Math.floor(x3), y3: Math.floor(y3), x4: Math.floor(x4), y4: Math.floor(y4) } });
 
-                props.history.push({ pathname: `/${key}/${uuid}/doors`, search: doorId ? `?door=${doorId}` : null })
+                props.history.push({ pathname: `/${key}/${uuid}/doors`, search: doorId ? `?door=${doorId}` : undefined })
               }} className={commonStyles.button_container}>
                 {!loading && <label className={commonStyles.button_text}>
                   Done
