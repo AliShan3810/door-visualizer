@@ -12,7 +12,7 @@ import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
 const VerticalView = (props: any) => {
-  let history= useHistory()
+  let history = useHistory()
   let images: any = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
     images = props.visualDoors.getVisualDoors;
@@ -26,7 +26,7 @@ const VerticalView = (props: any) => {
     <div className={commonStyles.container}>
       {props.loading ? (
         <div className={commonStyles.fitDoorLoading}>
-          <label style={{fontSize: 100, color: '#fff'}}>
+          <label style={{ fontSize: 100, color: '#fff' }}>
             &#9676;
           </label>
         </div>
@@ -37,35 +37,37 @@ const VerticalView = (props: any) => {
             <img src={arrow} className={commonStyles.arrow} alt="Door" />
           </div>
           <div
-          style={{
-            textDecoration: "none",
-            position: "absolute",
-            zIndex: 2,
-            top: 90,
-          }}
-              onClick={(e) => {
-                // e.preventDefault();
-                // handleOnSubmit()
-                if(props.selectedDoor){props.setIsShare(true);
+            style={{
+              textDecoration: "none",
+              position: "absolute",
+              zIndex: 2,
+              top: 90,
+            }}
+            onClick={(e) => {
+              // e.preventDefault();
+              // handleOnSubmit()
+              if (props.selectedDoor) {
+                props.setIsShare(true);
                 history.push({
                   pathname: `/${props.keyValue}`,
                   search: `?door=${props.selectedDoor}`,
                   state: { fromDashboard: false },
-                })}
-                else{
-                  alert("Please select a door")
-                }
-              }}
-              className={commonStyles.camera}
-            >
-              <img
-                src={cameraImage}
-                className={commonStyles.down_share_arrow}
-                alt="Door"
-              />
-            </div>
+                })
+              }
+              else {
+                alert("Please select a door")
+              }
+            }}
+            className={commonStyles.camera}
+          >
+            <img
+              src={cameraImage}
+              className={commonStyles.down_share_arrow}
+              alt="Door"
+            />
+          </div>
         </div>
-        
+
         <Stage
           ref={props.stageRef}
           x={0}
@@ -92,12 +94,12 @@ const VerticalView = (props: any) => {
             />
           </Layer>
         </Stage>
-      
+
       </div>
       <img src={logo} className={commonStyles.logo_style} alt="Door" />
       <div className={styles.second_container}>
         <div style={{ marginLeft: 10, marginTop: 90 }}>
-          <div style={{ marginLeft: 35, marginBottom: 30, marginRight:50 }}>
+          <div style={{ marginLeft: 35, marginBottom: 30, marginRight: 50 }}>
             <label className={commonStyles.heading}>VISUALIZE</label>
             <div style={{ textAlign: "justify", width: 300 }}>
               <label className={commonStyles.description}>
@@ -140,7 +142,7 @@ const VerticalView = (props: any) => {
               <a
                 style={{ textDecoration: "none" }}
                 target="blank"
-                href={`whatsapp://send?text=https://door-visulizr.demo02.zetrasoft.com/demo/20ebb19f-3da3-4e8c-8384-e68d17758222/doors/${props.selectedDoor}`}
+                href={`whatsapp://send?text=https://door-visulizr.demo02.zetrasoft.com/${props.keyValue}/${props.uuid}/doors/${props.selectedDoor}`}
                 data-original-title="whatsapp"
                 rel="tooltip"
                 data-placement="left"
@@ -162,37 +164,37 @@ const VerticalView = (props: any) => {
                 </div>
               </a>
             </div>
-              <div
-                id="scrollBar"
-                className={
-                  images.length < 8
-                    ? styles.visual_doors_without_scroll
-                    : styles.visual_doors_container
-                }
-              >
-                {images.map((item, index) => {
-                  return (
-                    <div key={index}>
-                      <img
-                        src={item.thumbnail.url}
-                        onClick={() => {
-                          props.setIsShare(false);
-                          sendDoorId(item.id);
-                          if (props.selectedDoor == item.id) {
-                            props.setLoading(false)
-                          }
-                          else {
-                            props.setLoading(true)
-  
-                          }
-                        }}
-                        className={commonStyles.visual_doors}
-                        alt="Door"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+            <div
+              id="scrollBar"
+              className={
+                images.length < 8
+                  ? styles.visual_doors_without_scroll
+                  : styles.visual_doors_container
+              }
+            >
+              {images.map((item, index) => {
+                return (
+                  <div key={index}>
+                    <img
+                      src={item.thumbnail.url}
+                      onClick={() => {
+                        props.setIsShare(false);
+                        sendDoorId(item.id);
+                        if (props.selectedDoor == item.id) {
+                          props.setLoading(false)
+                        }
+                        else {
+                          props.setLoading(true)
+
+                        }
+                      }}
+                      className={commonStyles.visual_doors}
+                      alt="Door"
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

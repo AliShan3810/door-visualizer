@@ -16,18 +16,18 @@ import {
 
 import commonStyles from "../../css/global.module.css";
 import {
-  LightSourceType,
-  LightingType,
   UserScenerioType
 } from "./types";
+
 
 import HorizontalView from "../../components/HorizontalView/HorizontalView";
 import VerticalView from "../../components/VerticalView/VerticalView";
 import UserScenario from "../../libs/lightingEngine/UserScenario";
 import DoorParameters from "../../libs/lightingEngine/DoorParameters";
 import LightingEngine from "../../libs/lightingEngine/LightingEngine";
-import LightSources from "../../libs/lightingEngine/LightSources";
+import LightSource from "../../libs/lightingEngine/LightSource";
 import LightingParameters from "../../libs/lightingEngine/LightingParameters";
+import { CalculateLightParameters } from "../../libs/lightingEngine/CalculateLightParameters";
 import Konva from "konva";
 
 function useURLQuery(): URLSearchParams {
@@ -87,7 +87,7 @@ const ImageVisualization = (props: any) => {
         calcImgWidth(doorFitImage.width, doorFitImage.height),
         heightCalculate
       );
-        setLoading(false)
+      setLoading(false)
     });
     return img;
   }, [heightCalculate, calcImgWidth, canvasThree, selectedDoorId, shareDoorId, doorId]);
@@ -164,16 +164,15 @@ const ImageVisualization = (props: any) => {
     };
 
     if (fittedImage && visualizedDoorQueryData) {
-      if(!visualizedDoorQueryLoading)
-      {fitDoorImage(fittedImage);}
-      else{
+      if (!visualizedDoorQueryLoading) { fitDoorImage(fittedImage); }
+      else {
         alert("Error")
       }
     }
   }, [fittedImage, visualizedDoorQueryData, shareDoorId, doorId]);
 
   useEffect(() => {
-    if(shareDoorId || doorId){
+    if (shareDoorId || doorId) {
       setLoading(true)
     }
   }, []);
@@ -199,46 +198,37 @@ const ImageVisualization = (props: any) => {
           intensity: getUserScenarioData?.getUserScenario?.lightSourceParameters?.intensity,
           location: getUserScenarioData?.getUserScenario?.lightSourceParameters?.location,
         },
-        lightingParameters: {
-          damp: getUserScenarioData?.getUserScenario?.lightingParameters?.damp,
-          ambient: getUserScenarioData?.getUserScenario?.lightingParameters?.ambient,
-          boost: getUserScenarioData?.getUserScenario?.lightingParameters?.boost,
-        },
       };
 
-      const lightSourceParameters: LightSourceType = {
-        location: getUserScenario?.lightSourceParameters?.location,
-        intensity: getUserScenario?.lightSourceParameters?.intensity,
-      };
-
-      const lightingTypeParameters: LightingType = {
-        boost: getUserScenario?.lightingParameters?.boost,
-        damp: getUserScenario?.lightingParameters?.damp,
-        ambient: getUserScenario?.lightingParameters?.ambient,
-      };
+     
 
       if (canvasThree) {
-        const lightSources = new LightSources(
-          lightSourceParameters.location,
-          lightSourceParameters.intensity
-        );
-        const lightParameters: any = new LightingParameters(
-          lightingTypeParameters?.boost,
-          lightingTypeParameters?.damp,
-          lightingTypeParameters?.ambient
-        );
+        const lightSources: Array<LightSource> = [];
+
+        
+          getUserScenarioData?.getUserScenario?.lightSourceParameters.map((item, index) => {
+
+            lightSources.push(new LightSource(
+              item.location,
+              item.intensity
+            ));
+          })
+        
+        const isWhiteDoor: boolean = true
+        const lightParameters: LightingParameters = CalculateLightParameters({ lightSources, isWhiteDoor })
 
         const UserScenarioTypeParameters: UserScenerioType = {
           url: getUserScenario?.image?.url,
           doorCoordinates: doorCoordinates,
         };
+
         const scenario = new UserScenario(
           UserScenarioTypeParameters?.url,
           UserScenarioTypeParameters?.doorCoordinates,
           lightSources,
           lightParameters
         );
-
+        
         const lighting_engine = new LightingEngine(canvasThree, scenario);
 
         doorParameters.update(
@@ -248,20 +238,28 @@ const ImageVisualization = (props: any) => {
           shadowImage
         );
 
+
         const feedDoorToEngine = (doorParameters: any) => {
+          
           if (lighting_engine.isReady()) {
             lighting_engine.updateDoor(doorParameters);
             setTimeout(outputHandler, 5000);
+
+
           } else {
+
             setTimeout(feedDoorToEngine, 1000);
           }
         };
         const outputHandler = async () => {
+
           if (lighting_engine.isReady()) {
+
             var data: any = lighting_engine.getCurrentRender();
             const res: Response = await fetch(data.b_64);
             const blob: Blob = await res.blob();
             const newFile: any = new File([blob], "image", { type: "image/png" });
+
             setDoorImg(newFile);
             //Output format is
             // data = {
@@ -282,10 +280,13 @@ const ImageVisualization = (props: any) => {
             // request.send(JSON.stringify(data));
             //Send request to backend for fitting and attach an appropriate handler
           } else {
+
             setTimeout(outputHandler, 1000);
+
           }
         };
         feedDoorToEngine(doorParameters);
+        
       }
     };
     if (selectedDoorId || shareDoorId || doorId) {
@@ -295,7 +296,7 @@ const ImageVisualization = (props: any) => {
 
   useEffect(() => {
     if (doorImg && selectedDoorId && uuid) {
-      getVisualizedDoor({        
+      getVisualizedDoor({
         variables: {
           uuid: uuid,
           visualDoorId: `${selectedDoorId}`,
@@ -392,6 +393,7 @@ const ImageVisualization = (props: any) => {
         selectedDoor={selectedDoorId}
         setLoading={setLoading}
         loading={loading}
+        uuid={uuid}
       />
     );
   }
@@ -401,6 +403,7 @@ const ImageVisualization = (props: any) => {
         setIsShare={setIsShare}
         imageWidth={imageWidth}
         keyValue={key}
+        uuid={uuid}
         heightCalculate={heightCalculate}
         stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}

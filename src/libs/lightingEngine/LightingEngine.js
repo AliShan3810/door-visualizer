@@ -14,6 +14,7 @@ import {
 
 import DoorParameters from "./DoorParameters.js";
 
+
 /**
  * Class representing the base lighting engine
  */
@@ -195,7 +196,7 @@ export default class LightingEngine {
     const currFrame = this.userScenario.doorCoordinates;
     const backgroundImage = this.userScenario.backgroundImage;
     const flip = this.doorParameters.flip;
-    // const variant = this.doorParameters.type;
+    const variant = this.doorParameters.type;
 
     const doorCenter = [
       (currFrame[0][0] + currFrame[1][0]) / 2,
@@ -443,7 +444,7 @@ export default class LightingEngine {
       [c1, c4],
     ];
 
-    for ( i = 0; i < circleArrangement.length; i++) {
+    for (var i = 0; i < circleArrangement.length; i++) {
       var cc1, cc2;
       cc1 = circleArrangement[i][0];
       cc2 = circleArrangement[i][1];

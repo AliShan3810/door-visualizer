@@ -1,7 +1,9 @@
 /**
  * Class representing a light source
  */
-export default class LightSources {
+export default class LightSource {
+  location: number[];
+  intensity: number;
   /**
    * Create a light source
    * @param {Float32Array} location an array of floats which contains the location of the light source as detected by our algorithm   

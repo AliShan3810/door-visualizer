@@ -1,7 +1,7 @@
 /**
  * Class representing the lighting parameters to be used by engine to apply lighting
  */
-export default class LightingParameters {
+ export default class LightingParameters {
   /**
    * Create lighting parameters (are unique to each scenario)
    * @param {float} boost Weightage of intensity of light sources 
