@@ -172,6 +172,12 @@ const ImageVisualization = (props: any) => {
     }
   }, [fittedImage, visualizedDoorQueryData, shareDoorId, doorId]);
 
+  useEffect(() => {
+    if(shareDoorId || doorId){
+      setLoading(true)
+    }
+  }, []);
+
 
   const doorParameters = new DoorParameters("", "", false, "");
 

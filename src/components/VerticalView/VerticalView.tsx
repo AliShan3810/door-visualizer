@@ -178,7 +178,13 @@ const VerticalView = (props: any) => {
                         onClick={() => {
                           props.setIsShare(false);
                           sendDoorId(item.id);
-                          props.setLoading(true);
+                          if (props.selectedDoor == item.id) {
+                            props.setLoading(false)
+                          }
+                          else {
+                            props.setLoading(true)
+  
+                          }
                         }}
                         className={commonStyles.visual_doors}
                         alt="Door"

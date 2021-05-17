@@ -65,29 +65,30 @@ const HorizontalView = (props: any) => {
           </Stage>
         </div>
         <div className={styles.icons_container}>
-            <div
-              onClick={(e) => {
-                // e.preventDefault();
-                // handleOnSubmit()
-                if(props.selectedDoor){
-                  props.setIsShare(true);
-                  history.push({
+          <div
+            onClick={(e) => {
+              // e.preventDefault();
+              // handleOnSubmit()
+              if (props.selectedDoor) {
+                props.setIsShare(true);
+                history.push({
                   pathname: `/${props.keyValue}`,
                   search: `?door=${props.selectedDoor}`,
                   state: { fromDashboard: false },
-                })}
-                else{
-                  alert("Please select a door")
-                }
-              }}
-              className={commonStyles.camera}
-            >
-              <img
-                src={cameraImage}
-                className={commonStyles.down_share_arrow}
-                alt="Door"
-              />
-            </div>
+                })
+              }
+              else {
+                alert("Please select a door")
+              }
+            }}
+            className={commonStyles.camera}
+          >
+            <img
+              src={cameraImage}
+              className={commonStyles.down_share_arrow}
+              alt="Door"
+            />
+          </div>
           <div style={{ display: "flex" }}>
             <div className={commonStyles.icon1}>
               <img src={rightArrow} className={commonStyles.arrow} alt="Door" />
@@ -166,7 +167,13 @@ const HorizontalView = (props: any) => {
                       onClick={() => {
                         props.setIsShare(false);
                         sendDoorId(item.id);
-                        props.setLoading(true);
+                        if (props.selectedDoor == item.id) {
+                          props.setLoading(false)
+                        }
+                        else {
+                          props.setLoading(true)
+
+                        }
                       }}
                       src={item.thumbnail.url}
                       className={commonStyles.visual_doors}

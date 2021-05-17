@@ -261,9 +261,8 @@ const Landing = (props: any) => {
           </Stage>
         </div>
         <img src={logo} className={styles.second_logo} alt="Door" />
-
         <div className={styles.text4_container}>
-          <div style={{ marginLeft: 40 }}>
+          <div style={{ marginLeft: 40,  marginRight:80 }}>
             <label className={commonStyles.heading}>
               Nice!
             </label>
@@ -289,7 +288,7 @@ const Landing = (props: any) => {
             </div>
           </div>
         </div>
-      </div>
+        </div>
     )
   }
 
