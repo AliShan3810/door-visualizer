@@ -71,10 +71,8 @@ const ImageVisualization = (props: any) => {
 
   var fixedWidth;
   const visualizedImageRef = useRef<Konva.Image>();
-  const stageRef = useRef<Konva.Stage>(null);
 
   const canvasThree: Konva.Image | undefined = visualizedImageRef?.current;
-
 
   const doorFitImage: any = useMemo((): any => {
     var img: HTMLImageElement = new window.Image();
@@ -181,6 +179,7 @@ const ImageVisualization = (props: any) => {
   const doorParameters = new DoorParameters("", "", false, "");
 
   useEffect(() => {
+    
     if (!getUserScenarioData) {
       return;
     }
@@ -328,12 +327,10 @@ const ImageVisualization = (props: any) => {
         <p className={commonStyles.api_text}>Error &#x2620;</p>
       </div>
     );
+  
 
-  const getDoorId = (doorId: any) => {
-    setSelectedDoorId(doorId);
-  };
 
-  const onClick = (e: any) => {
+  const backButtonOnClick = (e: any) => {
     e.preventDefault();
     history.push({
       pathname: `/${key}/${uuid}/refine`
@@ -380,14 +377,13 @@ const ImageVisualization = (props: any) => {
           imageWidth > window.innerWidth * 0.75 ? imageHeight : heightCalculate
         }
         keyValue={key}
-        stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}
         image={image}
-        onPress={onClick}
+        backButtonOnClick={backButtonOnClick}
         visualDoors={visualDoors}
         imgW={imgW}
         downloadURI={downloadURI}
-        getDoorId={getDoorId}
+        setSelectedDoorId={setSelectedDoorId}
         doorFitImage={doorFitImage}
         visualDoorsLoading={visualDoorsLoading}
         selectedDoor={selectedDoorId}
@@ -405,14 +401,13 @@ const ImageVisualization = (props: any) => {
         keyValue={key}
         uuid={uuid}
         heightCalculate={heightCalculate}
-        stageRef={stageRef}
         visualizedImageRef={visualizedImageRef}
         image={image}
-        onPress={onClick}
+        backButtonOnClick={backButtonOnClick}
         visualDoorsLoading={visualDoorsLoading}
         visualDoors={visualDoors}
         downloadURI={downloadURI}
-        getDoorId={getDoorId}
+        setSelectedDoorId={setSelectedDoorId}
         doorFitImage={doorFitImage}
         selectedDoor={selectedDoorId}
         setLoading={setLoading}

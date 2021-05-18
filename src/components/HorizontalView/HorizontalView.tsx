@@ -1,5 +1,8 @@
-import { Stage, Layer, Image, Text } from "react-konva";
+import React, {useRef} from 'react';
+import { Stage, Layer, Image } from "react-konva";
 import { useHistory } from "react-router-dom";
+import Konva from "konva";
+
 import styles from "./styles.module.css";
 import commonStyles from "../../css/global.module.css";
 
@@ -11,15 +14,15 @@ import rightArrow from "../../assets/images/rightArrow.png";
 import downArrow from "../../assets/images/downArrow.png";
 
 const HorizontalView = (props: any) => {
+
+  const stageRef = useRef<Konva.Stage>(null);
+
   let history = useHistory()
   let images: any = [];
   if (!props.visualDoorsLoading && props.visualDoors) {
     images = props.visualDoors.getVisualDoors;
   }
 
-  const sendDoorId = (selectedDoorId) => {
-    props.getDoorId(selectedDoorId);
-  };
   return (
     <div className={commonStyles.container}>
       {props.loading ? (
@@ -30,7 +33,7 @@ const HorizontalView = (props: any) => {
         </div>
       ) : null}
       <div className={styles.back_arrow_container}>
-        <div onClick={props.onPress} className={commonStyles.arrow_container}>
+        <div onClick={props.backButtonOnClick} className={commonStyles.arrow_container}>
           <img src={arrow} className={commonStyles.arrow} alt="Door" />
         </div>
       </div>
@@ -38,7 +41,7 @@ const HorizontalView = (props: any) => {
       <div className={styles.stage_container}>
         <div style={{ marginTop: 40 }}>
           <Stage
-            ref={props.stageRef}
+            ref={stageRef}
             x={0}
             y={0}
             width={props.imageWidth}
@@ -95,7 +98,7 @@ const HorizontalView = (props: any) => {
             </div>
             <div
               onClick={() => {
-                var dataURL = props.stageRef.current?.toDataURL({
+                var dataURL = stageRef.current?.toDataURL({
                   pixelRatio: 3,
                 });
                 props.downloadURI(dataURL, "stage.png");
@@ -166,7 +169,7 @@ const HorizontalView = (props: any) => {
                     <img
                       onClick={() => {
                         props.setIsShare(false);
-                        sendDoorId(item.id);
+                        props.setSelectedDoorId(item.id);
                         if (props.selectedDoor == item.id) {
                           props.setLoading(false)
                         }
